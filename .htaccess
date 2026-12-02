@@ -1,0 +1,36 @@
+<IfModule mod_rewrite.c>
+  Options -Indexes
+
+  RewriteEngine On
+  
+  # Handle OPTIONS requests BEFORE any redirects
+  RewriteCond %{REQUEST_METHOD} ^OPTIONS$
+  RewriteRule ^(.*)$ index.php?/$1 [L,QSA]
+  
+  # Regular routing
+  RewriteCond $1 !^(index\\.php|resources|robots\\.txt)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.+)$ index.php?/$1 [L,QSA]
+
+  # Disallow access to sensitive files
+  <FilesMatch "(^\.|composer\.(json|lock)|\.git|env|artisan|phpunit\.xml)">
+    Require all denied
+  </FilesMatch>
+
+  # Block entire .git folder
+  RedirectMatch 404 /\.git
+
+  # REMOVE OR COMMENT OUT THE HTTPS REDIRECT FOR NOW
+  # RewriteCond %{HTTPS} off
+  # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  
+</IfModule>
+
+# Add CORS headers at Apache level
+<IfModule mod_headers.c>
+    Header always set Access-Control-Allow-Origin "*"
+    Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+    Header always set Access-Control-Allow-Headers "Origin, Content-Type, X-Auth-Token, Authorization"
+    Header always set Access-Control-Max-Age "86400"
+</IfModule>

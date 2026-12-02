@@ -1,0 +1,14 @@
+# OS files
+.DS_Store
+
+# Assets and uploads
+/assets/
+/uploads/
+
+# Dependencies
+/vendor/
+
+# Environment
+.env
+.env.*
+!.env.example
