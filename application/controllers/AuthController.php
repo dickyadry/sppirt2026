@@ -428,7 +428,7 @@ class AuthController extends CI_Controller
 			redirect(base_url('backend/dashboard'));
 		} else {
 
-			// redirect(base_url('sppirt-fe/#/login'));
+			redirect(base_url('sppirt-fe/#/login'));
 
 			$data['widget'] = $this->recaptcha->getWidget();
 			$data['script'] = $this->recaptcha->getScriptTag();
