@@ -104,7 +104,7 @@ class General extends CI_Controller {
 				    <div id="collapse'.$kat['id_kategori_'.$tipe].'" class="collapse show" aria-labelledby="heading'.$kat['id_kategori_'.$tipe].'" data-parent="#accordionExample'.$kat['id_kategori_'.$tipe].'">
 				      <div class="card-body">
 				        <div class="list-group list-group-flush">
-				            <a href="'.base_url('uploads/regulasi/').$reg[$tipe == 'regulasi' ? 'file_'.$tipe : 'file'].'" target="_BLANK" class="list-group-item list-group-item-action">
+				            <a href="'.base_url('uploads/'.$tipe.'/').$reg[$tipe == 'regulasi' ? 'file_'.$tipe : 'file'].'" target="_BLANK" class="list-group-item list-group-item-action">
 				               <i class="icofont-file-pdf text-danger"></i> '.$reg[$tipe == 'regulasi' ? 'judul_'.$tipe : 'judul'].'</a>
 				        </div>
 				      </div>
