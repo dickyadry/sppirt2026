@@ -181,8 +181,7 @@ $route['backend/pelarangan/pelarangan-ditolak/export-excel'] = 'backend/Pembatal
 /// PELARANGAN PTSP ///
 
 /// PEMBATALAN PTSP ///
-$route['backend/pembatalan/permohonan-pembatalan/approve/(:any)'] = 'backend/PermohonanPembatalanController/approve/$1';
-$route['backend/pembatalan/permohonan-pembatalan/cancel/(:any)'] = 'backend/PermohonanPembatalanController/cancel/$1';
+$route['backend/pembatalan/permohonan-pembatalan'] = 'backend/PermohonanPembatalanController/index';
 $route['backend/pembatalan/pembatalan-disetujui'] = 'backend/PermohonanPembatalanController/pembatalan_disetujui';
 $route['backend/pembatalan/pembatalan-ditolak'] = 'backend/PermohonanPembatalanController/pembatalan_ditolak';
 $route['backend/pembatalan/permohonan-pembatalan/approve/(:any)'] = 'backend/PermohonanPembatalanController/approve/$1';
