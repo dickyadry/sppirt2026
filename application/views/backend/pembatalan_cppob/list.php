@@ -183,7 +183,7 @@
             </div>
             <div class="modal-body">
                 <form class="row g-3 needs-validation" id="form-late-approve" novalidate method="POST" action="" enctype="multipart/form-data">
-                    <input type="hidden" name="url_return" value="backend/pembatalan-akun/pembatalan-disetujui">
+                    <input type="hidden" name="url_return" value="backend/pelarangan/permohonan-pelarangan/pembatalan-disetujui">
                     <div class="col-md-12" style="padding-top: 20px;">
                         <label class="form-label col-md-12">Unggah Surat Resmi Penangguhan</label>
                         <div class="btn-group col-md-12" style="padding-bottom: 7px;">
@@ -281,7 +281,7 @@
 
 <script type="text/javascript" >
 function pembatalanData(id,nib){
-    var url = "<?php echo base_url('backend/pembatalan-akun/approve/'); ?>"+id;
+    var url = "<?php echo base_url('backend/pelarangan/permohonan-pelarangan/approve/'); ?>"+id;
 
     $('#modal-form-pembataan').modal('show');
     $('#form-approve').attr('action', url);
@@ -290,7 +290,7 @@ function pembatalanData(id,nib){
 }
 
 function tolakPenangguhan(id,nib){
-    var url = "<?php echo base_url('backend/pembatalan-akun/cancel/'); ?>"+id;
+    var url = "<?php echo base_url('backend/pelarangan/permohonan-pelarangan/cancel/'); ?>"+id;
 
     $('#modal-form-tolak-penangguhan').modal('show');
     $('#form-cancel').attr('action', url);
@@ -335,7 +335,7 @@ function changeNameLate(input){
 }
 
 function uploadResmi(id,nib){
-    var url = "<?php echo base_url('backend/pembatalan-akun/approve/'); ?>"+id;
+    var url = "<?php echo base_url('backend/pelarangan/permohonan-pelarangan/approve/'); ?>"+id;
 
     $('#modal-form-resmi-pembatalan').modal('show');
     $('#form-late-approve').attr('action', url);
@@ -354,7 +354,7 @@ function approveData(id) {
         confirmButtonText: 'Yes'
     }).then((result) => {
         if (result.value) {
-            window.location.href = "<?php echo base_url('backend/pembatalan-akun/approve/'); ?>"+id;
+            window.location.href = "<?php echo base_url('backend/pelarangan/permohonan-pelarangan/approve/'); ?>"+id;
         }
     })
 }
@@ -370,7 +370,7 @@ function rejectData(id) {
         confirmButtonText: 'Yes'
     }).then((result) => {
         if (result.value) {
-            window.location.href = "<?php echo base_url('backend/pembatalan-akun/cancel/'); ?>"+id;
+            window.location.href = "<?php echo base_url('backend/pelarangan/permohonan-pelarangan/cancel/'); ?>"+id;
         }
     })
 }

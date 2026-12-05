@@ -79,7 +79,7 @@
                                             <a href="javascript:void(0)" onclick='pembatalanData("<?php echo encrypt_decrypt('encrypt', $value->id_pengajuan); ?>","<?php echo $value->no_sppirt; ?>")' class="btn btn-success btn-xs mr-2">Approve</a>
                                             <a href="javascript:void(0)" onclick='rejectData("<?php echo encrypt_decrypt('encrypt', $value->id_pengajuan); ?>")' class="btn btn-warning btn-xs mr-2">Reject</a>
                                         <?php } if ($value->status_ptsp_product == '1') { ?>
-                                        <a href="<?php echo base_url(); ?>backend/permohonan-pembatalan/reset_permohonan/<?php echo encrypt_decrypt('encrypt', $value->id_pengajuan); ?>" class="btn btn-danger btn-xs mr-2">Reset Permohonan</a>
+                                        <a href="<?php echo base_url(); ?>backend/pembatalan/permohonan-pembatalan/reset_permohonan/<?php echo encrypt_decrypt('encrypt', $value->id_pengajuan); ?>" class="btn btn-danger btn-xs mr-2">Reset Permohonan</a>
                                         <a href="<?= !empty($value->surat_resmi_pembatalan) ? base_url('uploads/verifikasiproduk/surat_resmi_pembatalan/').$value->surat_resmi_pembatalan : ''; ?>" target="_blank" title="Lihat Surat Resmi Pembatalan" class="btn btn-info btn-xs <?= !empty($value->surat_resmi_pembatalan) ? '' : 'disabled-click'; ?> mr-2"><i class="fa fa-file"></i></a>
 
                                         <?php } ?>
@@ -269,7 +269,7 @@
 
 <script type="text/javascript" >
 function pembatalanData(id,sppirt){
-    var url = "<?php echo base_url('backend/permohonan-pembatalan/approve/'); ?>"+id;
+    var url = "<?php echo base_url('backend/pembatalan/permohonan-pembatalan/approve/'); ?>"+id;
 
     $('#modal-form-pembataan').modal('show');
     $('#form-approve').attr('action', url);
@@ -316,7 +316,7 @@ function changeNameLate(input){
 }
 
 function uploadResmi(id,nib){
-    var url = "<?php echo base_url('backend/permohonan-pembatalan/approve/'); ?>"+id;
+    var url = "<?php echo base_url('backend/pembatalan/permohonan-pembatalan/approve/'); ?>"+id;
 
     $('#modal-form-resmi-pembatalan').modal('show');
     $('#form-late-approve').attr('action', url);
@@ -335,7 +335,7 @@ function approveData(id) {
         confirmButtonText: 'Yes'
     }).then((result) => {
         if (result.value) {
-            window.location.href = "<?php echo base_url('backend/permohonan-pembatalan/approve/'); ?>"+id;
+            window.location.href = "<?php echo base_url('backend/pembatalan/permohonan-pembatalan/approve/'); ?>"+id;
         }
     })
 }
@@ -351,7 +351,7 @@ function rejectData(id) {
         confirmButtonText: 'Yes'
     }).then((result) => {
         if (result.value) {
-            window.location.href = "<?php echo base_url('backend/permohonan-pembatalan/cancel/'); ?>"+id;
+            window.location.href = "<?php echo base_url('backend/pembatalan/permohonan-pembatalan/cancel/'); ?>"+id;
         }
     })
 }
