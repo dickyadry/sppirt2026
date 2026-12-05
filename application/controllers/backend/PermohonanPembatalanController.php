@@ -461,7 +461,7 @@ class PermohonanPembatalanController extends MY_Controller {
 		$id = strip_tags($id);
 		$id = encrypt_decrypt('decrypt', $id);
 
-		$url_return = "backend/pembatalan/pembatalan/permohonan-pembatalan";
+		$url_return = "backend/pembatalan/permohonan-pembatalan";
 
 		if (isset($this->input_data['url_return']) && !empty($this->input_data['url_return'])) {
 			$url_return = $this->input_data['url_return'];
@@ -529,7 +529,7 @@ class PermohonanPembatalanController extends MY_Controller {
 		send_notification($data_notification);
 	
 		$this->session->set_flashdata("success", "Pembatalan berhasil ditolak");
-		redirect("backend/pembatalan/pembatalan/permohonan-pembatalan");
+		redirect("backend/pembatalan/permohonan-pembatalan");
 	}
 
 
