@@ -483,7 +483,7 @@ class PembatalanCPPOBController extends MY_Controller {
 		);
 		send_notification($data_notification);
 
-		$this->session->set_flashdata("success", "Pembatalan berhasil");
+		$this->session->set_flashdata("success", "Pelarangan 3 tahun berhasil");
 		redirect($url_return);
 	}
 
@@ -507,7 +507,7 @@ class PembatalanCPPOBController extends MY_Controller {
 		);
 		send_notification($data_notification);
 		
-		$this->session->set_flashdata("success", "Pembatalan berhasil ditolak");
+		$this->session->set_flashdata("success", "Pelarangan 3 tahun berhasil ditolak");
 		redirect("backend/pelarangan/permohonan-pelarangan");
 	}
 
@@ -713,7 +713,7 @@ class PembatalanCPPOBController extends MY_Controller {
 		$this->load->helper('string');
 		$random = random_string('alnum', 4);
 		$config = [
-			'file_name' => 'Surat-Resmi-Pembatalan-' . date('d-m-Y') . '-' . $random,
+			'file_name' => 'Surat-Resmi-Pelarangan-3-Tahun-' . date('d-m-Y') . '-' . $random,
 			'upload_path' => './uploads/pengawasan/surat_resmi_pembatalan',
 			'allowed_types' => 'pdf|doc|docx',
 			'max_size' => '10000',
@@ -730,7 +730,7 @@ class PembatalanCPPOBController extends MY_Controller {
 				if (!$this->upload->do_upload('resmi_pembatalan')) {
 					$response = array(
 						'status'	=>	'false',
-						'text'		=>	'Gagal Upload surat resmi pembatalan. Silakan coba beberapa saat lagi.'
+						'text'		=>	'Gagal Upload surat resmi pelarangan 3 tahun. Silakan coba beberapa saat lagi.'
 					);
 				}
 				else {

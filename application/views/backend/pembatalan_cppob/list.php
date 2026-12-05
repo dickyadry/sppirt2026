@@ -214,28 +214,28 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">Form Persetujuan Penangguhan Akun</h5>
+                <h5 class="modal-title" id="exampleModalLabel">Form Pelarangan 3 Tahun</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <h4>Dengan mengisi form ini anda akan menyetujui penangguhan akun dengan NIB: <span id="nib"></span></h4>
+                <h4>Dengan mengisi form ini anda akan menyetujui pelarangan 3 Tahun akun dengan NIB: <span id="nib"></span></h4>
                 <form class="row g-3 needs-validation" id="form-approve" novalidate method="POST" action="" enctype="multipart/form-data">
                     <div class="col-md-12">
                         
                     </div>
                     <div class="col-md-12" style="padding-top: 20px;">
-                        <label class="form-label col-md-12">Unggah Surat Resmi Pembekuan</label>
+                        <label class="form-label col-md-12">Unggah Surat Resmi Pelarangan 3 Tahun</label>
                         <div class="btn-group col-md-12" style="padding-bottom: 7px;">
                             <button type="button" class="btn btn-primary" id="upload_button">
                                 <i class="fa fa-upload"></i>
-                                <span>Unggah Surat Resmi Pembekuan</span>
+                                <span>Unggah Surat Resmi Pelarangan 3 Tahun</span>
                             </button>
                         </div>
                         <input type="file" id="resmi_pembatalan" name="resmi_pembatalan" accept="application/pdf,application/,application/doc" onchange="changeName(this)" style="display: none;">
                         <p class="text-danger mb-0" style="">*) Tipe file: pdf *) Maks. ukuran file: 3 MB</p>
                         <br>
                         <span id="file-name"></span>
-                        <h4 id="doc-template">Untuk contoh format surat resmi pembekuan <a href="<?= base_url() ?>assets/backend/template_dokumen/contoh_format_pembekuan_ptsp.pdf" target="_blank"><br>Lihat Disini.</a></h4>
+                        <h4 id="doc-template">Untuk contoh format surat resmi pelarangan 3 tahun <a href="<?= base_url() ?>assets/backend/template_dokumen/contoh_format_pelarangan_3_tahun_ptsp.pdf" target="_blank"><br>Lihat Disini.</a></h4>
                     </div>
                     <div class="col-md-12" style="padding-top: 20px;">
                         <label class="form-label"></label>
@@ -255,14 +255,14 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">Form Penolakan Penangguhan Akun</h5>
+                <h5 class="modal-title" id="exampleModalLabel">Form Penolakan Pelarangan 3 Tahun</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <h4>Dengan mengisi form ini anda akan menolak penangguhan akun dengan NIB: <span id="nib_tolak_penangguhan"></span></h4>
+                <h4>Dengan mengisi form ini anda akan menolak permohonan pelarangan 3 tahun akun dengan NIB: <span id="nib_tolak_penangguhan"></span></h4>
                 <form class="row g-3 needs-validation" id="form-cancel" novalidate method="POST" action="" enctype="multipart/form-data">
                     <div class="col-md-12" style="padding-top: 20px;">
-                        <label class="form-label">Alasan Penolakan Penangguhan akun</label>
+                        <label class="form-label">Alasan Penolakan Pelarangan 3 Tahun</label>
                         <textarea class="form-control" name="alasan_penolakan_penangguhan_akun" id="alasan_penolakan_penangguhan_akun" style="height: 300px;"></textarea>
                     </div>
                     <div class="col-md-12" style="padding-top: 20px;">
