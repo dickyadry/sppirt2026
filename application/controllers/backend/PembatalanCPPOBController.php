@@ -782,6 +782,12 @@ class PembatalanCPPOBController extends MY_Controller {
 			$where["tb_user.id_provinsi"] = $user['id_provinsi'];
 		}
 
+		if(!empty($user['id_prov'])){
+			$where["tb_user.id_provinsi"] = $user['id_provinsi'];
+		}
+		if(!empty($user['id_kota'])){
+			$where["tb_user.id_kota"] = $user['id_kota'];
+		}
 
 		$query = [
 			'table' => 'tb_user',
@@ -998,7 +1004,7 @@ class PembatalanCPPOBController extends MY_Controller {
 		$column_order = [null, 'tb_provinsi.nama_provinsi', 'tb_kota.nama_kota', 'tb_user.nib', 'tb_user.nama_pelaku_usaha', 'tb_user.alamat_usaha', 'tb_user.alasan_pembatalan_cara_pembuatan', 'tb_user.created_at'];
 		$column_search = [];
 		$order = ['tb_user.created_at' => 'DESC'];
-
+		
 		$where["tb_user.id_role"] = 2;
 		$where["tb_user.status_dikembalikan"] = "0";
 		$where["tb_user.jenis_pengajuan"] = "larangan_3_tahun";
