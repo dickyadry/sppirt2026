@@ -880,10 +880,10 @@ class PermohonanPembatalanController extends MY_Controller {
 				'id_pengajuan'
 			);
 
-			$this->session->set_flashdata("success", "Reset permohonan pencabutan berhasil");
+			$this->session->set_flashdata("success", "Reset permohonan pembatalan berhasil");
 			redirect("backend/pembatalan/permohonan-pembatalan");
 		} catch (Exception $e) {
-			$this->session->set_flashdata("error", "Gagal reset permohonan pencabutan");
+			$this->session->set_flashdata("error", "Gagal reset permohonan pembatalan");
 			redirect("backend/pembatalan/permohonan-pembatalan");
 		}
 	}

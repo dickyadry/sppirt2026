@@ -186,6 +186,7 @@ $route['backend/pembatalan/pembatalan-disetujui'] = 'backend/PermohonanPembatala
 $route['backend/pembatalan/pembatalan-ditolak'] = 'backend/PermohonanPembatalanController/pembatalan_ditolak';
 $route['backend/pembatalan/permohonan-pembatalan/approve/(:any)'] = 'backend/PermohonanPembatalanController/approve/$1';
 $route['backend/pembatalan/permohonan-pembatalan/cancel/(:any)'] = 'backend/PermohonanPembatalanController/cancel/$1';
+$route['backend/pembatalan/permohonan-pembatalan/reset_permohonan/(:any)'] = 'backend/PermohonanPembatalanController/reset_permohonan/$1';
 /// PEMBATALAN PTSP ///
 
 /// PENCABUTAN ///
