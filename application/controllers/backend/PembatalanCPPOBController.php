@@ -34,7 +34,7 @@ class PembatalanCPPOBController extends MY_Controller {
 
 		$data = [
 			'title' => 'Permohonan Pelarangan 3 Tahun',
-			'breadcrumb' => breadcrumb('Permohonan Pelarangan 3 Tahun', 'backend/pembatalan-akun/permohonan-pembatalan')
+			'breadcrumb' => breadcrumb('Permohonan Pelarangan 3 Tahun', 'backend/pelarangan/permohonan-pelarangan')
 		];
 
 		$limit = isset($this->input_data['limit'])?$this->input_data['limit']:10;
@@ -125,8 +125,8 @@ class PembatalanCPPOBController extends MY_Controller {
 		$data['total_data'] = $total_data;
 		$data['limit'] = $limit;
 		$data['start'] = $start;
-		$data['pagination'] = $this->paging_page('backend/pembatalan-akun/permohonan-pembatalan',$limit,$total_data);
-		$data['export_url'] = base_url('backend/pembatalan-akun/permohonan-pembatalan/export-excel');
+		$data['pagination'] = $this->paging_page('backend/pelarangan/permohonan-pelarangan',$limit,$total_data);
+		$data['export_url'] = base_url('backend/pelarangan/permohonan-pelarangan/export-excel');
 
 		$this->template->load('template/backend', 'backend/pembatalan_cppob/list', $data);
 	}
@@ -134,7 +134,7 @@ class PembatalanCPPOBController extends MY_Controller {
 	public function pembatalan_disetujui(){
 		$data = [
 			'title' => 'Pelarangan 3 Tahun Disetujui',
-			'breadcrumb' => breadcrumb('Pelarangan 3 Tahun Disetujui', 'backend/pembatalan-akun/pembatalan-disetujui')
+			'breadcrumb' => breadcrumb('Pelarangan 3 Tahun Disetujui', 'backend/pelarangan/permohonan-pelarangan')
 		];
 
 		$limit = isset($this->input_data['limit'])?$this->input_data['limit']:10;
@@ -225,8 +225,8 @@ class PembatalanCPPOBController extends MY_Controller {
 		$data['total_data'] = $total_data;
 		$data['limit'] = $limit;
 		$data['start'] = $start;
-		$data['pagination'] = $this->paging_page('backend/pembatalan-akun/pembatalan-disetujui',$limit,$total_data);
-		$data['export_url'] = base_url('backend/pembatalan-akun/pembatalan-disetujui/export-excel');
+		$data['pagination'] = $this->paging_page('backend/pelarangan/pelarangan-disetujui',$limit,$total_data);
+		$data['export_url'] = base_url('backend/pelarangan/pelarangan-disetujui/export-excel');
 
 		$this->template->load('template/backend', 'backend/pembatalan_cppob/list', $data);
 	}
@@ -234,7 +234,7 @@ class PembatalanCPPOBController extends MY_Controller {
 	public function pembatalan_ditolak(){
 		$data = [
 			'title' => 'Pelarangan 3 Tahun Ditolak',
-			'breadcrumb' => breadcrumb('Pelarangan 3 Tahun Ditolak', 'backend/pembatalan-akun/pembatalan-ditolak')
+			'breadcrumb' => breadcrumb('Pelarangan 3 Tahun Ditolak', 'backend/pelarangan/pelarangan-ditolak')
 		];
 
 		$limit = isset($this->input_data['limit'])?$this->input_data['limit']:10;
@@ -443,7 +443,7 @@ class PembatalanCPPOBController extends MY_Controller {
 		$id = strip_tags($nib);
 		$id = encrypt_decrypt('decrypt', $id);
 
-		$url_return = "backend/pembatalan-akun/permohonan-pembatalan";
+		$url_return = "backend/pelarangan/permohonan-pelarangan";
 
 		if (isset($this->input_data['url_return']) && !empty($this->input_data['url_return'])) {
 			$url_return = $this->input_data['url_return'];
@@ -508,7 +508,7 @@ class PembatalanCPPOBController extends MY_Controller {
 		send_notification($data_notification);
 		
 		$this->session->set_flashdata("success", "Pembatalan berhasil ditolak");
-		redirect("backend/pembatalan-akun/permohonan-pembatalan");
+		redirect("backend/pelarangan/permohonan-pelarangan");
 	}
 
 	public function reactivate_akun(){

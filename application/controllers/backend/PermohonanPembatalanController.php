@@ -37,7 +37,7 @@ class PermohonanPembatalanController extends MY_Controller {
 
 		$data = [
 			'title' => 'Permohonan Pembatalan',
-			'breadcrumb' => breadcrumb('Permohonan Pembatalan', 'backend/permohonan-pembatalan')
+			'breadcrumb' => breadcrumb('Permohonan Pembatalan', 'backend/pembatalan/permohonan-pembatalan')
 		];
 
 		$limit = isset($this->input_data['limit'])?$this->input_data['limit']:10;
@@ -159,7 +159,7 @@ class PermohonanPembatalanController extends MY_Controller {
 			$data['total_data'] = $total_data;
 			$data['limit'] = $limit;
 			$data['start'] = $start;
-			$data['pagination'] = $this->paging_page('backend/permohonan-pembatalan',$limit,$total_data);
+			$data['pagination'] = $this->paging_page('backend/pembatalan/permohonan-pembatalan',$limit,$total_data);
 			
 			$query = $this->provinsi_model->source();
 			$data['provinsi'] = $query->get()->result();
@@ -186,7 +186,7 @@ class PermohonanPembatalanController extends MY_Controller {
 
 		$data = [
 			'title' => 'Permohonan Pembatalan Disetujui',
-			'breadcrumb' => breadcrumb('Permohonan Pembatalan Disetujui', 'backend/permohonan-pembatalan')
+			'breadcrumb' => breadcrumb('Permohonan Pembatalan Disetujui', 'backend/pembatalan/permohonan-pembatalan')
 		];
 
 		$limit = isset($this->input_data['limit'])?$this->input_data['limit']:10;
@@ -309,7 +309,7 @@ class PermohonanPembatalanController extends MY_Controller {
 			$data['total_data'] = $total_data;
 			$data['limit'] = $limit;
 			$data['start'] = $start;
-			$data['pagination'] = $this->paging_page('backend/permohonan-pembatalan',$limit,$total_data);
+			$data['pagination'] = $this->paging_page('backend/pembatalan/permohonan-pembatalan',$limit,$total_data);
 			
 			$query = $this->provinsi_model->source();
 			$data['provinsi'] = $query->get()->result();
@@ -325,7 +325,7 @@ class PermohonanPembatalanController extends MY_Controller {
 
 		$data = [
 			'title' => 'Permohonan Pembatalan Ditolak',
-			'breadcrumb' => breadcrumb('Permohonan Pembatalan Ditolak', 'backend/permohonan-pembatalan')
+			'breadcrumb' => breadcrumb('Permohonan Pembatalan Ditolak', 'backend/pembatalan/permohonan-pembatalan')
 		];
 
 		$limit = isset($this->input_data['limit'])?$this->input_data['limit']:10;
@@ -446,7 +446,7 @@ class PermohonanPembatalanController extends MY_Controller {
 			$data['total_data'] = $total_data;
 			$data['limit'] = $limit;
 			$data['start'] = $start;
-			$data['pagination'] = $this->paging_page('backend/permohonan-pembatalan',$limit,$total_data);
+			$data['pagination'] = $this->paging_page('backend/pembatalan/permohonan-pembatalan',$limit,$total_data);
 			
 			$query = $this->provinsi_model->source();
 			$data['provinsi'] = $query->get()->result();
@@ -461,7 +461,7 @@ class PermohonanPembatalanController extends MY_Controller {
 		$id = strip_tags($id);
 		$id = encrypt_decrypt('decrypt', $id);
 
-		$url_return = "backend/permohonan-pembatalan";
+		$url_return = "backend/pembatalan/pembatalan/permohonan-pembatalan";
 
 		if (isset($this->input_data['url_return']) && !empty($this->input_data['url_return'])) {
 			$url_return = $this->input_data['url_return'];
@@ -529,7 +529,7 @@ class PermohonanPembatalanController extends MY_Controller {
 		send_notification($data_notification);
 	
 		$this->session->set_flashdata("success", "Pembatalan berhasil ditolak");
-		redirect("backend/permohonan-pembatalan");
+		redirect("backend/pembatalan/pembatalan/permohonan-pembatalan");
 	}
 
 
@@ -881,10 +881,10 @@ class PermohonanPembatalanController extends MY_Controller {
 			);
 
 			$this->session->set_flashdata("success", "Reset permohonan pencabutan berhasil");
-			redirect("backend/permohonan-pembatalan");
+			redirect("backend/pembatalan/permohonan-pembatalan");
 		} catch (Exception $e) {
 			$this->session->set_flashdata("error", "Gagal reset permohonan pencabutan");
-			redirect("backend/permohonan-pembatalan");
+			redirect("backend/pembatalan/permohonan-pembatalan");
 		}
 	}
 	
