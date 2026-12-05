@@ -775,7 +775,7 @@ class PembatalanCPPOBController extends MY_Controller {
 		$where['tb_user.deleted_at'] = null;
 
 		if(!empty($user['id_prov'])){
-			$where["tb_user.id_provinsi"] = $user['id_provinsi'];
+			$where["tb_user.id_provinsi"] = $user['id_prov'];
 		}
 		if(!empty($user['id_kota'])){
 			$where["tb_user.id_kota"] = $user['id_kota'];
@@ -889,7 +889,7 @@ class PembatalanCPPOBController extends MY_Controller {
 		$where['tb_user.deleted_at'] = null;
 
 		if(!empty($user['id_prov'])){
-			$where["tb_user.id_provinsi"] = $user['id_provinsi'];
+			$where["tb_user.id_provinsi"] = $user['id_prov'];
 		}
 		if(!empty($user['id_kota'])){
 			$where["tb_user.id_kota"] = $user['id_kota'];
@@ -1003,7 +1003,7 @@ class PembatalanCPPOBController extends MY_Controller {
 		$where['tb_user.deleted_at'] = null;
 
 		if(!empty($user['id_prov'])){
-			$where["tb_user.id_provinsi"] = $user['id_provinsi'];
+			$where["tb_user.id_provinsi"] = $user['id_prov'];
 		}
 		if(!empty($user['id_kota'])){
 			$where["tb_user.id_kota"] = $user['id_kota'];
