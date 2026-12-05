@@ -771,6 +771,7 @@ class PembatalanCPPOBController extends MY_Controller {
 
 		$where["tb_user.id_role"] = 2;
 		$where["tb_user.status_dikembalikan"] = "2";
+		$where["tb_user.jenis_pengajuan"] = "larangan_3_tahun";
 		$where['tb_user.deleted_at'] = null;
 
 		if ($user['id_role'] == 3  || $role_id == 4) {
@@ -885,6 +886,7 @@ class PembatalanCPPOBController extends MY_Controller {
 
 		$where["tb_user.id_role"] = 2;
 		$where["tb_user.status_dikembalikan"] = "1";
+		$where["tb_user.jenis_pengajuan"] = "larangan_3_tahun";
 		$where['tb_user.deleted_at'] = null;
 
 		if ($user['id_role'] == 3 || $role_id == 4) {
@@ -999,6 +1001,7 @@ class PembatalanCPPOBController extends MY_Controller {
 
 		$where["tb_user.id_role"] = 2;
 		$where["tb_user.status_dikembalikan"] = "0";
+		$where["tb_user.jenis_pengajuan"] = "larangan_3_tahun";
 		$where['tb_user.deleted_at'] = null;
 
 		if ($user['id_role'] == 3 || $role_id == 4) {
