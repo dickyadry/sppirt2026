@@ -774,20 +774,13 @@ class PembatalanCPPOBController extends MY_Controller {
 		$where["tb_user.jenis_pengajuan"] = "larangan_3_tahun";
 		$where['tb_user.deleted_at'] = null;
 
-		if ($user['id_role'] == 3  || $role_id == 4) {
-			$where["tb_user.id_kota"] = $user['id_kota'];
-		}
-
-		if ($user['id_role'] == 5 || $role_id == 11) {
-			$where["tb_user.id_provinsi"] = $user['id_provinsi'];
-		}
-
 		if(!empty($user['id_prov'])){
 			$where["tb_user.id_provinsi"] = $user['id_provinsi'];
 		}
 		if(!empty($user['id_kota'])){
 			$where["tb_user.id_kota"] = $user['id_kota'];
 		}
+
 
 		$query = [
 			'table' => 'tb_user',
@@ -895,12 +888,11 @@ class PembatalanCPPOBController extends MY_Controller {
 		$where["tb_user.jenis_pengajuan"] = "larangan_3_tahun";
 		$where['tb_user.deleted_at'] = null;
 
-		if ($user['id_role'] == 3 || $role_id == 4) {
-			$where["tb_user.id_kota"] = $user['id_kota'];
-		}
-
-		if ($user['id_role'] == 5 || $role_id == 11) {
+		if(!empty($user['id_prov'])){
 			$where["tb_user.id_provinsi"] = $user['id_provinsi'];
+		}
+		if(!empty($user['id_kota'])){
+			$where["tb_user.id_kota"] = $user['id_kota'];
 		}
 
 
@@ -1010,12 +1002,11 @@ class PembatalanCPPOBController extends MY_Controller {
 		$where["tb_user.jenis_pengajuan"] = "larangan_3_tahun";
 		$where['tb_user.deleted_at'] = null;
 
-		if ($user['id_role'] == 3 || $role_id == 4) {
-			$where["tb_user.id_kota"] = $user['id_kota'];
-		}
-
-		if ($user['id_role'] == 5 || $role_id == 11) {
+		if(!empty($user['id_prov'])){
 			$where["tb_user.id_provinsi"] = $user['id_provinsi'];
+		}
+		if(!empty($user['id_kota'])){
+			$where["tb_user.id_kota"] = $user['id_kota'];
 		}
 
 
