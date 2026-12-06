@@ -170,15 +170,26 @@ $route['backend/download-template-verifikasi/(:any)'] = 'backend/ImportVerifikas
 // $route['backend/pengajuan-pencabutan/save-submission'] = 'backend/PermohonanPembatalanController/save_submission';
 
 /// PELARANGAN PTSP ///
-$route['backend/pelarangan/permohonan-pelarangan'] = 'backend/PembatalanCPPOBController/index';
-$route['backend/pelarangan/pelarangan-disetujui'] = 'backend/PembatalanCPPOBController/pembatalan_disetujui';
-$route['backend/pelarangan/pelarangan-ditolak'] = 'backend/PembatalanCPPOBController/pembatalan_ditolak';
-$route['backend/pelarangan/permohonan-pelarangan/approve/(:any)'] = 'backend/PembatalanCPPOBController/approve/$1';
-$route['backend/pelarangan/permohonan-pelarangan/cancel/(:any)'] = 'backend/PembatalanCPPOBController/cancel/$1';
-$route['backend/pelarangan/permohonan-pelarangan/export-excel'] = 'backend/PembatalanCPPOBController/permohonan_pembatalan_export_excel';
-$route['backend/pelarangan/pelarangan-disetujui/export-excel'] = 'backend/PembatalanCPPOBController/pembatalan_disetujui_export_excel';
-$route['backend/pelarangan/pelarangan-ditolak/export-excel'] = 'backend/PembatalanCPPOBController/pembatalan_ditolak_export_excel';
+$route['backend/pelarangan/permohonan-pelarangan'] = 'backend/PelaranganController/index';
+$route['backend/pelarangan/pelarangan-disetujui'] = 'backend/PelaranganController/pelarangan_disetujui';
+$route['backend/pelarangan/pelarangan-ditolak'] = 'backend/PelaranganController/pelarangan_ditolak';
+$route['backend/pelarangan/permohonan-pelarangan/approve/(:any)'] = 'backend/PelaranganController/approve/$1';
+$route['backend/pelarangan/permohonan-pelarangan/cancel/(:any)'] = 'backend/PelaranganController/cancel/$1';
+$route['backend/pelarangan/permohonan-pelarangan/export-excel'] = 'backend/PelaranganController/permohonan_pelarangan_export_excel';
+$route['backend/pelarangan/pelarangan-disetujui/export-excel'] = 'backend/PelaranganController/pelarangan_disetujui_export_excel';
+$route['backend/pelarangan/pelarangan-ditolak/export-excel'] = 'backend/PelaranganController/pelarangan_ditolak_export_excel';
 /// PELARANGAN PTSP ///
+
+/// PEMBEKUAN PTSP ///
+$route['backend/pembekuan/permohonan-pelarangan'] = 'backend/PembekuanController/index';
+$route['backend/pembekuan/pelarangan-disetujui'] = 'backend/PembekuanController/pembekuan__disetujui';
+$route['backend/pelarangan/pelarangan-ditolak'] = 'backend/PembekuanController/pembekuan__ditolak';
+$route['backend/pelarangan/permohonan-pelarangan/approve/(:any)'] = 'backend/PembekuanController/approve/$1';
+$route['backend/pelarangan/permohonan-pelarangan/cancel/(:any)'] = 'backend/PembekuanController/cancel/$1';
+$route['backend/pelarangan/permohonan-pelarangan/export-excel'] = 'backend/PembekuanController/permohonan_pembekuan__export_excel';
+$route['backend/pelarangan/pelarangan-disetujui/export-excel'] = 'backend/PembekuanController/pembekuan__disetujui_export_excel';
+$route['backend/pelarangan/pelarangan-ditolak/export-excel'] = 'backend/PembekuanController/pembekuan__ditolak_export_excel';
+/// PEMBEKUAN PTSP ///
 
 /// PEMBATALAN PTSP ///
 $route['backend/pembatalan/permohonan-pembatalan'] = 'backend/PermohonanPembatalanController/index';

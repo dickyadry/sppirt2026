@@ -21,12 +21,7 @@ class PembekuanController extends MY_Controller {
 		$this->monitoring_product_model = new GeneralModel("tb_monitoring_product");
 		$this->input_data_produk_model = new GeneralModel("tb_input_data_produk");
 
-
 		$this->userlog = $this->session->userdata('userData');
-
-		// print_r($this->userlog);
-		// die();
-
 
 	}
 
