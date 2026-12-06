@@ -415,7 +415,7 @@ class PembekuanController extends MY_Controller {
 			$upload_permohonan = $this->cek_resmi_pembekuan($id);
 
 			if ($upload_permohonan['status'] == 'true') {
-				$pembekuan_data['surat_resmi_pembekuan'] = $upload_permohonan['text'];
+				$pembekuan_data['surat_resmi_pembatalan'] = $upload_permohonan['text'];
 			}
 			else{
 				$this->session->set_flashdata("error", $upload_permohonan['text']);
@@ -484,7 +484,7 @@ class PembekuanController extends MY_Controller {
 
 		if (isset($cek['surat_resmi_pembatalan'])) {
 			if (!empty($_FILES['resmi_pembekuan']['name'])) {
-				if (!$this->upload->do_upload('resmi_pembekuan')) {
+				if (!$this->upload->do_upload('resmi_pembatalan')) {
 					$response = array(
 						'status'	=>	'false',
 						'text'		=>	'Gagal Upload surat resmi pembekuan. Silakan coba beberapa saat lagi.'
@@ -500,7 +500,7 @@ class PembekuanController extends MY_Controller {
 			}
 		}
 		else{
-			if (!empty($_FILES['resmi_pembatalan']['name'])) {
+			if (!empty($_FILES['resmi_pembekuan']['name'])) {
 				if (!$this->upload->do_upload('resmi_pembatalan')) {
 					$response = array(
 						'status'	=>	'false',

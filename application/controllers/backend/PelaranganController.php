@@ -405,7 +405,7 @@ class PelaranganController extends MY_Controller {
 			$upload_permohonan = $this->cek_resmi_pelarangan($id);
 
 			if ($upload_permohonan['status'] == 'true') {
-				$pelarangan_data['surat_resmi_pelarangan'] = $upload_permohonan['text'];
+				$pelarangan_data['surat_resmi_pembatalan'] = $upload_permohonan['text'];
 			}
 			else{
 				$this->session->set_flashdata("error", $upload_permohonan['text']);
@@ -472,7 +472,7 @@ class PelaranganController extends MY_Controller {
 		$cek = $this->db->get_where('tb_user', ['nib' => $nib])->row_array();
 
 		if (isset($cek['surat_resmi_pembatalan'])) {
-			if (!empty($_FILES['resmi_pembatalan']['name'])) {
+			if (!empty($_FILES['resmi_pelarangan']['name'])) {
 				if (!$this->upload->do_upload('resmi_pembatalan')) {
 					$response = array(
 						'status'	=>	'false',
