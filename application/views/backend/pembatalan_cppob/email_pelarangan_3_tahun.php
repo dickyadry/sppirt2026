@@ -109,7 +109,7 @@ $tanggal_selesai = htmlspecialchars(
                             line-height:1.4;
                             color:#222222;
                         ">
-                            Pelarangan Penggunaan Akun Selama 3 Tahun
+                            Pelarangan Selama 3 Tahun
                         </h2>
 
                         <!-- GREETING -->
