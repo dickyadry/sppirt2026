@@ -5,8 +5,20 @@
         background-color: #cccccc;
         border-color: #cccccc;
     }
+    #alasan_penolakan {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        border-radius: 6px;
+    }
+    #alasan_penolakan.is-invalid {
+        border: 1px solid #dc3545 !important;
+    }
+    #alasan_penolakan.is-invalid:focus {
+        box-shadow: 0 0 0 0.1rem rgba(220, 53, 69, 0.15);
+    }
 </style>
-<div class="row">    
+<div class="row">
     <div class="col-12 text-right mb-2">
         <form action="" method="GET">
             <div class="form-row form_pelaku_usaha form_dinkes">
@@ -16,10 +28,8 @@
                 <div class="form-group col-md-4">
                 </div>
                 <div class="form-group col-md-4">
-
                     <label>Cari Berdasarkan NIB/No. SPPIRT</label>
                     <input type="text" class="form-control" name="q" value="<?php echo isset($_GET['q'])?$this->security->xss_clean(htmlspecialchars(stripslashes($_GET['q']))):''; ?>">
-
                 </div>
                 <div class="form-group col-md-2">
                     <label>&nbsp;</label>
@@ -60,7 +70,6 @@
                                     <?php }else{ ?>
                                         <?php echo $value->no_sppirt; ?>
                                     <?php } ?>
-
                                     <br>Masa Berlaku:<br> <i><font color="purple"><?php echo date('d-m-Y', strtotime('+5 years', strtotime($value->tgl_pengajuan))); ?></font></i></td>
                                 <td><?php echo $value->nama_produk_pangan; ?></td>
                                 <td>
@@ -74,32 +83,23 @@
                                 <td><?php echo date('d-m-Y', strtotime($value->tgl_pengajuan)); ?></td>
                                 <td>
                                     <div class="d-flex">
-
                                         <?php if($value->status_ptsp_product=='0' && $this->userlog['id_role'] != 5 && $this->userlog['id_role'] != 3 && $this->userlog['id_role'] != 2){ ?>
                                             <a href="javascript:void(0)" onclick='pencabutanData("<?php echo encrypt_decrypt('encrypt', $value->id_pengajuan); ?>","<?php echo $value->no_sppirt; ?>")' class="btn btn-success btn-xs mr-2">Approve</a>
                                             <a href="javascript:void(0)" onclick='rejectData("<?php echo encrypt_decrypt('encrypt', $value->id_pengajuan); ?>")' class="btn btn-warning btn-xs mr-2">Reject</a>
                                         <?php } if ($value->status_ptsp_product == '1') { ?>
                                         <a href="<?php echo base_url(); ?>backend/pencabutan/reset_permohonan/<?php echo encrypt_decrypt('encrypt', $value->id_pengajuan); ?>" class="btn btn-danger btn-xs mr-2">Reset Permohonan</a>
-                                        <a href="<?= !empty($value->surat_resmi_pembatalan) ? base_url('uploads/verifikasiproduk/surat_resmi_pembatalan/').$value->surat_resmi_pembatalan : ''; ?>" target="_blank" title="Lihat Surat Resmi Pembatalan" class="btn btn-info btn-xs <?= !empty($value->surat_resmi_pembatalan) ? '' : 'disabled-click'; ?> mr-2"><i class="fa fa-file"></i></a>
-
+                                        <a href="<?= !empty($value->surat_resmi_pembatalan) ? base_url('uploads/verifikasiproduk/surat_resmi_pembatalan/').$value->surat_resmi_pembatalan : ''; ?>" target="_blank" title="Lihat Surat Resmi Pencabutan" class="btn btn-info btn-xs <?= !empty($value->surat_resmi_pembatalan) ? '' : 'disabled-click'; ?> mr-2"><i class="fa fa-file"></i></a>
                                         <?php } ?>
-
                                         <a href="<?= !empty($value->surat_rekomendasi_pembatalan) ? base_url('uploads/verifikasiproduk/surat_rekomendasi_pembatalan/').$value->surat_rekomendasi_pembatalan : ''; ?>" target="_blank" title="Lihat Surat Rekomendasi Pembatalan" class="btn btn-info btn-xs mr-2 <?= !empty($value->surat_rekomendasi_pembatalan) ? '' : 'disabled-click'; ?>"><i class="fa fa-file"></i></a>
-                                        
                                         <?php if($this->userlog['id_role'] != 2){ ?>
-
                                             <?php if ($value->status_ptsp_product=='1' && ($this->userlog['id_role'] == 4 || $this->userlog['id_role'] == 8)) { ?>
                                                 <a href="javascript:void(0)" onclick='uploadResmi("<?php echo encrypt_decrypt('encrypt', $value->id_pengajuan); ?>","<?php echo $value->no_sppirt; ?>")' title="Upload Surat Rekomendasi Pembatalan" class="btn btn-primary btn-xs mr-2"><i class="fa fa-cloud-upload fa-lg"></i></a>
                                             <?php } ?>
-
                                             <?php if ($value->status_ptsp_product=='0' && ($this->userlog['id_role'] == 3 || $this->userlog['id_role'] == 5)) { ?>
                                                 <a href="javascript:void(0)" onclick='uploadRekomendasi("<?php echo encrypt_decrypt('encrypt', $value->id_pengajuan); ?>")' title="Upload Surat Rekomendasi Pembatalan" class="btn btn-primary btn-xs mr-2"><i class="fa fa-cloud-upload fa-lg"></i></a>
                                             <?php } ?>
-
                                         <?php } ?>
-
                                         <a href="<?php echo base_url(); ?>backend/irtp/detail/<?php echo encrypt_decrypt('encrypt', $value->id_pengajuan); ?>" target="_blank" title="Lihat Detail data" class="btn btn-warning btn-xs mr-2"><i class="fa fa-eye"></i></a>
-                                        
                                     </div>
                                 </td>
                             </tr>
@@ -130,7 +130,6 @@
         </div>
     </div>
 </div>
-
 <div class="modal" id="modal-sppirt" tabindex="-1" role="dialog">
   <div class="modal-dialog modal-center" role="document">
     <div class="modal-content">
@@ -152,28 +151,28 @@
     </div>
   </div>
 </div>
-
 <div class="modal fade" id="modal-form-resmi-pencabutan" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">Form Unggah Surat Resmi Pembatalan</h5>
+                <h5 class="modal-title" id="exampleModalLabel">Form Unggah Surat Resmi Pencabutan</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <form class="row g-3 needs-validation" id="form-late-approve" novalidate method="POST" action="" enctype="multipart/form-data">
                     <input type="hidden" name="url_return" value="backend/pencabutan/pencabutan-disetujui">
                     <div class="col-md-12" style="padding-top: 20px;">
-                        <label class="form-label col-md-12">Unggah Surat Resmi Pembatalan</label>
+                        <label class="form-label col-md-12">Unggah Surat Resmi Pencabutan</label>
                         <div class="btn-group col-md-12" style="padding-bottom: 7px;">
                             <button type="button" class="btn btn-primary" id="late_upload_button">
                                 <i class="fa fa-upload"></i>
-                                <span>Unggah Surat Resmi Pembatalan</span>
+                                <span>Unggah Surat Resmi Pencabutan</span>
                             </button>
                         </div>
                         <input type="file" id="resmi_late_pencabutan" name="resmi_pencabutan" accept="application/pdf,application/,application/doc" onchange="changeNameLate(this)" style="display: none;">
                         <br>
                         <span id="file-name-late"></span>
+                        <div class="text-danger mt-2" id="file-error-late" style="display:none;">Surat resmi pencabutan wajib diunggah.</div>
                         <h4 id="doc-template">Untuk contoh format surat resmi pencabutan <a href="<?= base_url() ?>assets/backend/template_dokumen/contoh_format_pembatalan_ptsp.pdf" target="_blank"><br>Lihat Disini.</a></h4>
                     </div>
                     <div class="col-md-12" style="padding-top: 20px;">
@@ -188,8 +187,7 @@
         </div>
     </div>
 </div>
-
-<div class="modal fade" id="modal-form-pembataan" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<div class="modal fade" id="modal-form-pencabutan" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
@@ -200,19 +198,19 @@
                 <h4>Dengan mengisi form ini anda akan menyetujui Pencabutan verifikasi PIRT dengan nomor: <span id="sppirt"></span></h4>
                 <form class="row g-3 needs-validation" id="form-approve" novalidate method="POST" action="" enctype="multipart/form-data">
                     <div class="col-md-12">
-                        
                     </div>
                     <div class="col-md-12" style="padding-top: 20px;">
-                        <label class="form-label col-md-12">Unggah Surat Resmi Pembatalan</label>
+                        <label class="form-label col-md-12">Unggah Surat Resmi Pencabutan</label>
                         <div class="btn-group col-md-12" style="padding-bottom: 7px;">
                             <button type="button" class="btn btn-primary" id="upload_button">
                                 <i class="fa fa-upload"></i>
-                                <span>Unggah Surat Resmi Pembatalan</span>
+                                <span>Unggah Surat Resmi Pencabutan</span>
                             </button>
                         </div>
                         <input type="file" id="resmi_pencabutan" name="resmi_pencabutan" accept="application/pdf,application/,application/doc" onchange="changeName(this)" style="display: none;">
                         <br>
-                        <span id="file-name"></span>
+                        <span id="file-name-approve"></span>
+                        <div class="text-danger" id="file-error" style="display:none;">Surat resmi pencabutan wajib diunggah.</div>
                         <h4 id="doc-template">Untuk contoh format surat resmi pencabutan <a href="<?= base_url() ?>assets/backend/template_dokumen/contoh_format_pembatalan_ptsp.pdf" target="_blank"><br>Lihat Disini.</a></h4>
                     </div>
                     <div class="col-md-12" style="padding-top: 20px;">
@@ -220,7 +218,6 @@
                         <button type="submit" class="btn btn-primary" style="width: 100%;">Submit</button>
                     </div>
                 </form>
-
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" onclick="closeModal()">Close</button>
@@ -228,122 +225,143 @@
         </div>
     </div>
 </div>
-
-<script type="text/javascript" >
-function pencabutanData(id,sppirt){
-    var url = "<?php echo base_url('backend/pencabutan/approve/'); ?>"+id;
-
-    $('#modal-form-pencabutan').modal('show');
+<div class="modal fade" id="modal-form-tolak-pencabutan" tabindex="-1" aria-labelledby="rejectModalLabel" aria-hidden="true">
+    <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title" id="rejectModalLabel">Form Penolakan Pencabutan</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body">
+            <h4>Anda akan menolak permohonan pencabutan verifikasi PIRT nomor: <span id="sppirt_reject"></span></h4>
+            <form id="form-cancel" method="POST" action="" novalidate>
+                <div class="form-group mt-3"><label>Alasan Penolakan Pencabutan</label><textarea class="form-control" name="alasan_penolakan" id="alasan_penolakan" style="height:200px;" required></textarea><div class="invalid-feedback">Alasan penolakan wajib diisi.</div></div>
+                <button type="submit" class="btn btn-primary btn-block mt-3" style="width:100%">Submit</button>
+            </form>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal" onclick="closeModal()">Close</button></div>
+    </div></div>
+</div>
+<script type="text/javascript">
+$(document).ready(function () {
+    $('#upload_button').on('click', function () {
+        $('#resmi_pencabutan').trigger('click');
+    });
+    $('#late_upload_button').on('click', function () {
+        $('#resmi_late_pencabutan').trigger('click');
+    });
+    $('#form-approve').on('submit', function (e) {
+        if (!$('#resmi_pencabutan')[0].files.length) {
+            e.preventDefault();
+            $('#file-error').show();
+            return false;
+        }
+        $('#file-error').hide();
+    });
+    $('#resmi_pencabutan').on('change', function () {
+        if (this.files.length) $('#file-error').hide();
+    });
+    $('#form-late-approve').on('submit', function (e) {
+        if (!$('#resmi_late_pencabutan')[0].files.length) {
+            e.preventDefault();
+            $('#file-error-late').show();
+            return false;
+        }
+        $('#file-error-late').hide();
+    });
+    $('#resmi_late_pencabutan').on('change', function () {
+        if (this.files.length) $('#file-error-late').hide();
+    });
+    $('#form-cancel').on('submit', function (e) {
+        if (!$('#alasan_penolakan').val().trim()) {
+            e.preventDefault();
+            $('#alasan_penolakan').addClass('is-invalid');
+            return false;
+        }
+        $('#alasan_penolakan').removeClass('is-invalid');
+    });
+    $('#alasan_penolakan').on('input', function () {
+        if ($(this).val().trim()) $(this).removeClass('is-invalid');
+    });
+    $('#upload_rekomendasi').on('click', function () {
+        $('#rekomendasi_pencabutan').trigger('click');
+    });
+});
+function pencabutanData(id, sppirt) {
+    var url = "<?php echo base_url('backend/pencabutan/approve/'); ?>" + id;
     $('#form-approve').attr('action', url);
-    $('#sppirt').html(sppirt);    
-
+    $('#sppirt').html(sppirt);
+    $('#modal-form-pencabutan').modal('show');
 }
-
-function closeModal(){
-    $('#modal-form-pencabutan').modal('hide');
-    $('#modal-form-rekomendasi-pencabutan').modal('hide');
-    $('#modal-form-resmi-pencabutan').modal('hide');
+function changeName(input) {
+    if (input.files && input.files.length) {
+        $('#file-name-approve').html('Selected File: ' + input.files[0].name);
+        $('#file-error').hide();
+    }
 }
-
-$('#upload_button').click(function(){ $('#resmi_pencabutan').trigger('click'); });
-
-function changeName(input){
-    var file_name = 'Selected File: '+ input.files[0].name;
-    $("#file-name").html(file_name);
+function changeFileName(input) {
+    if (input.files && input.files.length) $('#file-name-rekomendasi').html('Selected File: ' + input.files[0].name);
 }
-
-function changeFileName(input){
-    var file_name = 'Selected File: '+ input.files[0].name;
-    $("#file-name").html(file_name);
+function uploadRekomendasi(id) {
+    $('#modal-form-rekomendasi-pencabutan').modal('show');
+    $('#id_pengajuan').val(id);
 }
-
-
-$('#late_upload_button').click(function(){ $('#resmi_late_pencabutan').trigger('click'); });
-
-function changeNameLate(input){
-    var file_name = 'Selected File: '+ input.files[0].name;
-    $("#file-name-late").html(file_name);
+function changeNameLate(input) {
+    if (input.files && input.files.length) {
+        $('#file-name-late').html('Selected File: ' + input.files[0].name);
+        $('#file-error-late').hide();
+    }
 }
-
-function uploadResmi(id,nib){
-    var url = "<?php echo base_url('backend/pencabutan/permohonan-pencabutan/approve/'); ?>"+id;
-
-    $('#modal-form-resmi-pencabutan').modal('show');
+function uploadResmi(id, nib) {
+    var url = "<?php echo base_url('backend/pencabutan/permohonan-pencabutan/approve/'); ?>" + id;
     $('#form-late-approve').attr('action', url);
-
+    $('#modal-form-resmi-pencabutan').modal('show');
 }
-
 function approveData(id) {
     swal({
         title: 'Are you sure?',
-        text: "Anda yakin akan menyetujui pembatalan ini?",
+        text: "Anda yakin akan menyetujui pencabutan ini?",
         type: 'warning',
         showCancelButton: true,
         confirmButtonColor: '#3085d6',
         cancelButtonColor: '#d33',
         confirmButtonText: 'Yes'
     }).then((result) => {
-        if (result.value) {
-            window.location.href = "<?php echo base_url('backend/pencabutan/permohonan-pencabutan/approve/'); ?>"+id;
-        }
-    })
+        if (result.value) window.location.href = "<?php echo base_url('backend/pencabutan/permohonan-pencabutan/approve/'); ?>" + id;
+    });
 }
-
 function rejectData(id) {
-    swal({
-        title: 'Are you sure?',
-        text: "Anda yakin akan menolak pembatalan ini?",
-        type: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#3085d6',
-        cancelButtonColor: '#d33',
-        confirmButtonText: 'Yes'
-    }).then((result) => {
-        if (result.value) {
-            window.location.href = "<?php echo base_url('backend/pencabutan/permohonan-pencabutan/cancel/'); ?>"+id;
-        }
-    })
+    var url = "<?php echo base_url('backend/pencabutan/permohonan-pencabutan/cancel/'); ?>" + id;
+    $('#form-cancel').attr('action', url);
+    $('#sppirt_reject').html($('#sppirt').text());
+    $('#alasan_penolakan').val('').removeClass('is-invalid');
+    $('#modal-form-tolak-pencabutan').modal('show');
 }
-
+function closeModal() {
+    $('#modal-form-pencabutan, #modal-form-rekomendasi-pencabutan, #modal-form-resmi-pencabutan, #modal-form-tolak-pencabutan').modal('hide');
+}
 function selectProvinsi() {
-
     var id_provinsi = $('#id_provinsi').val();
     var id_kab_kota = $('#id_kab_kota').val();
-
     $.ajax({
-        type: "POST",
+        type: 'POST',
         url: "<?php echo base_url(); ?>load-kab-kota",
-        data: JSON.stringify({
-            id_provinsi: id_provinsi,
-            id_kab_kota: id_kab_kota
-        }),
-        contentType: "application/json; charset=utf-8",
+        data: JSON.stringify({ id_provinsi: id_provinsi, id_kab_kota: id_kab_kota }),
+        contentType: 'application/json; charset=utf-8',
         dataType: 'json',
-        success: function(res) {
-            $('#id_kab_kota').html(res.data)
+        success: function (res) {
+            $('#id_kab_kota').html(res.data);
         }
-
-    })
-
+    });
 }
 selectProvinsi();
-
-function openmodal(no_baru,no_lama){
-
-    $("#modal-sppirt").modal("show");
-    $("#no_baru").html('Nomor Baru: '+no_baru);
-    $("#no_lama").html('Nomor Lama: '+no_lama);
-    
+function openmodal(no_baru, no_lama) {
+    $('#modal-sppirt').modal('show');
+    $('#no_baru').html('Nomor Baru: ' + no_baru);
+    $('#no_lama').html('Nomor Lama: ' + no_lama);
 }
-
 </script>
-
 <style type="text/css">
     .swal2-select{
         display: none !important;
     }
 </style>
-
 <?php if($this->session->flashdata('error')){ ?>
 <script language='JavaScript'>
     swal({
