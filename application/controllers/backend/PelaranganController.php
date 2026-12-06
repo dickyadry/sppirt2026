@@ -473,7 +473,7 @@ class PelaranganController extends MY_Controller {
 
 		if (isset($cek['surat_resmi_pembatalan'])) {
 			if (!empty($_FILES['resmi_pelarangan']['name'])) {
-				if (!$this->upload->do_upload('resmi_pembatalan')) {
+				if (!$this->upload->do_upload('resmi_pelarangan')) {
 					$response = array(
 						'status'	=>	'false',
 						'text'		=>	'Gagal Upload surat resmi pelarangan 3 tahun. Silakan coba beberapa saat lagi.'
@@ -489,8 +489,8 @@ class PelaranganController extends MY_Controller {
 			}
 		}
 		else{
-			if (!empty($_FILES['resmi_pembatalan']['name'])) {
-				if (!$this->upload->do_upload('resmi_pembatalan')) {
+			if (!empty($_FILES['resmi_pelarangan']['name'])) {
+				if (!$this->upload->do_upload('resmi_pelarangan')) {
 					$response = array(
 						'status'	=>	'false',
 						'text'		=>	'Gagal Upload surat resmi pelarangan 3 tahun. Silakan coba beberapa saat lagi.'
