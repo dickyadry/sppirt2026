@@ -21,7 +21,6 @@ class PembatalanCPPOBController extends MY_Controller {
 		$this->monitoring_product_model = new GeneralModel("tb_monitoring_product");
 		$this->input_data_produk_model = new GeneralModel("tb_input_data_produk");
 
-
 		$this->userlog = $this->session->userdata('userData');
 
 		// print_r($this->userlog);
@@ -453,26 +452,26 @@ class PembatalanCPPOBController extends MY_Controller {
 			'status_dikembalikan'=>"1",
 		);
 
-		if (!empty($_FILES['resmi_pembatalan']['name'])) {
+		// if (!empty($_FILES['resmi_pembatalan']['name'])) {
 
-			$pdf_content = file_get_contents($_FILES['resmi_pembatalan']['tmp_name']);
-            if (preg_match('/\/JavaScript|\/JS/', $pdf_content)) {
-            	$this->session->set_flashdata("error", "File PDF tidak aman untuk diunggah.");
-				redirect($url_return);
-            }
+		// 	$pdf_content = file_get_contents($_FILES['resmi_pembatalan']['tmp_name']);
+        //     if (preg_match('/\/JavaScript|\/JS/', $pdf_content)) {
+        //     	$this->session->set_flashdata("error", "File PDF tidak aman untuk diunggah.");
+		// 		redirect($url_return);
+        //     }
 
-			$upload_permohonan = $this->cek_resmi_pembatalan($id);
+		// 	$upload_permohonan = $this->cek_resmi_pembatalan($id);
 
-			if ($upload_permohonan['status'] == 'true') {
-				$pembatalan_data['surat_resmi_pembatalan'] = $upload_permohonan['text'];
-			}
-			else{
-				$this->session->set_flashdata("error", $upload_permohonan['text']);
-				redirect($url_return);
-			}
-		}
+		// 	if ($upload_permohonan['status'] == 'true') {
+		// 		$pembatalan_data['surat_resmi_pembatalan'] = $upload_permohonan['text'];
+		// 	}
+		// 	else{
+		// 		$this->session->set_flashdata("error", $upload_permohonan['text']);
+		// 		redirect($url_return);
+		// 	}
+		// }
 
-		$this->user_model->update($pembatalan_data,$id,'nib');
+		// $this->user_model->update($pembatalan_data,$id,'nib');
 
 		//// SEND NOTIFICATION ///
 		$data_notification = array(
@@ -482,6 +481,9 @@ class PembatalanCPPOBController extends MY_Controller {
 			'msg'=>'Pelarangan 3 Tahun Disetujui',
 		);
 		send_notification($data_notification);
+
+		$user = $this->user_model->find($id,'nib');
+		$this->_sendEmail($user);
 
 		$this->session->set_flashdata("success", "Pelarangan 3 tahun berhasil");
 		redirect($url_return);
@@ -1102,5 +1104,33 @@ class PembatalanCPPOBController extends MY_Controller {
 		$writer->save('php://output');
 		// $writer->download('php://output');
 		exit;
+	}
+
+	private function _sendEmail($user)
+	{
+		$this->load->library('email');
+
+		$tanggal_penangguhan = date('Y-m-d');
+		$tanggal_berakhir = date('Y-m-d',strtotime('+3 years', strtotime($tanggal_penangguhan)));
+
+		$data = array(
+			'user' => $user,
+			'tanggal_penangguhan' => date('d-m-Y', strtotime($tanggal_penangguhan)),
+			'tanggal_berakhir' => date('d-m-Y', strtotime($tanggal_berakhir)),
+		);
+
+		$subject = "Pemberitahuan Pelarangan Selama 3 Tahun";
+
+		$this->email->set_newline("\r\n");
+		// $this->email->to($user->email);
+		$this->email->to('adryanzyahdicky@gmail.com');
+		$this->email->from('sppirt@pom.go.id', 'SPPIRT BPOM');
+
+		$message = $this->load->view("backend/pembatalan_cppob/email_pelarangan_3_tahun",$data,true);
+
+		$this->email->subject($subject);
+		$this->email->message($message);
+
+		return $this->email->send();
 	}
 }
