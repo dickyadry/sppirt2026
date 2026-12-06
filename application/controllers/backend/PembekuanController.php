@@ -501,7 +501,7 @@ class PembekuanController extends MY_Controller {
 		}
 		else{
 			if (!empty($_FILES['resmi_pembekuan']['name'])) {
-				if (!$this->upload->do_upload('resmi_pembatalan')) {
+				if (!$this->upload->do_upload('resmi_pembekuan')) {
 					$response = array(
 						'status'	=>	'false',
 						'text'		=>	'Gagal Upload surat resmi pembekuan. Silakan coba beberapa saat lagi.'
