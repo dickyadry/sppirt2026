@@ -425,6 +425,8 @@ class PermohonanPeringatanController extends MY_Controller {
 
 		$peringatan_data = array(
 			'status_ptsp_product'=>"1",
+			'status_pengajuan'=>"3",
+			'tanggal_approval_pencabutan_ptsp' => date('Y-m-d H:i:s'),
 		);
 
 		if (!empty($_FILES['resmi_peringatan']['name'])) {

@@ -452,6 +452,7 @@ class PembekuanController extends MY_Controller {
 
 		$pembekuan_data = array(
 			'status_dikembalikan'=>"1",
+			'tanggal_approval_pembekuan_ptsp' => date('Y-m-d H:i:s'),
 		);
 
 		if (!empty($_FILES['resmi_pembekuan']['name'])) {

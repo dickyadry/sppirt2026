@@ -469,6 +469,7 @@ class PermohonanPembatalanController extends MY_Controller {
 
 		$pembatalan_data = array(
 			'status_ptsp_product'=>"1",
+			'status_pengajuan'=>"3",
 			'tanggal_approval_pencabutan_ptsp' => date('Y-m-d H:i:s'),
 		);
 
