@@ -33,7 +33,7 @@ class PencabutanController extends MY_Controller {
 
 		$data = [
 			'title' => 'Permohonan Pencabutan',
-			'breadcrumb' => breadcrumb('Permohonan Pencabutan', 'backend/pencabutan')
+			'breadcrumb' => breadcrumb('Permohonan Pencabutan', 'backend/pencabutan/permohonan-pencabutan')
 		];
 
 		$limit = isset($this->input_data['limit'])?$this->input_data['limit']:10;
@@ -169,8 +169,8 @@ class PencabutanController extends MY_Controller {
 	{
 
 		$data = [
-			'title' => 'Permohonan Pembatalan Disetujui',
-			'breadcrumb' => breadcrumb('Permohonan Pembatalan Disetujui', 'backend/pencabutan')
+			'title' => 'Permohonan Pencabutan Disetujui',
+			'breadcrumb' => breadcrumb('Permohonan Pencabutan Disetujui', 'backend/pencabutan/pencabutan-disetujui/')
 		];
 
 		$limit = isset($this->input_data['limit'])?$this->input_data['limit']:10;
@@ -306,8 +306,8 @@ class PencabutanController extends MY_Controller {
 	{
 
 		$data = [
-			'title' => 'Permohonan Pembatalan Ditolak',
-			'breadcrumb' => breadcrumb('Permohonan Pembatalan Ditolak', 'backend/pencabutan')
+			'title' => 'Permohonan Pencabutan Ditolak',
+			'breadcrumb' => breadcrumb('Permohonan Pencabutan Ditolak', 'backend/pencabutan/pencabutan-ditolak')
 		];
 
 		$limit = isset($this->input_data['limit'])?$this->input_data['limit']:10;
@@ -443,7 +443,7 @@ class PencabutanController extends MY_Controller {
 		$id = strip_tags($id);
 		$id = encrypt_decrypt('decrypt', $id);
 
-		$url_return = "backend/pencabutan";
+		$url_return = "backend/pencabutan/permohonan-pencabutan";
 
 		if (isset($this->input_data['url_return']) && !empty($this->input_data['url_return'])) {
 			$url_return = $this->input_data['url_return'];
@@ -456,7 +456,7 @@ class PencabutanController extends MY_Controller {
 		);
 
 		if (!empty($_FILES['resmi_pembatalan']['name'])) {
-			$upload_permohonan = $this->cek_resmi_pembatalan($id);
+			$upload_permohonan = $this->cek_resmi_pencabutan($id);
 
 			$pdf_content = file_get_contents($_FILES['resmi_pembatalan']['tmp_name']);
             if (preg_match('/\/JavaScript|\/JS/', $pdf_content)) {
@@ -479,12 +479,12 @@ class PencabutanController extends MY_Controller {
 		$data_notification = array(
 			'id'=>$id,
 			'type'=>'Verifikasi Produk',
-			'status'=>'Pembatalan Disetujui',
-			'msg'=>'Pembatalan Disetujui',
+			'status'=>'Pencabutan Disetujui',
+			'msg'=>'Pencabutan Disetujui',
 		);
 		send_notification($data_notification);
 
-		$this->session->set_flashdata("success", "Pembatalan berhasil");
+		$this->session->set_flashdata("success", "Pencabutan berhasil");
 		redirect($url_return);
 	}
 
@@ -506,257 +506,20 @@ class PencabutanController extends MY_Controller {
 		$data_notification = array(
 			'id'=>$id,
 			'type'=>'Verifikasi Produk',
-			'status'=>'Permohonan Pembatalan Ditolak',
-			'msg'=>'Permohonan Pembatalan Ditolak',
+			'status'=>'Permohonan Pencabutan Ditolak',
+			'msg'=>'Permohonan Pencabutan Ditolak',
 		);
 		send_notification($data_notification);
 	
-		$this->session->set_flashdata("success", "Pembatalan berhasil ditolak");
-		redirect("backend/pencabutan");
+		$this->session->set_flashdata("success", "Pencabutan berhasil ditolak");
+		redirect("backend/pencabutan/permohonan-pencabutan");
 	}
 
-
-	public function pengajuan_pembatalan(){
-
-		$id_pengajuan_org = strip_tags($this->input_data['id_pengajuan']);
-		$id_pengajuan = encrypt_decrypt('decrypt', $id_pengajuan_org);
-
-		$id_analisis_product = strip_tags($this->input_data['id_analisis_product']);
-		$id_analisis_product = encrypt_decrypt('decrypt', $id_analisis_product);
-
-		$pambatalan_data = array(
-			'status_ptsp_product'=>"0",
-			'tanggal_rekomendasi_pencabutan' => date("Y-m-d H:i:s"),
-			'alasan_pembatalan'=>$this->input_data['alasan_pembatalan']
-		);
-		$this->pengajuan_sppirt_model->update($pambatalan_data,$id_pengajuan,'id_pengajuan');
-
-		$query = $this->monitoring_product_model->source();
-		$query->where('id_pengajuan',$id_pengajuan);
-		$query->where('id_analisis_product',$id_analisis_product);
-		$monitoring_product = $query->get()->row();
-		if(isset($monitoring_product->id)){
-
-			$monitoring_data = array(
-				'hasil_verifikasi'=>0,
-				'is_next'=>0,
-			);
-			$this->monitoring_product_model->update($monitoring_data,$monitoring_product->id);
-
-		}else{
-
-			$monitoring_data = array(
-				'id_pengajuan'=>$id_pengajuan,
-				'id_analisis_product'=>$id_analisis_product,
-				'hasil_verifikasi'=>0,
-				'is_next'=>0,
-			);
-			$this->monitoring_product_model->insert($monitoring_data);
-		}
-
-		$pengajuan_sppirt = $this->pengajuan_sppirt_model->find($id_pengajuan,'id_pengajuan');
-		$user = $this->user_model->find($pengajuan_sppirt->id_user,'id_user');
-
-		//// SEND NOTIFICATION ///
-		$data_notification = array(
-			'id'=>$id_pengajuan,
-			'type'=>'Verifikasi Produk',
-			'status'=>'Permohonan Pembatalan',
-			'msg'=>'Permohonan Pembatalan',
-		);
-		send_notification($data_notification);
-
-		$this->session->set_flashdata("success", "Permohonan Pembatalan berhasil dikirim");
-		redirect("backend/verifikasi-produk/verifikasi/".$id_pengajuan_org);
-	}
-
-
-	public function search(){
-
-		if ($this->input->is_ajax_request()) {
-
-			$sppirt = $this->input_data['sppirt'];
-
-			$query = $this->pengajuan_sppirt_model->source();
-			$query->select('id_pengajuan');
-			$query->join('tb_user','tb_user.id_user = tb_pengajuan_sppirt.id_user');
-			$query->where('no_sppirt', $sppirt);
-			if($this->userlog['id_role'] == 5){ //INI KALO LEVEL DINKES PROVINSI
-				$query->where('tb_user.id_prov',$this->userlog['id_prov']);
-			}
-			if($this->userlog['id_role'] == 3){ //INI KALO LEVEL DINKES KABKOT
-				$query->where('tb_user.id_prov',$this->userlog['id_prov']);
-				$query->where('tb_user.id_kota',$this->userlog['id_kota']);
-			}
-			$query->where('status_pengajuan', '2');
-			$pengajuan_sppirt = $query->get()->row();
-
-			if (isset($pengajuan_sppirt->id_pengajuan) && !empty($pengajuan_sppirt->id_pengajuan)) {
-
-				$this->db->select('
-					tb_pengajuan_sppirt.no_sppirt, 
-					tb_pengajuan_sppirt.no_sppirt_lama, 
-					tb_pengajuan_sppirt.status_ptsp_product, 
-					tb_pengajuan_sppirt.status_verifikasi_product, 
-					nama_produk_pangan,nib,tb_input_label_produk.*, 
-					tb_kategori_jenis_pangan.*,tb_jenis_pangan.*,
-					tb_input_data_produk.*,
-					tb_pengajuan_sppirt.id_pengajuan as id, 
-					tb_jenis_kemasan.nama_kemasan, 
-					upload_rancangan'
-				)
-				->join('tb_input_data_produk', 'tb_input_data_produk.id_pengajuan = tb_pengajuan_sppirt.id_pengajuan')
-				->join('tb_input_label_produk', 'tb_input_label_produk.id_pengajuan = tb_pengajuan_sppirt.id_pengajuan')
-				->join('tb_jenis_pangan', 'tb_jenis_pangan.id_jenis_pangan = tb_input_data_produk.id_jenis_pangan')
-				->join('tb_kategori_jenis_pangan', 'tb_jenis_pangan.id_kategori_jenis_pangan = tb_kategori_jenis_pangan.id_kategori_jenis_pangan')
-				->join('tb_jenis_kemasan', 'tb_input_data_produk.id_jenis_kemasan = tb_jenis_kemasan.id_jenis_kemasan')
-				->where('tb_pengajuan_sppirt.id_pengajuan', $pengajuan_sppirt->id_pengajuan);
-				$verifikasi = $this->db->get('tb_pengajuan_sppirt')->row();
-
-				$result['status'] = 200;
-				$result['data'] = $verifikasi;
-				$result['message'] = 'SPPIRT Found';
-			}
-			else{
-				$result['status'] = 404;
-				$result['message'] = "SPPIRT Tidak Ditemukan! Pastikan format SPPIRT: P-IRT 205327103XXXX-XX";
-			}
-			echo json_encode($result);
-
-		}else{
-			$result['status'] = false;
-			$result['message'] = "Access Denied";
-			echo json_encode($result);
-		}
-
-	}
-
-	public function save_submission(){
-
-
-		if ($this->input->is_ajax_request()) {
-
-			$id_pengajuan = $this->input_data['id_pengajuan'];
-
-			$pembatalan_data = array(
-				'status_verifikasi_product' => "0",
-				'status_ptsp_product' => "0",
-				'tanggal_rekomendasi_pencabutan' => date('Y-m-d H:i:s'),
-				'alasan_pembatalan' => $this->input_data['alasan_pembatalan']
-			);
-
-			if (!empty($_FILES['rekomendasi_pembatalan']['name'])) {
-
-				$pdf_content = file_get_contents($_FILES['rekomendasi_pembatalan']['tmp_name']);
-	            if (preg_match('/\/JavaScript|\/JS/', $pdf_content)) {
-	            	$result['status'] = false;
-					$result['message'] = "File PDF mengandung JavaScript dan tidak aman untuk diunggah.";
-					echo json_encode($result);
-					exit();
-	            }
-
-				$upload_permohonan = $this->cek_pencabutan($id_pengajuan);
-
-				if ($upload_permohonan['status'] == 'true') {
-					$pembatalan_data['surat_rekomendasi_pembatalan'] = $upload_permohonan['text'];
-				}
-				else{
-					$result['status'] = false;
-					$result['message'] = $upload_permohonan['text'];
-					echo json_encode($result);
-					exit();
-				}
-			}
-			$this->pengajuan_sppirt_model->update($pembatalan_data, $id_pengajuan, 'id_pengajuan');
-
-			$this->pengajuan_sppirt_alasan_pencabutan_model->delete($id_pengajuan,'id_pengajuan');
-			
-			if(isset($this->input_data['id_alasan_pencabutan'])){
-				foreach ($this->input_data['id_alasan_pencabutan'] as $key => $value) {
-					$alasan_pencabutan = $this->alasan_pencabutan_model->find($value,'id_alasan');
-					if(isset($alasan_pencabutan->id_alasan)){
-
-						$data_alasan_pencabuatan = array(
-							'id_pengajuan'=>$id_pengajuan,
-							'id_alasan'=>$value,
-							'alasan'=>$alasan_pencabutan->alasan,
-						);
-						$this->pengajuan_sppirt_alasan_pencabutan_model->insert($data_alasan_pencabuatan);
-
-
-					}
-				}
-
-			}
-			$result['status'] = 200;
-			$result['message'] = 'Permohonan Pencabutan berhasil dikirim';
-			echo json_encode($result);
-
-		}else{
-
-			$result['status'] = false;
-			$result['message'] = "Access Denied";
-			echo json_encode($result);
-
-		}
-	}
-
-	private function cek_pencabutan($id_pengajuan)
-	{
+	private function cek_resmi_pencabutan($id_pengajuan){
 		$this->load->helper('string');
 		$random = random_string('alnum', 4);
 		$config = [
-			'file_name' => 'Surat-Rekomendasi-Pembatalan-' . date('d-m-Y') . '-' . $random,
-			'upload_path' => './uploads/verifikasiproduk/surat_rekomendasi_pembatalan',
-			'allowed_types' => 'pdf|doc|docx',
-			'max_size' => '10000',
-			'encrypt_name' => true,
-		];
-
-		$this->load->library('upload', $config);
-
-		$response = array();
-		$cek = $this->db->get_where('tb_pengajuan_sppirt', ['id_pengajuan' => $id_pengajuan])->row_array();
-
-		if (isset($cek['surat_rekomendasi_pembatalan'])) {
-			if (!empty($_FILES['rekomendasi_pembatalan']['name'])) {
-				if (!$this->upload->do_upload('rekomendasi_pembatalan')) {
-					$response = array(
-						'status'	=>	'false',
-						'text'		=>	'Gagal Upload surat rekomendasi pembatalan. Silakan coba beberapa saat lagi.'
-					);
-				} else {
-					$response = array(
-						'status'	=>	'true',
-						'text'		=>	$this->upload->data('file_name')
-					);
-					unlink(FCPATH . './uploads/verifikasiproduk/surat_rekomendasi_pembatalan/' . $cek['surat_rekomendasi_pembatalan']);
-				}
-			}
-		} else {
-			if (!empty($_FILES['rekomendasi_pembatalan']['name'])) {
-				if (!$this->upload->do_upload('rekomendasi_pembatalan')) {
-					$response = array(
-						'status'	=>	'false',
-						'text'		=>	'Gagal Upload surat rekomendasi pembatalan. Silakan coba beberapa saat lagi.'
-					);
-				} else {
-					$response = array(
-						'status'	=>	'true',
-						'text'		=>	$this->upload->data('file_name')
-					);
-				}
-			}
-		}
-
-		return $response;
-	}
-
-	private function cek_resmi_pembatalan($id_pengajuan){
-		$this->load->helper('string');
-		$random = random_string('alnum', 4);
-		$config = [
-			'file_name' => 'Surat-Resmi-Pembatalan-' . date('d-m-Y') . '-' . $random,
+			'file_name' => 'Surat-Resmi-Pencabutan-' . date('d-m-Y') . '-' . $random,
 			'upload_path' => './uploads/verifikasiproduk/surat_resmi_pembatalan',
 			'allowed_types' => 'pdf|doc|docx',
 			'max_size' => '10000',
@@ -805,7 +568,6 @@ class PencabutanController extends MY_Controller {
 		return $response;
 	}
 
-
 	public function reset_permohonan($id_pengajuan)
 	{
 		$id_pengajuan = encrypt_decrypt('decrypt', $id_pengajuan);
@@ -821,10 +583,10 @@ class PencabutanController extends MY_Controller {
 			);
 
 			$this->session->set_flashdata("success", "Reset permohonan pencabutan berhasil");
-			redirect("backend/pencabutan");
+			redirect("backend/pencabutan/permohonan-pencabutan");
 		} catch (Exception $e) {
 			$this->session->set_flashdata("error", "Gagal reset permohonan pencabutan");
-			redirect("backend/pencabutan");
+			redirect("backend/pencabutan/permohonan-pencabutan");
 		}
 	}
 	

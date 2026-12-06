@@ -77,7 +77,7 @@
                                             if ($value->status_dikembalikan == 2 && $this->userlog['id_role'] != 3 && $this->userlog['id_role'] != 5) {
                                         ?>
                                             <a href="javascript:void(0)" onclick='pelaranganData("<?php echo encrypt_decrypt('encrypt', $value->nib); ?>","<?php echo $value->nib; ?>")' class="btn btn-success btn-xs mr-2">Approve</a>
-                                            <a href="javascript:void(0)" onclick='tolakPenangguhan("<?php echo encrypt_decrypt('encrypt', $value->nib); ?>","<?php echo $value->nib; ?>")' class="btn btn-warning btn-xs mr-2">Reject</a>
+                                            <a href="javascript:void(0)" onclick='tolakPelarangan("<?php echo encrypt_decrypt('encrypt', $value->nib); ?>","<?php echo $value->nib; ?>")' class="btn btn-warning btn-xs mr-2">Reject</a>
                                             <a href="javascript:void(0)" onclick='openmodal("<?php echo encrypt_decrypt('encrypt', $value->nib); ?>")' title="Lihat Detail Alasan Penangguhan Akun" class="btn btn-info btn-xs mr-2"><i class="fa fa-eye"></i></a>
                                         <?php
                                             }
@@ -148,44 +148,6 @@
     </div>
 </div>
 
-<div class="modal fade" id="modal-form-rekomendasi-pelarangan" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">Form Unggah Surat Rekomendasi Pelarangan 3 Tahun</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-
-                <form class="row g-3 needs-validation" novalidate method="POST" action="<?php echo base_url().'backend/verifikasi-cara-pembuatan/upload-rekomendasi-pelarangan'; ?>" enctype="multipart/form-data">
-                    <input type="hidden" name="nib_rekomendasi" id="nib_rekomendasi" value="">
-                    <div class="col-md-12" style="padding-top: 20px;">
-                        <label class="form-label">Unggah Surat Rekomendasi Pelarangan 3 Tahun</label>
-                        <div class="btn-group" style="padding-bottom: 7px;">
-                            <button type="button" class="btn btn-primary" id="upload_rekomendasi">
-                                <i class="fa fa-upload"></i>
-                                <span>Unggah Surat Rekomendasi Pelarangan 3 Tahun</span>
-                            </button>
-                        </div>
-                        <input type="file" id="rekomendasi_pelarangan" name="rekomendasi_pelarangan" accept="application/pdf,application/,application/doc" onchange="changeFileName(this)" style="display: none;">
-                        <br>
-                        <span id="file-name"></span>
-                        <h4 id="doc-template">Untuk contoh format surat rekomendasi pelarangan 3 tahun <a href="<?= base_url() ?>assets/backend/template_dokumen/contoh_format_pelarangan_3_tahun_ptsp.pdf" target="_blank"><br>Lihat Disini.</a></h4>
-                    </div>
-                    <div class="col-md-12">
-                        <label class="form-label"></label>
-                        <button type="submit" class="btn btn-primary" style="width: 100%;">Submit</button>
-                    </div>
-                </form>
-
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" onclick="closeModal()">Close</button>
-            </div>
-        </div>
-    </div>
-</div>
-
 <div class="modal fade" id="modal-form-resmi-pelarangan" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -204,7 +166,18 @@
                                 <span>Unggah Surat Resmi Penangguhan</span>
                             </button>
                         </div>
-                        <input type="file" id="resmi_late_pelarangan" name="resmi_pelarangan" accept="application/pdf,application/,application/doc" onchange="changeNameLate(this)" style="display: none;">
+                        <input
+                            type="file"
+                            id="resmi_late_pelarangan"
+                            name="resmi_pelarangan"
+                            accept="application/pdf"
+                            onchange="changeNameLate(this)"
+                            style="display: none;"
+                            required
+                        >
+                        <div class="text-danger" id="file-error-late" style="display:none;">
+                            Surat resmi pelarangan wajib di-upload.
+                        </div>
                         <br>
                         <span id="file-name-late"></span>
                         <h4 id="doc-template">Untuk contoh format surat resmi pelarangan <a href="<?= base_url() ?>assets/backend/template_dokumen/contoh_format_pelarangan_3_tahun_ptsp.pdf" target="_blank"><br>Lihat Disini.</a></h4>
@@ -275,7 +248,7 @@
     </div>
 </div>
 
-<div class="modal fade" id="modal-form-tolak-penangguhan" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<div class="modal fade" id="modal-form-tolak-pelarangan" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
@@ -315,6 +288,22 @@
 <script type="text/javascript" >
 
 $(document).ready(function () {
+
+    $('#form-late-approve').on('submit', function (e) {
+        var file = $('#resmi_late_pelarangan')[0].files.length;
+        if (file === 0) {
+            e.preventDefault();
+            $('#file-error-late').show();
+            return false;
+        }
+        $('#file-error-late').hide();
+    });
+
+    $('#resmi_late_pelarangan').on('change', function () {
+        if (this.files.length > 0) {
+            $('#file-error-late').hide();
+        }
+    });
 
     $('#form-cancel').on('submit', function (e) {
         var alasan = $('#alasan_penolakan_penangguhan_akun').val().trim();
@@ -365,10 +354,10 @@ function pelaranganData(id,nib){
 
 }
 
-function tolakPenangguhan(id,nib){
+function tolakPelarangan(id,nib){
     var url = "<?php echo base_url('backend/pelarangan/permohonan-pelarangan/cancel/'); ?>"+id;
 
-    $('#modal-form-tolak-penangguhan').modal('show');
+    $('#modal-form-tolak-pelarangan').modal('show');
     $('#form-cancel').attr('action', url);
     $('#nib_tolak_penangguhan').html(nib);
 
@@ -378,7 +367,7 @@ function closeModal(){
     $('#modal-form-pelarangan').modal('hide');
     $('#modal-form-rekomendasi-pelarangan').modal('hide');
     $('#modal-form-resmi-pelarangan').modal('hide');
-    $('#modal-form-tolak-penangguhan').modal('hide');
+    $('#modal-form-tolak-pelarangan').modal('hide');
 }
 
 $('#upload_button').click(function(){ $('#resmi_pelarangan').trigger('click'); });
@@ -417,7 +406,6 @@ function uploadResmi(id,nib){
 
     $('#modal-form-resmi-pelarangan').modal('show');
     $('#form-late-approve').attr('action', url);
-    // $('#nib').val(nib);
 
 }
 

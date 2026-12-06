@@ -135,7 +135,7 @@ class PembatalanController extends MY_Controller {
 			}
 			$data['datas'] = $datas;
 	
-			$this->load->view('backend/permohonan_pembatalan/exportExcelPermohonan', $data);
+			$this->load->view('backend/pembatalan/exportExcelPermohonan', $data);
 		} else {
 
 			$query->where('jenis_pembatalan','pembatalan');
@@ -164,7 +164,7 @@ class PembatalanController extends MY_Controller {
 			$query = $this->provinsi_model->source();
 			$data['provinsi'] = $query->get()->result();
 	
-			$this->template->load('template/backend', 'backend/permohonan_pembatalan/list', $data);
+			$this->template->load('template/backend', 'backend/pembatalan/list', $data);
 		}
 
 	}
@@ -178,7 +178,7 @@ class PembatalanController extends MY_Controller {
 		$query = $this->alasan_pencabutan_model->source();
 		$data['alasan_pencabutan'] = $query->get()->result();
 
-		$this->template->load('template/backend', 'backend/permohonan_pembatalan/pengajuan_pencabutan', $data);
+		$this->template->load('template/backend', 'backend/pembatalan/pengajuan_pencabutan', $data);
 	}
 
 	public function pembatalan_disetujui()
@@ -284,7 +284,7 @@ class PembatalanController extends MY_Controller {
 			}
 			$data['datas'] = $datas;
 	
-			$this->load->view('backend/permohonan_pembatalan/exportExcelDisetujui', $data);
+			$this->load->view('backend/pembatalan/exportExcelDisetujui', $data);
 
 		} else {
 
@@ -314,7 +314,7 @@ class PembatalanController extends MY_Controller {
 			$query = $this->provinsi_model->source();
 			$data['provinsi'] = $query->get()->result();
 	
-			$this->template->load('template/backend', 'backend/permohonan_pembatalan/list', $data);
+			$this->template->load('template/backend', 'backend/pembatalan/list', $data);
 
 		}
 
@@ -422,7 +422,7 @@ class PembatalanController extends MY_Controller {
 			}
 			$data['datas'] = $datas;
 
-			$this->load->view('backend/permohonan_pembatalan/exportExcelDitolak', $data);
+			$this->load->view('backend/pembatalan/exportExcelDitolak', $data);
 
 		} else {
 			$query->where('jenis_pembatalan','pembatalan');
@@ -451,7 +451,7 @@ class PembatalanController extends MY_Controller {
 			$query = $this->provinsi_model->source();
 			$data['provinsi'] = $query->get()->result();
 
-			$this->template->load('template/backend', 'backend/permohonan_pembatalan/list', $data);
+			$this->template->load('template/backend', 'backend/pembatalan/list', $data);
 			}
 
 	}

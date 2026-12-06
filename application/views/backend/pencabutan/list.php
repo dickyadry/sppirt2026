@@ -76,7 +76,7 @@
                                     <div class="d-flex">
 
                                         <?php if($value->status_ptsp_product=='0' && $this->userlog['id_role'] != 5 && $this->userlog['id_role'] != 3 && $this->userlog['id_role'] != 2){ ?>
-                                            <a href="javascript:void(0)" onclick='pembatalanData("<?php echo encrypt_decrypt('encrypt', $value->id_pengajuan); ?>","<?php echo $value->no_sppirt; ?>")' class="btn btn-success btn-xs mr-2">Approve</a>
+                                            <a href="javascript:void(0)" onclick='pencabutanData("<?php echo encrypt_decrypt('encrypt', $value->id_pengajuan); ?>","<?php echo $value->no_sppirt; ?>")' class="btn btn-success btn-xs mr-2">Approve</a>
                                             <a href="javascript:void(0)" onclick='rejectData("<?php echo encrypt_decrypt('encrypt', $value->id_pengajuan); ?>")' class="btn btn-warning btn-xs mr-2">Reject</a>
                                         <?php } if ($value->status_ptsp_product == '1') { ?>
                                         <a href="<?php echo base_url(); ?>backend/pencabutan/reset_permohonan/<?php echo encrypt_decrypt('encrypt', $value->id_pengajuan); ?>" class="btn btn-danger btn-xs mr-2">Reset Permohonan</a>
@@ -153,45 +153,7 @@
   </div>
 </div>
 
-<div class="modal fade" id="modal-form-rekomendasi-pembatalan" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">Form Unggah Surat Rekomendasi Pembatalan</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-
-                <form class="row g-3 needs-validation" novalidate method="POST" action="<?php echo base_url().'backend/verifikasi-produk/upload-rekomendasi-pembatalan'; ?>" enctype="multipart/form-data">
-                    <input type="hidden" name="id_pengajuan" id="id_pengajuan" value="">
-                    <div class="col-md-12" style="padding-top: 20px;">
-                        <label class="form-label">Unggah Surat Rekomendasi Pembatalan</label>
-                        <div class="btn-group" style="padding-bottom: 7px;">
-                            <button type="button" class="btn btn-primary" id="upload_rekomendasi">
-                                <i class="fa fa-upload"></i>
-                                <span>Unggah Surat Rekomendasi Pembatalan</span>
-                            </button>
-                        </div>
-                        <input type="file" id="rekomendasi_pembatalan" name="rekomendasi_pembatalan" accept="application/pdf,application/,application/doc" onchange="changeFileName(this)" style="display: none;">
-                        <br>
-                        <span id="file-name"></span>
-                        <h4 id="doc-template">Untuk contoh format surat rekomendasi pembatalan <a href="<?= base_url() ?>assets/backend/template_dokumen/contoh_format_pembatalan_dinkes.pdf" target="_blank"><br>Lihat Disini.</a></h4>
-                    </div>
-                    <div class="col-md-12">
-                        <label class="form-label"></label>
-                        <button type="submit" class="btn btn-primary" style="width: 100%;">Submit</button>
-                    </div>
-                </form>
-
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" onclick="closeModal()">Close</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="modal fade" id="modal-form-resmi-pembatalan" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<div class="modal fade" id="modal-form-resmi-pencabutan" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
@@ -200,7 +162,7 @@
             </div>
             <div class="modal-body">
                 <form class="row g-3 needs-validation" id="form-late-approve" novalidate method="POST" action="" enctype="multipart/form-data">
-                    <input type="hidden" name="url_return" value="backend/pembatalan-disetujui">
+                    <input type="hidden" name="url_return" value="backend/pencabutan/pencabutan-disetujui">
                     <div class="col-md-12" style="padding-top: 20px;">
                         <label class="form-label col-md-12">Unggah Surat Resmi Pembatalan</label>
                         <div class="btn-group col-md-12" style="padding-bottom: 7px;">
@@ -209,10 +171,10 @@
                                 <span>Unggah Surat Resmi Pembatalan</span>
                             </button>
                         </div>
-                        <input type="file" id="resmi_late_pembatalan" name="resmi_pembatalan" accept="application/pdf,application/,application/doc" onchange="changeNameLate(this)" style="display: none;">
+                        <input type="file" id="resmi_late_pencabutan" name="resmi_pencabutan" accept="application/pdf,application/,application/doc" onchange="changeNameLate(this)" style="display: none;">
                         <br>
                         <span id="file-name-late"></span>
-                        <h4 id="doc-template">Untuk contoh format surat resmi pembatalan <a href="<?= base_url() ?>assets/backend/template_dokumen/contoh_format_pembatalan_ptsp.pdf" target="_blank"><br>Lihat Disini.</a></h4>
+                        <h4 id="doc-template">Untuk contoh format surat resmi pencabutan <a href="<?= base_url() ?>assets/backend/template_dokumen/contoh_format_pembatalan_ptsp.pdf" target="_blank"><br>Lihat Disini.</a></h4>
                     </div>
                     <div class="col-md-12" style="padding-top: 20px;">
                         <label class="form-label"></label>
@@ -231,11 +193,11 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">Form Pembatalan</h5>
+                <h5 class="modal-title" id="exampleModalLabel">Form Pencabutan</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <h4>Dengan mengisi form ini anda akan menyetujui pembatalan verifikasi PIRT dengan nomor: <span id="sppirt"></span></h4>
+                <h4>Dengan mengisi form ini anda akan menyetujui Pencabutan verifikasi PIRT dengan nomor: <span id="sppirt"></span></h4>
                 <form class="row g-3 needs-validation" id="form-approve" novalidate method="POST" action="" enctype="multipart/form-data">
                     <div class="col-md-12">
                         
@@ -248,10 +210,10 @@
                                 <span>Unggah Surat Resmi Pembatalan</span>
                             </button>
                         </div>
-                        <input type="file" id="resmi_pembatalan" name="resmi_pembatalan" accept="application/pdf,application/,application/doc" onchange="changeName(this)" style="display: none;">
+                        <input type="file" id="resmi_pencabutan" name="resmi_pencabutan" accept="application/pdf,application/,application/doc" onchange="changeName(this)" style="display: none;">
                         <br>
                         <span id="file-name"></span>
-                        <h4 id="doc-template">Untuk contoh format surat resmi pembatalan <a href="<?= base_url() ?>assets/backend/template_dokumen/contoh_format_pembatalan_ptsp.pdf" target="_blank"><br>Lihat Disini.</a></h4>
+                        <h4 id="doc-template">Untuk contoh format surat resmi pencabutan <a href="<?= base_url() ?>assets/backend/template_dokumen/contoh_format_pembatalan_ptsp.pdf" target="_blank"><br>Lihat Disini.</a></h4>
                     </div>
                     <div class="col-md-12" style="padding-top: 20px;">
                         <label class="form-label"></label>
@@ -268,47 +230,35 @@
 </div>
 
 <script type="text/javascript" >
-function pembatalanData(id,sppirt){
+function pencabutanData(id,sppirt){
     var url = "<?php echo base_url('backend/pencabutan/approve/'); ?>"+id;
 
-    $('#modal-form-pembataan').modal('show');
+    $('#modal-form-pencabutan').modal('show');
     $('#form-approve').attr('action', url);
     $('#sppirt').html(sppirt);    
 
 }
 
 function closeModal(){
-    $('#modal-form-pembataan').modal('hide');
-    $('#modal-form-rekomendasi-pembatalan').modal('hide');
-    $('#modal-form-resmi-pembatalan').modal('hide');
+    $('#modal-form-pencabutan').modal('hide');
+    $('#modal-form-rekomendasi-pencabutan').modal('hide');
+    $('#modal-form-resmi-pencabutan').modal('hide');
 }
 
-$('#upload_button').click(function(){ $('#resmi_pembatalan').trigger('click'); });
+$('#upload_button').click(function(){ $('#resmi_pencabutan').trigger('click'); });
 
 function changeName(input){
     var file_name = 'Selected File: '+ input.files[0].name;
     $("#file-name").html(file_name);
 }
 
-
-
-$('#upload_rekomendasi').click(function(){ $('#rekomendasi_pembatalan').trigger('click'); });
-
 function changeFileName(input){
     var file_name = 'Selected File: '+ input.files[0].name;
     $("#file-name").html(file_name);
 }
 
-function uploadRekomendasi(id){
 
-    $('#modal-form-rekomendasi-pembatalan').modal('show');
-    $('#id_pengajuan').val(id);
-
-}
-
-
-
-$('#late_upload_button').click(function(){ $('#resmi_late_pembatalan').trigger('click'); });
+$('#late_upload_button').click(function(){ $('#resmi_late_pencabutan').trigger('click'); });
 
 function changeNameLate(input){
     var file_name = 'Selected File: '+ input.files[0].name;
@@ -316,11 +266,10 @@ function changeNameLate(input){
 }
 
 function uploadResmi(id,nib){
-    var url = "<?php echo base_url('backend/pencabutan/approve/'); ?>"+id;
+    var url = "<?php echo base_url('backend/pencabutan/permohonan-pencabutan/approve/'); ?>"+id;
 
-    $('#modal-form-resmi-pembatalan').modal('show');
+    $('#modal-form-resmi-pencabutan').modal('show');
     $('#form-late-approve').attr('action', url);
-    // $('#nib').val(nib);
 
 }
 
@@ -335,7 +284,7 @@ function approveData(id) {
         confirmButtonText: 'Yes'
     }).then((result) => {
         if (result.value) {
-            window.location.href = "<?php echo base_url('backend/pencabutan/approve/'); ?>"+id;
+            window.location.href = "<?php echo base_url('backend/pencabutan/permohonan-pencabutan/approve/'); ?>"+id;
         }
     })
 }
@@ -351,7 +300,7 @@ function rejectData(id) {
         confirmButtonText: 'Yes'
     }).then((result) => {
         if (result.value) {
-            window.location.href = "<?php echo base_url('backend/pencabutan/cancel/'); ?>"+id;
+            window.location.href = "<?php echo base_url('backend/pencabutan/permohonan-pencabutan/cancel/'); ?>"+id;
         }
     })
 }
