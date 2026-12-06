@@ -388,58 +388,12 @@ class PembekuanController extends MY_Controller {
 		}
 	}
 
-	public function save_submission(){
-		if ($this->input->is_ajax_request()) {
-			$pembekuan_data = array(
-				'alasan_pembekuan_cara_pembuatan'=>$this->input_data['alasan_pembekuan'],
-				'status_dikembalikan'=> "2"
-			);
-
-			if (!empty($_FILES['rekomendasi_pembekuan']['name'])) {
-
-				$pdf_content = file_get_contents($_FILES['rekomendasi_pembekuan']['tmp_name']);
-	            if (preg_match('/\/JavaScript|\/JS/', $pdf_content)) {
-
-	            	$result['status'] = false;
-					$result['message'] = "File PDF tidak aman untuk diunggah.";
-					echo json_encode($result);
-					exit();
-
-	            }
-
-				$upload_permohonan = $this->cek_permohonan_pembekuan($this->input_data['nib_modal']);
-
-				if ($upload_permohonan['status'] == 'true') {
-					$pembekuan_data['surat_rekomendasi_pembekuan'] = $upload_permohonan['text'];
-				}
-				else{
-					$result['status'] = false;
-					$result['message'] = $upload_permohonan['text'];
-					echo json_encode($result);
-					exit();
-				}
-			}
-
-
-			$this->user_model->update($pembekuan_data,$this->input_data['nib_modal'],'nib');
-			
-			$result['status'] = 200;
-			$result['message'] = 'Permohonan Pembatalan berhasil dikirim';
-			echo json_encode($result);
-		}
-		else{
-			$result['status'] = false;
-			$result['message'] = "Access Denied";
-			echo json_encode($result);
-		}
-	}
-
 	public function approve($nib){
 
 		$id = strip_tags($nib);
 		$id = encrypt_decrypt('decrypt', $id);
 
-		$url_return = "backend/pembekuan";
+		$url_return = "backend/pembekuan/permohonan-pembekuan";
 
 		if (isset($this->input_data['url_return']) && !empty($this->input_data['url_return'])) {
 			$url_return = $this->input_data['url_return'];
@@ -508,213 +462,16 @@ class PembekuanController extends MY_Controller {
 		send_notification($data_notification);
 		
 		$this->session->set_flashdata("success", "Pembatalan berhasil ditolak");
-		redirect("backend/pembekuan");
+		redirect("backend/pembekuan/permohonan-pembekuan");
 	}
 
-	public function reactivate_akun(){
-		$data = [
-			'title' => 'Reactivate Akun',
-			'breadcrumb' => breadcrumb('Reactivate Akun', 'backend/pembekuan/reactivate-akun')
-		];
-
-		$limit = isset($this->input_data['limit'])?$this->input_data['limit']:10;
-		$page = isset($this->input_data['page'])?$this->input_data['page']:1;
-		$start = isset($this->input_data['page'])?(($page-1)*$limit):0;
-		$id_prov = isset($this->input_data['id_prov'])?$this->input_data['id_prov']:"";
-		$id_kota = isset($this->input_data['id_kota'])?$this->input_data['id_kota']:"";
-		$status = isset($this->input_data['status'])?$this->input_data['status']:"";
-		$status_dikembalikan = isset($this->input_data['status_dikembalikan'])?$this->input_data['status_dikembalikan']:"";
-		$q = isset($this->input_data['q'])?$this->input_data['q']:"";
-
-		$query = $this->user_model->source();
-		$query->select('tb_user.*');
-		$query->join('tb_pelaku_usaha','tb_user.nib=tb_pelaku_usaha.nib');
-		$query->where('tb_user.id_role',2);
-		if ($status_dikembalikan != "") {
-			$query->where('tb_user.status_dikembalikan',$status_dikembalikan);
-		} else {
-			$query->where('tb_user.status_dikembalikan !=','0');
-		}
-		
-		if($q!=""){
-			$query->group_start();
-				$query->like('tb_user.nib',$q);
-			$query->group_end();
-		}
-		if(!empty($this->userlog['id_prov'])){
-			$query->where('tb_user.id_prov',$this->userlog['id_prov']);
-		}
-		if(!empty($this->userlog['id_kota'])){
-			$query->where('tb_user.id_kota',$this->userlog['id_kota']);
-		}
-		if($status!=""){
-			if($status==3){
-				$query->group_start();
-					$query->where('tb_user.status_verifikasi_cara_pembuatan',$status);	
-					$query->or_where('tb_user.status_verifikasi_cara_pembuatan',NULL);
-				$query->group_end();
-			}else{
-				$query->where('tb_user.status_verifikasi_cara_pembuatan',$status);
-			}
-		}
-		$query->order_by('created_at','DESC');
-		$total_data = $query->count_all_results();
-
-		$query = $this->user_model->source();
-		$query->select('tb_user.*');
-		$query->join('tb_pelaku_usaha','tb_user.nib=tb_pelaku_usaha.nib');
-		$query->where('tb_user.id_role',2);
-		if ($status_dikembalikan != "") {
-			$query->where('tb_user.status_dikembalikan',$status_dikembalikan);
-		} else {
-			$query->where('tb_user.status_dikembalikan !=','0');
-		}
-		
-		if($q!=""){
-			$query->group_start();
-				$query->like('tb_user.nib',$q);
-			$query->group_end();
-		}
-		if(!empty($this->userlog['id_prov'])){
-			$query->where('tb_user.id_prov',$this->userlog['id_prov']);
-		}
-		if(!empty($this->userlog['id_kota'])){
-			$query->where('tb_user.id_kota',$this->userlog['id_kota']);
-		}
-		if($status!=""){
-			if($status==3){
-				$query->group_start();
-					$query->where('tb_user.status_verifikasi_cara_pembuatan',$status);	
-					$query->or_where('tb_user.status_verifikasi_cara_pembuatan',NULL);
-				$query->group_end();
-			}else{
-				$query->where('tb_user.status_verifikasi_cara_pembuatan',$status);
-			}
-		}
-		$query->limit($limit,$start);
-		if (in_array((int)$this->userlog["id_role"], [3, 4])) {
-			$query->order_by('recommend_time','DESC');
-		} else {
-			$query->order_by('created_at','DESC');
-		}
-
-		$verifikasi_produk = $query->get()->result();
-		// print_r($this->db->last_query());exit;
-		$datas = array();
-
-		foreach ($verifikasi_produk as $key => $value) {
-
-			$provinsi = $this->provinsi_model->find($value->id_prov,'id_prov');
-			$value->nama_prov = isset($provinsi->nama_prov)?$provinsi->nama_prov:'';
-
-			$kab_kota = $this->kab_kota_model->find($value->id_kota,'id_kota');
-			$value->nama_kabkot = isset($kab_kota->nama_kota)?$kab_kota->nama_kota:'';
-
-			$datas[] = $value;
-		}
-		
-		$data['datas'] = $datas;
-
-		$data['total_data'] = $total_data;
-		$data['limit'] = $limit;
-		$data['start'] = $start;
-		$data['pagination'] = $this->paging_page('backend/pembekuan/reactivate-akun',$limit,$total_data);
-
-		$this->template->load('template/backend', 'backend/reactivate_akun/list', $data);
-	}
-
-	public function process_reactivate($nib){
-		$id = strip_tags($nib);
-		$id = encrypt_decrypt('decrypt', $id);
-
-
-
-		$reactivate_data = array(
-			'status_dikembalikan'	=>	'0',
-			'reactivate_time'		=>	gmdate("Y-m-d H:i:s",time()+60*60*7),
-			'reactivate_by'			=>	$this->userlog['id']
-		);
-		$this->user_model->update($reactivate_data,$id,'nib');
-
-		$this->session->set_flashdata("success", "Akun berhasil diaktifkan kemabali");
-		redirect("backend/pembekuan/reactivate-akun");
-	}
-	public function rekomendasi_reactivate($nib){
-		$id = strip_tags($nib);
-		$id = encrypt_decrypt('decrypt', $id);
-
-
-
-		$reactivate_data = array(
-			'status_dikembalikan'	=>	'2',
-			'recommend_time'		=>	gmdate("Y-m-d H:i:s",time()+60*60*7),
-			'recommend_by'			=>	$this->userlog['id']
-		);
-		$this->user_model->update($reactivate_data,$id,'nib');
-
-		$this->session->set_flashdata("success", "Akun direkomendasikan diaktifkan kembali");
-		redirect("backend/pembekuan/reactivate-akun");
-	}
-
-	private function cek_permohonan_pembekuan($nib){
-		$this->load->helper('string');
-		$random = random_string('alnum', 4);
-		$config = [
-			'file_name' => 'Surat-Rekomendasi-Pembekuan-' . date('d-m-Y') . '-' . $random,
-			'upload_path' => './uploads/pengawasan/surat_rekomendasi_pembekuan',
-			'allowed_types' => 'pdf|doc|docx',
-			'max_size' => '10000',
-			'encrypt_name' => true,
-		];
-
-		$this->load->library('upload', $config);
-
-		$response = array();
-		$cek = $this->db->get_where('tb_user', ['nib' => $nib])->row_array();
-
-		if (isset($cek['surat_rekomendasi_pembekuan'])) {
-			if (!empty($_FILES['rekomendasi_pembekuan']['name'])) {
-				if (!$this->upload->do_upload('rekomendasi_pembekuan')) {
-					$response = array(
-						'status'	=>	'false',
-						'text'		=>	'Gagal Upload surat rekomendasi pembekuan. Silakan coba beberapa saat lagi.'
-					);
-				}
-				else {
-					$response = array(
-						'status'	=>	'true',
-						'text'		=>	$this->upload->data('file_name')
-					);
-					unlink(FCPATH . './uploads/pengawasan/surat_rekomendasi_pembekuan/' . $cek['surat_rekomendasi_pembekuan']);
-				}
-			}
-		}
-		else{
-			if (!empty($_FILES['rekomendasi_pembekuan']['name'])) {
-				if (!$this->upload->do_upload('rekomendasi_pembekuan')) {
-					$response = array(
-						'status'	=>	'false',
-						'text'		=>	'Gagal Upload surat rekomendasi pembekuan. Silakan coba beberapa saat lagi.'
-					);
-				}
-				else {
-					$response = array(
-						'status'	=>	'true',
-						'text'		=>	$this->upload->data('file_name')
-					);
-				}
-			}
-		}
-
-		return $response;
-	}
 
 	private function cek_resmi_pembekuan($nib){
 		$this->load->helper('string');
 		$random = random_string('alnum', 4);
 		$config = [
 			'file_name' => 'Surat-Resmi-Pembekuan-' . date('d-m-Y') . '-' . $random,
-			'upload_path' => './uploads/pengawasan/surat_resmi_pembekuan',
+			'upload_path' => './uploads/pengawasan/surat_resmi_pembatalan',
 			'allowed_types' => 'pdf|doc|docx',
 			'max_size' => '10000',
 			'encrypt_name' => true,
@@ -725,7 +482,7 @@ class PembekuanController extends MY_Controller {
 		$response = array();
 		$cek = $this->db->get_where('tb_user', ['nib' => $nib])->row_array();
 
-		if (isset($cek['surat_resmi_pembekuan'])) {
+		if (isset($cek['surat_resmi_pembatalan'])) {
 			if (!empty($_FILES['resmi_pembekuan']['name'])) {
 				if (!$this->upload->do_upload('resmi_pembekuan')) {
 					$response = array(
@@ -738,13 +495,13 @@ class PembekuanController extends MY_Controller {
 						'status'	=>	'true',
 						'text'		=>	$this->upload->data('file_name')
 					);
-					unlink(FCPATH . './uploads/pengawasan/surat_resmi_pembekuan/' . $cek['surat_resmi_pembekuan']);
+					unlink(FCPATH . './uploads/pengawasan/surat_resmi_pembatalan/' . $cek['surat_resmi_pembatalan']);
 				}
 			}
 		}
 		else{
-			if (!empty($_FILES['resmi_pembekuan']['name'])) {
-				if (!$this->upload->do_upload('resmi_pembekuan')) {
+			if (!empty($_FILES['resmi_pembatalan']['name'])) {
+				if (!$this->upload->do_upload('resmi_pembatalan')) {
 					$response = array(
 						'status'	=>	'false',
 						'text'		=>	'Gagal Upload surat resmi pembekuan. Silakan coba beberapa saat lagi.'
@@ -799,8 +556,8 @@ class PembekuanController extends MY_Controller {
 		$excel = new PHPExcel();
 		$excel->getProperties()->setCreator('SPPIRT')
 			->setLastModifiedBy('SPPIRT')
-			->setTitle('Export Data Permohonan Penangguhan Akun')
-			->setKeywords('Penangguhan Akun');
+			->setTitle('Export Data Permohonan Pembekuan Akun')
+			->setKeywords('Pembekuan Akun');
 
 		$style_col = array(
 			'font' => array('bold' => true),
@@ -862,10 +619,10 @@ class PembekuanController extends MY_Controller {
 
 		$excel->getActiveSheet()->getDefaultRowDimension()->setRowHeight(-1);
 		$excel->getActiveSheet()->getPageSetup()->setOrientation(PHPExcel_Worksheet_PageSetup::ORIENTATION_LANDSCAPE);
-		$excel->getActiveSheet(0)->setTitle("PERMOHONAN PENANGGUHAN AKUN");
+		$excel->getActiveSheet(0)->setTitle("PERMOHONAN PEMBEKUAN AKUN");
 		$excel->setActiveSheetIndex(0);
-		$filename = 'Export Data Permohonan Penangguhan Akun' . '.xlsx';
-		$excel->getActiveSheet()->setTitle("PERMOHONAN PENANGGUHAN AKUN");
+		$filename = 'Export Data Permohonan Pembekuan Akun' . '.xlsx';
+		$excel->getActiveSheet()->setTitle("PERMOHONAN PEMBEKUAN AKUN");
 		ob_end_clean();
 		header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
 		header('Content-Disposition: attachment;filename="' . $filename . '"');
@@ -913,8 +670,8 @@ class PembekuanController extends MY_Controller {
 		$excel = new PHPExcel();
 		$excel->getProperties()->setCreator('SPPIRT')
 			->setLastModifiedBy('SPPIRT')
-			->setTitle('Export Data Penangguhan Akun Disetujui')
-			->setKeywords('Penangguhan Akun');
+			->setTitle('Export Data Pembekuan Akun Disetujui')
+			->setKeywords('Pembekuan Akun');
 
 		$style_col = array(
 			'font' => array('bold' => true),
@@ -924,7 +681,7 @@ class PembekuanController extends MY_Controller {
 			],
 		);
 
-		$excel->setActiveSheetIndex(0)->setCellValue('A1', "EXPORT DATA PENANGGUHAN AKUN DISETUJUI");
+		$excel->setActiveSheetIndex(0)->setCellValue('A1', "EXPORT DATA PEMBEKUAN AKUN DISETUJUI");
 		$excel->getActiveSheet()->mergeCells('A1:G1');
 		$excel->getActiveSheet()->getStyle('A1')->getFont()->setBold(true);
 		$excel->getActiveSheet()->getStyle('A1')->getFont()->setSize(16);
@@ -976,10 +733,10 @@ class PembekuanController extends MY_Controller {
 
 		$excel->getActiveSheet()->getDefaultRowDimension()->setRowHeight(-1);
 		$excel->getActiveSheet()->getPageSetup()->setOrientation(PHPExcel_Worksheet_PageSetup::ORIENTATION_LANDSCAPE);
-		$excel->getActiveSheet(0)->setTitle("PENANGGUHAN AKUN DISETUJUI");
+		$excel->getActiveSheet(0)->setTitle("PEMBEKUAN AKUN DISETUJUI");
 		$excel->setActiveSheetIndex(0);
-		$filename = 'Export Data Penangguhan Akun Disetujui' . '.xlsx';
-		$excel->getActiveSheet()->setTitle("PENANGGUHAN AKUN DISETUJUI");
+		$filename = 'Export Data Pembekuan Akun Disetujui' . '.xlsx';
+		$excel->getActiveSheet()->setTitle("PEMBEKUAN AKUN DISETUJUI");
 		ob_end_clean();
 		header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
 		header('Content-Disposition: attachment;filename="' . $filename . '"');
@@ -1027,8 +784,8 @@ class PembekuanController extends MY_Controller {
 		$excel = new PHPExcel();
 		$excel->getProperties()->setCreator('SPPIRT')
 			->setLastModifiedBy('SPPIRT')
-			->setTitle('Export Data Penangguhan Akun Ditolak')
-			->setKeywords('Penangguhan Akun');
+			->setTitle('Export Data Pembekuan Akun Ditolak')
+			->setKeywords('Pembekuan Akun');
 
 		$style_col = array(
 			'font' => array('bold' => true),
@@ -1090,10 +847,10 @@ class PembekuanController extends MY_Controller {
 
 		$excel->getActiveSheet()->getDefaultRowDimension()->setRowHeight(-1);
 		$excel->getActiveSheet()->getPageSetup()->setOrientation(PHPExcel_Worksheet_PageSetup::ORIENTATION_LANDSCAPE);
-		$excel->getActiveSheet(0)->setTitle("PENANGGUHAN AKUN DITOLAK");
+		$excel->getActiveSheet(0)->setTitle("PEMBEKUAN AKUN DITOLAK");
 		$excel->setActiveSheetIndex(0);
-		$filename = 'Export Data Penangguhan Akun Ditolak' . '.xlsx';
-		$excel->getActiveSheet()->setTitle("PENANGGUHAN AKUN DITOLAK");
+		$filename = 'Export Data Pembekuan Akun Ditolak' . '.xlsx';
+		$excel->getActiveSheet()->setTitle("PEMBEKUAN AKUN DITOLAK");
 		ob_end_clean();
 		header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
 		header('Content-Disposition: attachment;filename="' . $filename . '"');

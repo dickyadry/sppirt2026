@@ -455,60 +455,7 @@ class PelaranganController extends MY_Controller {
 		redirect("backend/pelarangan/permohonan-pelarangan");
 	}
 
-	private function cek_permohonan_pelarangan($nib){
-		$this->load->helper('string');
-		$random = random_string('alnum', 4);
-		$config = [
-			'file_name' => 'Surat-Rekomendasi-Pembatalan-' . date('d-m-Y') . '-' . $random,
-			'upload_path' => './uploads/pengawasan/surat_rekomendasi_pembatalan',
-			'allowed_types' => 'pdf|doc|docx',
-			'max_size' => '10000',
-			'encrypt_name' => true,
-		];
-
-		$this->load->library('upload', $config);
-
-		$response = array();
-		$cek = $this->db->get_where('tb_user', ['nib' => $nib])->row_array();
-
-		if (isset($cek['surat_rekomendasi_pembatalan'])) {
-			if (!empty($_FILES['rekomendasi_pembatalan']['name'])) {
-				if (!$this->upload->do_upload('rekomendasi_pembatalan')) {
-					$response = array(
-						'status'	=>	'false',
-						'text'		=>	'Gagal Upload surat rekomendasi pembatalan. Silakan coba beberapa saat lagi.'
-					);
-				}
-				else {
-					$response = array(
-						'status'	=>	'true',
-						'text'		=>	$this->upload->data('file_name')
-					);
-					unlink(FCPATH . './uploads/pengawasan/surat_rekomendasi_pembatalan/' . $cek['surat_rekomendasi_pembatalan']);
-				}
-			}
-		}
-		else{
-			if (!empty($_FILES['rekomendasi_pembatalan']['name'])) {
-				if (!$this->upload->do_upload('rekomendasi_pembatalan')) {
-					$response = array(
-						'status'	=>	'false',
-						'text'		=>	'Gagal Upload surat rekomendasi pembatalan. Silakan coba beberapa saat lagi.'
-					);
-				}
-				else {
-					$response = array(
-						'status'	=>	'true',
-						'text'		=>	$this->upload->data('file_name')
-					);
-				}
-			}
-		}
-
-		return $response;
-	}
-
-	private function cek_resmi_pembatalan($nib){
+	private function cek_resmi_pelarangan($nib){
 		$this->load->helper('string');
 		$random = random_string('alnum', 4);
 		$config = [
@@ -546,7 +493,7 @@ class PelaranganController extends MY_Controller {
 				if (!$this->upload->do_upload('resmi_pembatalan')) {
 					$response = array(
 						'status'	=>	'false',
-						'text'		=>	'Gagal Upload surat resmi pembatalan. Silakan coba beberapa saat lagi.'
+						'text'		=>	'Gagal Upload surat resmi pelarangan 3 tahun. Silakan coba beberapa saat lagi.'
 					);
 				}
 				else {
@@ -598,8 +545,8 @@ class PelaranganController extends MY_Controller {
 		$excel = new PHPExcel();
 		$excel->getProperties()->setCreator('SPPIRT')
 			->setLastModifiedBy('SPPIRT')
-			->setTitle('Export Data Permohonan Penangguhan Akun')
-			->setKeywords('Penangguhan Akun');
+			->setTitle('Export Data Permohonan Pelarangan 3 Tahun')
+			->setKeywords('Pelarangan 3 Tahun');
 
 		$style_col = array(
 			'font' => array('bold' => true),
@@ -609,7 +556,7 @@ class PelaranganController extends MY_Controller {
 			],
 		);
 
-		$excel->setActiveSheetIndex(0)->setCellValue('A1', "EXPORT DATA PERMOHONAN PENANGGUHAN AKUN");
+		$excel->setActiveSheetIndex(0)->setCellValue('A1', "EXPORT DATA PERMOHONAN PELARANGAN 3 TAHUN");
 		$excel->getActiveSheet()->mergeCells('A1:G1');
 		$excel->getActiveSheet()->getStyle('A1')->getFont()->setBold(true);
 		$excel->getActiveSheet()->getStyle('A1')->getFont()->setSize(16);
@@ -661,10 +608,10 @@ class PelaranganController extends MY_Controller {
 
 		$excel->getActiveSheet()->getDefaultRowDimension()->setRowHeight(-1);
 		$excel->getActiveSheet()->getPageSetup()->setOrientation(PHPExcel_Worksheet_PageSetup::ORIENTATION_LANDSCAPE);
-		$excel->getActiveSheet(0)->setTitle("PERMOHONAN PENANGGUHAN AKUN");
+		$excel->getActiveSheet(0)->setTitle("PERMOHONAN PELARANGAN 3 TAHUN");
 		$excel->setActiveSheetIndex(0);
-		$filename = 'Export Data Permohonan Penangguhan Akun' . '.xlsx';
-		$excel->getActiveSheet()->setTitle("PERMOHONAN PENANGGUHAN AKUN");
+		$filename = 'Export Data Permohonan Pelarangan 3 Tahun' . '.xlsx';
+		$excel->getActiveSheet()->setTitle("PERMOHONAN PELARANGAN 3 TAHUN");
 		ob_end_clean();
 		header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
 		header('Content-Disposition: attachment;filename="' . $filename . '"');
@@ -712,8 +659,8 @@ class PelaranganController extends MY_Controller {
 		$excel = new PHPExcel();
 		$excel->getProperties()->setCreator('SPPIRT')
 			->setLastModifiedBy('SPPIRT')
-			->setTitle('Export Data Penangguhan Akun Disetujui')
-			->setKeywords('Penangguhan Akun');
+			->setTitle('Export Data Pelarangan 3 Tahun Disetujui')
+			->setKeywords('Pelarangan 3 Tahun');
 
 		$style_col = array(
 			'font' => array('bold' => true),
@@ -723,7 +670,7 @@ class PelaranganController extends MY_Controller {
 			],
 		);
 
-		$excel->setActiveSheetIndex(0)->setCellValue('A1', "EXPORT DATA PENANGGUHAN AKUN DISETUJUI");
+		$excel->setActiveSheetIndex(0)->setCellValue('A1', "EXPORT DATA PELARANGAN 3 TAHUN DISETUJUI");
 		$excel->getActiveSheet()->mergeCells('A1:G1');
 		$excel->getActiveSheet()->getStyle('A1')->getFont()->setBold(true);
 		$excel->getActiveSheet()->getStyle('A1')->getFont()->setSize(16);
@@ -775,10 +722,10 @@ class PelaranganController extends MY_Controller {
 
 		$excel->getActiveSheet()->getDefaultRowDimension()->setRowHeight(-1);
 		$excel->getActiveSheet()->getPageSetup()->setOrientation(PHPExcel_Worksheet_PageSetup::ORIENTATION_LANDSCAPE);
-		$excel->getActiveSheet(0)->setTitle("PENANGGUHAN AKUN DISETUJUI");
+		$excel->getActiveSheet(0)->setTitle("PELARANGAN 3 TAHUN DISETUJUI");
 		$excel->setActiveSheetIndex(0);
-		$filename = 'Export Data Penangguhan Akun Disetujui' . '.xlsx';
-		$excel->getActiveSheet()->setTitle("PENANGGUHAN AKUN DISETUJUI");
+		$filename = 'Export Data Pelarangan 3 tahun Disetujui' . '.xlsx';
+		$excel->getActiveSheet()->setTitle("PELARANGAN 3 TAHUN DISETUJUI");
 		ob_end_clean();
 		header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
 		header('Content-Disposition: attachment;filename="' . $filename . '"');
@@ -826,8 +773,8 @@ class PelaranganController extends MY_Controller {
 		$excel = new PHPExcel();
 		$excel->getProperties()->setCreator('SPPIRT')
 			->setLastModifiedBy('SPPIRT')
-			->setTitle('Export Data Penangguhan Akun Ditolak')
-			->setKeywords('Penangguhan Akun');
+			->setTitle('Export Data Pelarangan 3 Tahun Ditolak')
+			->setKeywords('Pelarangan 3 Tahun');
 
 		$style_col = array(
 			'font' => array('bold' => true),
@@ -837,7 +784,7 @@ class PelaranganController extends MY_Controller {
 			],
 		);
 
-		$excel->setActiveSheetIndex(0)->setCellValue('A1', "EXPORT DATA PENANGGUHAN AKUN DITOLAK");
+		$excel->setActiveSheetIndex(0)->setCellValue('A1', "EXPORT DATA PELARANGAN 3 TAHUN DITOLAK");
 		$excel->getActiveSheet()->mergeCells('A1:G1');
 		$excel->getActiveSheet()->getStyle('A1')->getFont()->setBold(true);
 		$excel->getActiveSheet()->getStyle('A1')->getFont()->setSize(16);
@@ -889,10 +836,10 @@ class PelaranganController extends MY_Controller {
 
 		$excel->getActiveSheet()->getDefaultRowDimension()->setRowHeight(-1);
 		$excel->getActiveSheet()->getPageSetup()->setOrientation(PHPExcel_Worksheet_PageSetup::ORIENTATION_LANDSCAPE);
-		$excel->getActiveSheet(0)->setTitle("PENANGGUHAN AKUN DITOLAK");
+		$excel->getActiveSheet(0)->setTitle("PELARANGAN 3 TAHUN DITOLAK");
 		$excel->setActiveSheetIndex(0);
-		$filename = 'Export Data Penangguhan Akun Ditolak' . '.xlsx';
-		$excel->getActiveSheet()->setTitle("PENANGGUHAN AKUN DITOLAK");
+		$filename = 'Export Data Pelarangan 3 Tahun Ditolak' . '.xlsx';
+		$excel->getActiveSheet()->setTitle("PELARANGAN 3 TAHUN DITOLAK");
 		ob_end_clean();
 		header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
 		header('Content-Disposition: attachment;filename="' . $filename . '"');
