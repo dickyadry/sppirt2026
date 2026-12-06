@@ -1106,12 +1106,16 @@ class PembatalanCPPOBController extends MY_Controller {
 		exit;
 	}
 
+	
 	private function _sendEmail($user)
 	{
 		$this->load->library('email');
 
 		$tanggal_penangguhan = date('Y-m-d');
-		$tanggal_berakhir = date('Y-m-d',strtotime('+3 years', strtotime($tanggal_penangguhan)));
+		$tanggal_berakhir = date(
+			'Y-m-d',
+			strtotime('+3 years', strtotime($tanggal_penangguhan))
+		);
 
 		$data = array(
 			'user' => $user,
@@ -1121,16 +1125,41 @@ class PembatalanCPPOBController extends MY_Controller {
 
 		$subject = "Pemberitahuan Pelarangan Selama 3 Tahun";
 
+		$this->email->clear();
+
 		$this->email->set_newline("\r\n");
-		// $this->email->to($user->email);
 		$this->email->to('adryanzyahdicky@gmail.com');
+		// $this->email->to($user->email);
+
 		$this->email->from('sppirt@pom.go.id', 'SPPIRT BPOM');
 
-		$message = $this->load->view("backend/pembatalan_cppob/email_pelarangan_3_tahun",$data,true);
+		$message = $this->load->view(
+			"backend/pembatalan_cppob/email_pelarangan_3_tahun",
+			$data,
+			true
+		);
 
 		$this->email->subject($subject);
 		$this->email->message($message);
 
-		return $this->email->send();
+		if (!$this->email->send()) {
+
+			$debug = $this->email->print_debugger();
+
+			log_message('error', 'Gagal mengirim email pelarangan 3 tahun: ' . $debug);
+
+			show_error(
+				'<h3>Gagal Mengirim Email</h3>
+				<p>Email pemberitahuan pelarangan 3 tahun gagal dikirim.</p>
+				<pre>' . htmlspecialchars($debug, ENT_QUOTES, 'UTF-8') . '</pre>',
+				500,
+				'Email Sending Error'
+			);
+
+			return false;
+		}
+
+		return true;
 	}
+
 }
