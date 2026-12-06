@@ -181,23 +181,23 @@ $route['backend/pelarangan/pelarangan-ditolak/export-excel'] = 'backend/Pelarang
 /// PELARANGAN PTSP ///
 
 /// PEMBEKUAN PTSP ///
-$route['backend/pembekuan/permohonan-pelarangan'] = 'backend/PembekuanController/index';
-$route['backend/pembekuan/pelarangan-disetujui'] = 'backend/PembekuanController/pembekuan__disetujui';
-$route['backend/pelarangan/pelarangan-ditolak'] = 'backend/PembekuanController/pembekuan__ditolak';
-$route['backend/pelarangan/permohonan-pelarangan/approve/(:any)'] = 'backend/PembekuanController/approve/$1';
-$route['backend/pelarangan/permohonan-pelarangan/cancel/(:any)'] = 'backend/PembekuanController/cancel/$1';
-$route['backend/pelarangan/permohonan-pelarangan/export-excel'] = 'backend/PembekuanController/permohonan_pembekuan__export_excel';
-$route['backend/pelarangan/pelarangan-disetujui/export-excel'] = 'backend/PembekuanController/pembekuan__disetujui_export_excel';
-$route['backend/pelarangan/pelarangan-ditolak/export-excel'] = 'backend/PembekuanController/pembekuan__ditolak_export_excel';
+$route['backend/pembekuan/permohonan-pembekuan'] = 'backend/PembekuanController/index';
+$route['backend/pembekuan/pembekuan-disetujui'] = 'backend/PembekuanController/pembekuan_disetujui';
+$route['backend/pembekuan/pembekuan-ditolak'] = 'backend/PembekuanController/pembekuan_ditolak';
+$route['backend/pembekuan/permohonan-pembekuan/approve/(:any)'] = 'backend/PembekuanController/approve/$1';
+$route['backend/pembekuan/permohonan-pembekuan/cancel/(:any)'] = 'backend/PembekuanController/cancel/$1';
+$route['backend/pembekuan/permohonan-pembekuan/export-excel'] = 'backend/PembekuanController/permohonan_pembekuan_export_excel';
+$route['backend/pembekuan/pembekuan-disetujui/export-excel'] = 'backend/PembekuanController/pembekuan_disetujui_export_excel';
+$route['backend/pembekuan/pembekuan-ditolak/export-excel'] = 'backend/PembekuanController/pembekuan_ditolak_export_excel';
 /// PEMBEKUAN PTSP ///
 
 /// PEMBATALAN PTSP ///
-$route['backend/pembatalan/permohonan-pembatalan'] = 'backend/PermohonanPembatalanController/index';
-$route['backend/pembatalan/pembatalan-disetujui'] = 'backend/PermohonanPembatalanController/pembatalan_disetujui';
-$route['backend/pembatalan/pembatalan-ditolak'] = 'backend/PermohonanPembatalanController/pembatalan_ditolak';
-$route['backend/pembatalan/permohonan-pembatalan/approve/(:any)'] = 'backend/PermohonanPembatalanController/approve/$1';
-$route['backend/pembatalan/permohonan-pembatalan/cancel/(:any)'] = 'backend/PermohonanPembatalanController/cancel/$1';
-$route['backend/pembatalan/permohonan-pembatalan/reset_permohonan/(:any)'] = 'backend/PermohonanPembatalanController/reset_permohonan/$1';
+$route['backend/pembatalan/permohonan-pembatalan'] = 'backend/PembatalanController/index';
+$route['backend/pembatalan/pembatalan-disetujui'] = 'backend/PembatalanController/pembatalan_disetujui';
+$route['backend/pembatalan/pembatalan-ditolak'] = 'backend/PembatalanController/pembatalan_ditolak';
+$route['backend/pembatalan/permohonan-pembatalan/approve/(:any)'] = 'backend/PembatalanController/approve/$1';
+$route['backend/pembatalan/permohonan-pembatalan/cancel/(:any)'] = 'backend/PembatalanController/cancel/$1';
+$route['backend/pembatalan/permohonan-pembatalan/reset_permohonan/(:any)'] = 'backend/PembatalanController/reset_permohonan/$1';
 /// PEMBATALAN PTSP ///
 
 /// PENCABUTAN ///
@@ -208,15 +208,6 @@ $route['backend/pencabutan/approve/(:any)'] = 'backend/PencabutanController/appr
 $route['backend/pencabutan/cancel/(:any)'] = 'backend/PencabutanController/cancel/$1';
 $route['backend/pencabutan/reset_permohonan/(:any)'] = 'backend/PencabutanController/reset_permohonan/$1';
 /// PENCABUTAN ///
-
-/// PEMBEKUAN ///
-$route['backend/pembekuan'] = 'backend/PembekuanController/index';
-$route['backend/pembekuan-disetujui'] = 'backend/PembekuanController/pembekuan_disetujui';
-$route['backend/pembekuan-ditolak'] = 'backend/PembekuanController/pembekuan_ditolak';
-$route['backend/pembekuan/approve/(:any)'] = 'backend/PembekuanController/approve/$1';
-$route['backend/pembekuan/cancel/(:any)'] = 'backend/PembekuanController/cancel/$1';
-$route['backend/pembekuan/reset_permohonan/(:any)'] = 'backend/PembekuanController/reset_permohonan/$1';
-/// PEMBEKUAN ///
 
 $route['backend/pembatalan-akun/pengajuan-peringatan'] = 'backend/PeringatanController/pengajuan_peringatan';
 $route['backend/pembatalan-akun/pengajuan-peringatan-produk'] = 'backend/PeringatanController/pengajuan_peringatan_produk';
@@ -317,9 +308,7 @@ $route['backend/rekomendasi-label'] = 'backend/RekomendasiLabelController/index'
 $route['backend/rekomendasi-label/verifikasi/(:any)'] = 'backend/RekomendasiLabelController/verifikasi/$1';
 $route['backend/rekomendasi-label/verifikasi-data'] = 'backend/RekomendasiLabelController/prosesVerifikasi';
 
-
 $route['backend/hasil-verifikasi/pirt-dibatalkan'] = 'backend/HasilVerifikasiController/pirt_dibatalkan';
-
 
 $route['backend/verifikasi-pkp'] = 'backend/VerifikasiPkpController/index';
 $route['backend/verifikasi-pkp'] = 'backend/VerifikasiPkpController/index';
