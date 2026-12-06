@@ -5,6 +5,20 @@
         background-color: #cccccc;
         border-color: #cccccc;
     }
+    #alasan_penolakan_pembatalan {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        border-radius: 6px;
+    }
+
+    #alasan_penolakan_pembatalan.is-invalid {
+        border: 1px solid #dc3545 !important;
+    }
+
+    #alasan_penolakan_pembatalan.is-invalid:focus {
+        box-shadow: 0 0 0 0.1rem rgba(220, 53, 69, 0.15);
+    }
 </style>
 <div class="row">    
     <div class="col-12 text-right mb-2">
@@ -44,7 +58,7 @@
                                 <th>Produk Pangan</th>
                                 <th>Wilayah</th>
                                 <th>NIB</th>
-                                <th>Alasan Pencabutan</th>
+                                <th>Alasan Pembatalan</th>
                                 <th>Tanggal Pengajuan</th>
                             </tr>
                         </thead>
@@ -77,7 +91,12 @@
 
                                         <?php if($value->status_ptsp_product=='0' && $this->userlog['id_role'] != 5 && $this->userlog['id_role'] != 3 && $this->userlog['id_role'] != 2){ ?>
                                             <a href="javascript:void(0)" onclick='pembatalanData("<?php echo encrypt_decrypt('encrypt', $value->id_pengajuan); ?>","<?php echo $value->no_sppirt; ?>")' class="btn btn-success btn-xs mr-2">Approve</a>
-                                            <a href="javascript:void(0)" onclick='rejectData("<?php echo encrypt_decrypt('encrypt', $value->id_pengajuan); ?>")' class="btn btn-warning btn-xs mr-2">Reject</a>
+                                            <a href="javascript:void(0)" 
+                                                onclick='rejectData(
+                                                    "<?php echo encrypt_decrypt('encrypt', $value->id_pengajuan); ?>",
+                                                    "<?php echo $value->no_sppirt; ?>"
+                                                )'
+                                            class="btn btn-warning btn-xs mr-2">Reject</a>
                                         <?php } if ($value->status_ptsp_product == '1') { ?>
                                         <a href="<?php echo base_url(); ?>backend/pembatalan/permohonan-pembatalan/reset_permohonan/<?php echo encrypt_decrypt('encrypt', $value->id_pengajuan); ?>" class="btn btn-danger btn-xs mr-2">Reset Permohonan</a>
                                         <a href="<?= !empty($value->surat_resmi_pembatalan) ? base_url('uploads/verifikasiproduk/surat_resmi_pembatalan/').$value->surat_resmi_pembatalan : ''; ?>" target="_blank" title="Lihat Surat Resmi Pembatalan" class="btn btn-info btn-xs <?= !empty($value->surat_resmi_pembatalan) ? '' : 'disabled-click'; ?> mr-2"><i class="fa fa-file"></i></a>
@@ -227,7 +246,7 @@
     </div>
 </div>
 
-<div class="modal fade" id="modal-form-pembataan" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<div class="modal fade" id="modal-form-pembatalan" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
@@ -248,7 +267,18 @@
                                 <span>Unggah Surat Resmi Pembatalan</span>
                             </button>
                         </div>
-                        <input type="file" id="resmi_pembatalan" name="resmi_pembatalan" accept="application/pdf,application/,application/doc" onchange="changeName(this)" style="display: none;">
+                        <input
+                            type="file"
+                            id="resmi_pembatalan"
+                            name="resmi_pembatalan"
+                            accept="application/pdf"
+                            onchange="changeName(this)"
+                            style="display: none;"
+                        >
+
+                        <div class="text-danger" id="file-error" style="display:none;">
+                            Surat resmi pembatalan wajib di-upload.
+                        </div>
                         <br>
                         <span id="file-name"></span>
                         <h4 id="doc-template">Untuk contoh format surat resmi pembatalan <a href="<?= base_url() ?>assets/backend/template_dokumen/contoh_format_pembatalan_ptsp.pdf" target="_blank"><br>Lihat Disini.</a></h4>
@@ -267,30 +297,127 @@
     </div>
 </div>
 
+<div class="modal fade" id="modal-form-tolak-pembatalan"
+     tabindex="-1" aria-labelledby="rejectModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="rejectModalLabel">
+                    Form Penolakan Pembatalan
+                </h5>
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <h4>
+                    Anda akan menolak permohonan pembatalan verifikasi
+                    PIRT nomor: <span id="sppirt_reject"></span>
+                </h4>
+
+                <form id="form-cancel" method="POST"
+                      action="" enctype="multipart/form-data"
+                      novalidate>
+
+                    <div class="form-group mt-3">
+
+                        <label>Alasan Penolakan Pembatalan</label>
+
+                        <textarea
+                            class="form-control"
+                            name="alasan_penolakan_pembatalan"
+                            id="alasan_penolakan_pembatalan"
+                            style="height: 200px;"
+                            required
+                        ></textarea>
+
+                        <div class="invalid-feedback">
+                            Alasan penolakan wajib diisi.
+                        </div>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary btn-block mt-3"
+                            style="width:100%">
+                        Submit
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
 <script type="text/javascript" >
+
+$(document).ready(function () {
+
+    $('#form-approve').on('submit', function (e) {
+        var file = $('#resmi_pembatalan')[0].files.length;
+        if (file === 0) {
+            e.preventDefault();
+            $('#file-error').show();
+            return false;
+        }
+        $('#file-error').hide();
+    });
+
+    $('#resmi_pembatalan').on('change', function () {
+        if (this.files.length > 0) {
+            $('#file-error').hide();
+        }
+    });
+
+    $('#form-cancel').on('submit', function (e) {
+        var alasan = $('#alasan_penolakan_pembatalan').val().trim();
+        if (alasan === '') {
+            e.preventDefault();
+            $('#alasan_penolakan_pembatalan').addClass('is-invalid');
+            return false;
+        }
+        $('#alasan_penolakan_pembatalan').removeClass('is-invalid');
+    });
+
+    $('#alasan_penolakan_pembatalan').on('input', function () {
+        if ($(this).val().trim() !== '') {
+            $(this).removeClass('is-invalid');
+        }
+    });
+
+});
+
+
 function pembatalanData(id,sppirt){
     var url = "<?php echo base_url('backend/pembatalan/permohonan-pembatalan/approve/'); ?>"+id;
 
-    $('#modal-form-pembataan').modal('show');
+    $('#modal-form-pembatalan').modal('show');
     $('#form-approve').attr('action', url);
     $('#sppirt').html(sppirt);    
 
 }
 
 function closeModal(){
-    $('#modal-form-pembataan').modal('hide');
+    $('#modal-form-pembatalan').modal('hide');
     $('#modal-form-rekomendasi-pembatalan').modal('hide');
     $('#modal-form-resmi-pembatalan').modal('hide');
 }
 
 $('#upload_button').click(function(){ $('#resmi_pembatalan').trigger('click'); });
 
-function changeName(input){
-    var file_name = 'Selected File: '+ input.files[0].name;
-    $("#file-name").html(file_name);
+function changeName(input) {
+    if (input.files && input.files.length > 0) {
+        var file_name = 'Selected File: ' + input.files[0].name;
+        $("#file-name").html(file_name);
+        $("#file-error").hide();
+    }
 }
-
-
 
 $('#upload_rekomendasi').click(function(){ $('#rekomendasi_pembatalan').trigger('click'); });
 
@@ -340,20 +467,21 @@ function approveData(id) {
     })
 }
 
-function rejectData(id) {
-    swal({
-        title: 'Are you sure?',
-        text: "Anda yakin akan menolak pembatalan ini?",
-        type: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#3085d6',
-        cancelButtonColor: '#d33',
-        confirmButtonText: 'Yes'
-    }).then((result) => {
-        if (result.value) {
-            window.location.href = "<?php echo base_url('backend/pembatalan/permohonan-pembatalan/cancel/'); ?>"+id;
-        }
-    })
+function rejectData(id, sppirt) {
+    var url = "<?php echo base_url('backend/pembatalan/permohonan-pembatalan/cancel/'); ?>" + id;
+    $('#form-cancel').attr('action', url);
+    $('#sppirt_reject').html(sppirt);
+    $('#alasan_penolakan_pembatalan')
+        .val('')
+        .removeClass('is-invalid');
+    $('#modal-form-tolak-pembatalan').modal('show');
+}
+
+function closeModal() {
+    $('#modal-form-pembatalan').modal('hide');
+    $('#modal-form-rekomendasi-pembatalan').modal('hide');
+    $('#modal-form-resmi-pembatalan').modal('hide');
+    $('#modal-form-tolak-pembatalan').modal('hide');
 }
 
 function selectProvinsi() {
