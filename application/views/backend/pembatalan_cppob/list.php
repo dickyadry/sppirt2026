@@ -9,16 +9,13 @@
         display: block;
         width: 100%;
         box-sizing: border-box;
-        border: 1px solid #dc3545 !important;
         border-radius: 6px;
-        resize: vertical;
-        overflow: auto;
     }
-
-    #alasan_penolakan_penangguhan_akun:focus {
+    #alasan_penolakan_penangguhan_akun.is-invalid {
         border: 1px solid #dc3545 !important;
+    }
+    #alasan_penolakan_penangguhan_akun.is-invalid:focus {
         box-shadow: 0 0 0 0.1rem rgba(220, 53, 69, 0.15);
-        outline: none;
     }
 </style>
 <div class="row">    
