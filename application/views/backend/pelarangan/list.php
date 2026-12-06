@@ -55,7 +55,7 @@
                                 <th>NIB</th>
                                 <th>Nama Pelaku Usaha</th>
                                 <th>Alamat Usaha</th>
-                                <th>Alasan Pembatalan</th>
+                                <th>Alasan Pelarangan</th>
                                 <th width="7%">Terdaftar</th>
                                 <th></th>
                             </tr>

@@ -55,7 +55,7 @@
                                 <th>NIB</th>
                                 <th>Nama Pelaku Usaha</th>
                                 <th>Alamat Usaha</th>
-                                <th>Alasan Pembatalan</th>
+                                <th>Alasan Pembekuan</th>
                                 <th width="7%">Terdaftar</th>
                                 <th></th>
                             </tr>
@@ -252,14 +252,14 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">Form Pembekuan Akun</h5>
+                <h5 class="modal-title" id="exampleModalLabel">Form Penolakan Pembekuan Akun</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <h4>Dengan mengisi form ini anda akan menolak permohonan pembekuan akun dengan NIB: <span id="nib_tolak_penangguhan"></span></h4>
                 <form class="row g-3 needs-validation" id="form-cancel" novalidate method="POST" action="" enctype="multipart/form-data">
                     <div class="col-md-12" style="padding-top: 20px;">
-                        <label class="form-label">Alasan Pembekuan Akun</label>
+                        <label class="form-label">Alasan Penolakan Pembekuan Akun</label>
                         <textarea
                             class="form-control"
                             name="alasan_penolakan_penangguhan_akun"
