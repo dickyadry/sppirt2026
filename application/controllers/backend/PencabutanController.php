@@ -65,7 +65,7 @@ class PencabutanController extends MY_Controller {
         if($this->userData['id_role']==2){
             $query->where('tb_user.nib',$this->userlog['nib']);
         }
-        $query->where('jenis_pencabutan','pencabutan');
+        $query->where('jenis_pembatalan','pencabutan');
         $query->where('status_ptsp_product','0');
         $total_data = $query->count_all_results();
         $query = $this->pengajuan_sppirt_model->source();
@@ -101,7 +101,7 @@ class PencabutanController extends MY_Controller {
             $query->where('tb_user.nib',$this->userlog['nib']);
         }
         if(isset($_GET['export']) && $_GET['export'] == 'true'){
-            $query->where('jenis_pencabutan','pencabutan');
+            $query->where('jenis_pembatalan','pencabutan');
             $query->where('status_ptsp_product','0');
             $query->order_by('created_at','DESC');
             $verifikasi_produk = $query->get()->result();
@@ -116,7 +116,7 @@ class PencabutanController extends MY_Controller {
             $data['datas'] = $datas;
             $this->load->view('backend/pencabutan/exportExcelPermohonan', $data);
         } else {
-            $query->where('jenis_pencabutan','pencabutan');
+            $query->where('jenis_pembatalan','pencabutan');
             $query->where('status_ptsp_product','0');
             $query->limit($limit,$start);
             $query->order_by('created_at','DESC');
@@ -193,7 +193,7 @@ class PencabutanController extends MY_Controller {
         if($this->userData['id_role']==2){
             $query->where('tb_user.nib',$this->userlog['nib']);
         }
-        $query->where('jenis_pencabutan','pencabutan');
+        $query->where('jenis_pembatalan','pencabutan');
         $query->where('status_ptsp_product','1');
         $total_data = $query->count_all_results();
         $query = $this->pengajuan_sppirt_model->source();
@@ -229,7 +229,7 @@ class PencabutanController extends MY_Controller {
             $query->where('tb_user.nib',$this->userlog['nib']);
         }
         if(isset($_GET['export']) && $_GET['export'] == 'true'){
-            $query->where('jenis_pencabutan','pencabutan');
+            $query->where('jenis_pembatalan','pencabutan');
             $query->where('status_ptsp_product','1');
             $query->order_by('created_at','DESC');
             $verifikasi_produk = $query->get()->result();
@@ -244,7 +244,7 @@ class PencabutanController extends MY_Controller {
             $data['datas'] = $datas;
             $this->load->view('backend/pencabutan/exportExcelDisetujui', $data);
         } else {
-            $query->where('jenis_pencabutan','pencabutan');
+            $query->where('jenis_pembatalan','pencabutan');
             $query->where('status_ptsp_product','1');
             $query->limit($limit,$start);
             $query->order_by('created_at','DESC');
@@ -312,7 +312,7 @@ class PencabutanController extends MY_Controller {
         if($this->userData['id_role']==2){
             $query->where('tb_user.nib',$this->userlog['nib']);
         }
-        $query->where('jenis_pencabutan','pencabutan');
+        $query->where('jenis_pembatalan','pencabutan');
         $query->where('status_ptsp_product','2');
         $total_data = $query->count_all_results();
         $query = $this->pengajuan_sppirt_model->source();
@@ -348,7 +348,7 @@ class PencabutanController extends MY_Controller {
             $query->where('tb_user.nib',$this->userlog['nib']);
         }
         if(isset($_GET['export']) && $_GET['export'] == 'true'){
-            $query->where('jenis_pencabutan','pencabutan');
+            $query->where('jenis_pembatalan','pencabutan');
             $query->where('status_ptsp_product','2');
             $query->order_by('created_at','DESC');
             $verifikasi_produk = $query->get()->result();
@@ -363,7 +363,7 @@ class PencabutanController extends MY_Controller {
             $data['datas'] = $datas;
             $this->load->view('backend/pencabutan/exportExcelDitolak', $data);
         } else {
-            $query->where('jenis_pencabutan','pencabutan');
+            $query->where('jenis_pembatalan','pencabutan');
             $query->where('status_ptsp_product','2');
             $query->limit($limit,$start);
             $query->order_by('created_at','DESC');
