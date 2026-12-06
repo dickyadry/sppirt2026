@@ -437,8 +437,8 @@ class PembekuanController extends MY_Controller {
 		$user = $this->user_model->find($id,'nib');
 		$this->_sendEmail($user);
 		
-		// $this->session->set_flashdata("success", "Pembatalan berhasil");
-		// redirect($url_return);
+		$this->session->set_flashdata("success", "Pembatalan berhasil");
+		redirect($url_return);
 	}
 
 	public function cancel($nib){
