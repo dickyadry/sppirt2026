@@ -261,7 +261,7 @@ $tanggal_selesai = htmlspecialchars(
                                                 font-size:13px;
                                                 color:#666666;
                                             ">
-                                                Durasi Penangguhan
+                                                Durasi Pelarangan
                                             </td>
 
                                             <td align="right" style="
