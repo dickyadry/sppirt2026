@@ -284,7 +284,7 @@ $(document).ready(function () {
     });
 });
 function pencabutanData(id, sppirt) {
-    var url = "<?php echo base_url('backend/pencabutan/approve/'); ?>" + id;
+    var url = "<?php echo base_url('backend/pencabutan/permohonan-pencabutan/approve/'); ?>" + id;
     $('#form-approve').attr('action', url);
     $('#sppirt').html(sppirt);
     $('#modal-form-pencabutan').modal('show');
