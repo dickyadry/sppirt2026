@@ -483,7 +483,10 @@ class PembekuanController extends MY_Controller {
 			'msg'=>'Pembekuan Akun Disetujui',
 		);
 		send_notification($data_notification);
-
+		
+		$user = $this->user_model->find($id,'nib');
+		$this->_sendEmail($user);
+		
 		$this->session->set_flashdata("success", "Pembatalan berhasil");
 		redirect($url_return);
 	}
@@ -1103,5 +1106,45 @@ class PembekuanController extends MY_Controller {
 		$writer->save('php://output');
 		// $writer->download('php://output');
 		exit;
+	}
+
+	private function _sendEmail($user)
+	{
+		$this->load->library('email');
+
+		$data = array(
+			'user' => $user,
+		);
+
+		$subject = "Pemberitahuan Pembekuan Akun SPPIRT";
+
+		$this->email->clear();
+
+		$this->email->set_newline("\r\n");
+		$this->email->to($user->email);
+
+		$this->email->from('sppirt@pom.go.id', 'SPPIRT BPOM');
+
+		$message = $this->load->view(
+			"backend/pembekuan/email_pembekuan_akun",
+			$data,
+			true
+		);
+
+		$this->email->subject($subject);
+		$this->email->message($message);
+
+		if (!$this->email->send()) {
+			$debug = $this->email->print_debugger();
+
+			log_message(
+				'error',
+				'Gagal mengirim email pembekuan akun: ' . $debug
+			);
+
+			return false;
+		}
+
+		return true;
 	}
 }

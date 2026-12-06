@@ -371,9 +371,9 @@ $tanggal_selesai = htmlspecialchars(
                             font-size:14px;
                             line-height:1.8;
                         ">
-                            Hormat kami,
+                            Salam hangat,
                             <br>
-                            <strong>Administrator SPPIRT BPOM</strong>
+                            <strong>SPPIRT Center BPOM RI</strong>
                             <br>
                             Badan Pengawas Obat dan Makanan
                         </p>
