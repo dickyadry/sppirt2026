@@ -142,7 +142,7 @@ $tanggal_selesai = htmlspecialchars(
                             Olahan Industri Rumah Tangga (SPPIRT), dengan ini kami
                             sampaikan bahwa akun SPPIRT Anda dikenakan sanksi
                             <strong>
-                                pelarangan penggunaan akun selama 3 (tiga) tahun.
+                                pelarangan pengajuan selama 3 (tiga) tahun.
                             </strong>
                         </p>
 
@@ -164,7 +164,7 @@ $tanggal_selesai = htmlspecialchars(
                                         font-weight:bold;
                                         color:#991b1b;
                                     ">
-                                        Informasi Akun dan Penangguhan
+                                        Informasi Pelarangan Pengajuan Selama 3 Tahun
                                     </p>
 
                                     <table width="100%" cellpadding="0"
@@ -233,7 +233,7 @@ $tanggal_selesai = htmlspecialchars(
                                                 font-size:13px;
                                                 color:#666666;
                                             ">
-                                                Tanggal Mulai Penangguhan
+                                                Tanggal Mulai Pelarangan
                                             </td>
 
                                             <td align="right" style="
@@ -289,7 +289,7 @@ $tanggal_selesai = htmlspecialchars(
                                                 font-size:13px;
                                                 color:#666666;
                                             ">
-                                                Tanggal Berakhir Penangguhan
+                                                Tanggal Berakhir Pelarangan
                                             </td>
 
                                             <td align="right" style="
@@ -327,15 +327,14 @@ $tanggal_selesai = htmlspecialchars(
                                         color:#444444;
                                         text-align:justify;
                                     ">
-                                        Selama masa penangguhan, akun Anda
+                                        Selama masa pelarangan, akun Anda
                                         <strong>
-                                            tidak dapat digunakan untuk mengakses
-                                            maupun memanfaatkan layanan pada
+                                            tidak dapat digunakan untuk melakukan pengajuan produk pada layanan
                                             sistem SPPIRT.
                                         </strong>
 
                                         Akun baru dapat digunakan kembali setelah
-                                        masa penangguhan selama 3 (tiga) tahun
+                                        masa pelarangan selama 3 (tiga) tahun
                                         berakhir, sesuai dengan ketentuan yang berlaku.
                                     </p>
 

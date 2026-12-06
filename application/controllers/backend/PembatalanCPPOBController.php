@@ -452,26 +452,26 @@ class PembatalanCPPOBController extends MY_Controller {
 			'status_dikembalikan'=>"1",
 		);
 
-		// if (!empty($_FILES['resmi_pembatalan']['name'])) {
+		if (!empty($_FILES['resmi_pembatalan']['name'])) {
 
-		// 	$pdf_content = file_get_contents($_FILES['resmi_pembatalan']['tmp_name']);
-        //     if (preg_match('/\/JavaScript|\/JS/', $pdf_content)) {
-        //     	$this->session->set_flashdata("error", "File PDF tidak aman untuk diunggah.");
-		// 		redirect($url_return);
-        //     }
+			$pdf_content = file_get_contents($_FILES['resmi_pembatalan']['tmp_name']);
+            if (preg_match('/\/JavaScript|\/JS/', $pdf_content)) {
+            	$this->session->set_flashdata("error", "File PDF tidak aman untuk diunggah.");
+				redirect($url_return);
+            }
 
-		// 	$upload_permohonan = $this->cek_resmi_pembatalan($id);
+			$upload_permohonan = $this->cek_resmi_pembatalan($id);
 
-		// 	if ($upload_permohonan['status'] == 'true') {
-		// 		$pembatalan_data['surat_resmi_pembatalan'] = $upload_permohonan['text'];
-		// 	}
-		// 	else{
-		// 		$this->session->set_flashdata("error", $upload_permohonan['text']);
-		// 		redirect($url_return);
-		// 	}
-		// }
+			if ($upload_permohonan['status'] == 'true') {
+				$pembatalan_data['surat_resmi_pembatalan'] = $upload_permohonan['text'];
+			}
+			else{
+				$this->session->set_flashdata("error", $upload_permohonan['text']);
+				redirect($url_return);
+			}
+		}
 
-		// $this->user_model->update($pembatalan_data,$id,'nib');
+		$this->user_model->update($pembatalan_data,$id,'nib');
 
 		//// SEND NOTIFICATION ///
 		$data_notification = array(
@@ -1128,8 +1128,8 @@ class PembatalanCPPOBController extends MY_Controller {
 		$this->email->clear();
 
 		$this->email->set_newline("\r\n");
-		$this->email->to('adryanzyahdicky@gmail.com');
-		// $this->email->to($user->email);
+		// $this->email->to('adryanzyahdicky@gmail.com');
+		$this->email->to($user->email);
 
 		$this->email->from('sppirt@pom.go.id', 'SPPIRT BPOM');
 
@@ -1146,15 +1146,15 @@ class PembatalanCPPOBController extends MY_Controller {
 
 			$debug = $this->email->print_debugger();
 
-			log_message('error', 'Gagal mengirim email pelarangan 3 tahun: ' . $debug);
+			// log_message('error', 'Gagal mengirim email pelarangan 3 tahun: ' . $debug);
 
-			show_error(
-				'<h3>Gagal Mengirim Email</h3>
-				<p>Email pemberitahuan pelarangan 3 tahun gagal dikirim.</p>
-				<pre>' . htmlspecialchars($debug, ENT_QUOTES, 'UTF-8') . '</pre>',
-				500,
-				'Email Sending Error'
-			);
+			// show_error(
+			// 	'<h3>Gagal Mengirim Email</h3>
+			// 	<p>Email pemberitahuan pelarangan 3 tahun gagal dikirim.</p>
+			// 	<pre>' . htmlspecialchars($debug, ENT_QUOTES, 'UTF-8') . '</pre>',
+			// 	500,
+			// 	'Email Sending Error'
+			// );
 
 			return false;
 		}
