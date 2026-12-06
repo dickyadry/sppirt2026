@@ -32,6 +32,7 @@
 
         // STARTTLS
         $config['smtp_crypto'] = 'tls';
+        $config['smtp_timeout'] = 60;
 
         $config['mailtype'] = 'html';
         $config['charset'] = 'utf-8';
