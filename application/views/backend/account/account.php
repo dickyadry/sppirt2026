@@ -5,13 +5,11 @@ input:read-only, textarea:read-only {
   box-shadow: none;
   background: #ebebeb !important;
 }
-
 select:disabled{
   /*border: 0;*/
   box-shadow: none;
   background: #ebebeb !important;
 }
-
 </style>
 <!-- row -->
 <div class="row">
@@ -32,7 +30,6 @@ select:disabled{
                         <div class="tab-pane fade <?php if((isset($_GET['tab']) && $_GET['tab']=='profile')  || !isset($_GET['tab'])){?>show active<?php } ?>" id="tab1" role="tabpanel">
                             <br>
                             <form id="form-profile" action="<?php echo base_url();?>account/save-profile" method="POST" enctype="multipart/form-data" onsubmit="return validateForm()">
-
                                 <input type="hidden" id="id_role" value="<?php echo isset($data->id_role)?$data->id_role:''; ?>">
                                 <div class="form-row">
                                     <div class="form-group col-md-6">
@@ -55,10 +52,9 @@ select:disabled{
                                     </div>
                                     <div class="form-group col-md-6">
                                         <label>Nomor HP <i style="color:red; font-size: small;"><sup>*</sup></i></label>
-                                        <input type="text" class="form-control" name="no_telp" value="<?php echo isset($data->no_telp)?$data->no_telp:''; ?>">
+                                        <input type="text" class="form-control" name="no_telp" id="no_telp" value="<?php echo isset($data->no_telp)?$data->no_telp:''; ?>" maxlength="13" inputmode="numeric" pattern="[0-9]{1,13}" oninput="this.value=this.value.replace(/[^0-9]/g, '').slice(0, 13);" required>
                                     </div>
                                 </div>
-
                                 <div class="form-row">
                                     <div class="form-group col-md-6">
                                         <div class="thumb-options">
@@ -72,7 +68,7 @@ select:disabled{
                                         <div class="block">
                                             <div class="thumbnail">
                                                 <div class="thumb">
-                                                    <div class="loader hidden" id="loader-poster"></div> 
+                                                    <div class="loader hidden" id="loader-poster"></div>
                                                     <?php if(isset($data->picture) && $data->picture!=null){?>
                                                         <img id="gambar" alt="Emutasi" src="<?php echo $data->picture; ?>">
                                                     <?php }else{ ?>
@@ -83,9 +79,7 @@ select:disabled{
                                         </div>
                                     </div>
                                 </div>
-
                                 <hr class="form_pelaku_usaha">
-
                                 <div class="form-row form_pelaku_usaha">
                                     <div class="form-group col-md-6">
                                         <label>NIB <i style="color:red; font-size: small;">* (NIB tidak bisa diubah)</i></label>
@@ -115,7 +109,6 @@ select:disabled{
                                                 <option value="<?php echo $value->id_prov; ?>" <?php if(isset($data->id_prov) && $data->id_prov==$value->id_prov){ ?> selected <?php } ?>><?php echo $value->nama_prov; ?></option>
                                             <?php } ?>
                                         </select>
-
                                     </div>
                                     <div class="form-group col-md-6">
                                         <label>Kab/Kota <i style="color:red; font-size: small;"><sup>*</sup> Tidak bisa diubah, sesuai data dari sistem OSS</i></label>
@@ -130,7 +123,6 @@ select:disabled{
                                         <select name="id_kecamatan" class="form-control" id="id_kecamatan" onchange="selectKecamatan()" style="background-color:#ccc" disabled>
                                             <?php if(isset($data->id_kecamatan)){?> <option value="<?php echo $data->id_kecamatan; ?>"></option> <?php } ?>
                                         </select>
-
                                     </div>
                                     <div class="form-group col-md-6">
                                         <label>Desa <i style="color:red; font-size: small;"><sup>*</sup> Tidak bisa diubah, sesuai data dari sistem OSS</i></label>
@@ -145,12 +137,10 @@ select:disabled{
                                         <textarea class="form-control" name="alamat_usaha"><?php echo isset($data->alamat_usaha)?$data->alamat_usaha:''; ?></textarea>
                                     </div>
                                 </div>
-
                                 <br>
                                 <div class="form-group">
                                     <button class="btn btn-primary" type="submit">Save</button>
                                 </div>
-
                             </form>
                         </div>
                         <div class="tab-pane fade <?php if(isset($_GET['tab']) && $_GET['tab']=='ubah-password'){?>show active<?php } ?>" id="tab2">
@@ -167,12 +157,12 @@ select:disabled{
                                         <div class="form-group">
                                             <label class="text-label">New Password*</label>
                                             <input type="password" name="password" id="password" class="form-control">
-                                            <font color="red" class="label-keterangan"><i>
-                                                - Password harus minimal 8 karakter<br>
-                                                - Password minimal mengandung satu huruf besar<br>
-                                                - Password terdiri dari kombinsasi huruf dan angka<br>
-                                                - Password minimal mengandung satu spesial karakter</i>
-                                            </font>
+                                            <*font* color="red" class="label-keterangan"><i>
+                                                \- Password harus minimal 8 karakter<br>
+                                                \- Password minimal mengandung satu huruf besar<br>
+                                                \- Password terdiri dari kombinsasi huruf dan angka<br>
+                                                \- Password minimal mengandung satu spesial karakter</i>
+                                            </*font*>
                                         </div>
                                     </div>
                                     <div class="col-lg-4 mb-2">
@@ -198,39 +188,32 @@ select:disabled{
         </div>
     </div>
 </div>
-
 <!-- /form modal crop -->
 <div id="crop_modal" class="modal fade" tabindex="-1" role="dialog">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">\&times;</button>
                 <h4 class="modal-title"><i class="icon-upload"></i>Form Upload</h4>
             </div>
-
             <div class="modal-body with-padding">
-
                 <button type="button" class="btn btn-warning" onclick="document.getElementById('picture_file').click();">UPLOAD FOTO</button>
                 <br><br>
-                
                 <form method="post" action="" enctype="multipart/form-data" id="myform">
                     <div class="col-md-12">
                         <input type="file" id="picture_file" name="picture_file" onchange="uploadCropper(this);" style="display: none" class="form-control" accept="image/*">
                     </div>
-                    <!-- Crop and preview -->   
+                    <!-- Crop and preview -->
                     <div class="col-md-12">
                         <div class="row">
                             <div class="box-avatar-wrapper" style="margin-bottom: 20px; height: 400px; width: 100%;"></div>
                         </div>
-                    </div> 
+                    </div>
                     <div class="avatar-upload">
                         <input type="hidden" class="avatar-data" name="avatar_data">
-                    </div>                                                 
+                    </div>
                 </form>
-
             </div>
-
             <div class="modal-footer">
                 <button class="btn btn-default" data-dismiss="modal">Close</button>
                 <button type="button" class="btn btn-warning" data-dismiss="modal" onclick="submitCrop();">Crop & Save</button>
@@ -239,14 +222,11 @@ select:disabled{
     </div>
 </div>
 <!-- /form modal crop-->
-
 <script type="text/javascript">
-
     //CROP POSTER
     function uploadCropper(input){
         var reader;
         var imageFile = input.files[0];
-
         if (imageFile != null) {
             if (imageFile.size > 10000000) {
                 Swal.fire(
@@ -275,61 +255,54 @@ select:disabled{
                           '"width":' + e.width,
                           '"rotate":' + e.rotate + '}'
                         ].join();
-
                     $('.avatar-data').val(json);
                   }
                 });
             }
         }
     }
-
     function submitCrop(){
-
         $("#loader-poster").removeClass( "hidden" );
         $("#gambar").addClass( "hidden" );
-
         var files = $("#picture_file").prop('files')[0];
         var cropping = $('.avatar-data').val();
-        var form_data = new FormData();                  
+        var form_data = new FormData();
         form_data.append('file', files);
         form_data.append('avatar-data', cropping);
-
-        $.ajax({ 
-            url: "<?php echo base_url(); ?>account/upload-picture", 
-            type: 'post', 
-            data: form_data, 
+        $.ajax({
+            url: "<?php echo base_url(); ?>account/upload-picture",
+            type: 'post',
+            data: form_data,
             dataType: 'json',
             type: 'POST',
-            contentType: false, 
-            processData: false, 
+            contentType: false,
+            processData: false,
             success: function(response){
-                if(response.status == 'success'){ 
-
+                if(response.status == 'success'){
                    $('#gambar').attr('src',response.thumbPath);
                    $('#gambar').show();
                    $('#picture').val(response.thumbPath);
-
                    $("#loader-poster").addClass( "hidden" );
                     setTimeout(() => {  $("#gambar").removeClass( "hidden" ); }, 500);
-
-                } 
-                else{ 
+                }
+                else{
                     Swal.fire(
                       'Oopps!',
                       'File not uploaded',
                       'error'
                     )
-                } 
-            }, 
-        }); 
+                }
+            },
+        });
     }
-
     function validateForm(){
-
         var nama =  document.getElementsByName("nama")[0].value;
         var email =  document.getElementsByName("email")[0].value;
         var no_telp =  document.getElementsByName("no_telp")[0].value;
-        
+        if (!/^[0-9]{1,13}$/.test(no_telp)) {
+            Swal({ type: 'error', title: 'Oops...', text: "Nomor HP hanya boleh berisi angka dan maksimal 13 digit." });
+            return false;
+        }
         if(nama=="" || nama==" " || email=="" || email==" " || no_telp=="" || no_telp==" "){
             Swal({
             type: 'error',
@@ -339,19 +312,14 @@ select:disabled{
             return false;
         }
         return true;
-
     }
-
     function selectProvinsi(){
-
         var id_provinsi = $('#id_provinsi').val();
         var id_kab_kota = $('#id_kab_kota').val();
-
         $('#id_kecamatan').prop('selectedIndex',0);
         $('#id_desa').prop('selectedIndex',0);
         selectKota();
         selectKecamatan();
-
         $.ajax({
             type: "POST",
             url: "<?php echo base_url();?>load-kab-kota",
@@ -359,19 +327,13 @@ select:disabled{
             contentType: "application/json; charset=utf-8",
             dataType: 'json',
             success: function(res) {
-
                 $('#id_kab_kota').html(res.data)
             }
-
         })
-
     }
-
     function selectKota() {
-
         var id_kab_kota = $('#id_kab_kota').val();
         var id_kecamatan = $('#id_kecamatan').val();
-
         $.ajax({
             type: "POST",
             url: "<?php echo base_url(); ?>load-kecamatan",
@@ -384,16 +346,11 @@ select:disabled{
             success: function(res) {
                 $('#id_kecamatan').html(res.data)
             }
-
         })
-
     }
-
     function selectKecamatan() {
-
         var id_kecamatan = $('#id_kecamatan').val();
         var id_desa = $('#id_desa').val();
-
         $.ajax({
             type: "POST",
             url: "<?php echo base_url(); ?>load-desa",
@@ -406,28 +363,20 @@ select:disabled{
             success: function(res) {
                 $('#id_desa').html(res.data)
             }
-
         })
-
     }
-
     function selectRole(){
-
         if($('#id_role').val()==2){
             $('.form_pelaku_usaha').show();
         }else if($('#id_role').val()==3 || $('#id_role').val()==4){
             $('.form_pelaku_usaha').hide();
             $('.form_dinkes').show();
-
             $("#id_provinsi").prop("disabled",true);
             $("#id_kab_kota").prop("disabled",true);
-
         }else{
             $('.form_pelaku_usaha').hide();
         }
-
     }
-
     setTimeout(function() {
         selectRole()
         // selectProvinsi();
@@ -438,7 +387,6 @@ select:disabled{
         display: none !important;
     }
 </style>
-
 <?php if($this->session->flashdata('error')){ ?>
 <script language='JavaScript'>
     swal({
