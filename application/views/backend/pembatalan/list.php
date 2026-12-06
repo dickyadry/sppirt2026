@@ -219,7 +219,7 @@
             </div>
             <div class="modal-body">
                 <form class="row g-3 needs-validation" id="form-late-approve" novalidate method="POST" action="" enctype="multipart/form-data">
-                    <input type="hidden" name="url_return" value="backend/pembatalan-disetujui">
+                    <input type="hidden" name="url_return" value="backend/pembatalan/pembatalan-disetujui">
                     <div class="col-md-12" style="padding-top: 20px;">
                         <label class="form-label col-md-12">Unggah Surat Resmi Pembatalan</label>
                         <div class="btn-group col-md-12" style="padding-bottom: 7px;">
@@ -228,7 +228,21 @@
                                 <span>Unggah Surat Resmi Pembatalan</span>
                             </button>
                         </div>
-                        <input type="file" id="resmi_late_pembatalan" name="resmi_pembatalan" accept="application/pdf,application/,application/doc" onchange="changeNameLate(this)" style="display: none;">
+                        <input
+                            type="file"
+                            id="resmi_late_pembatalan"
+                            name="resmi_pembatalan"
+                            accept="application/pdf,application/,application/doc"
+                            onchange="changeNameLate(this)"
+                            style="display: none;"
+                        >
+
+                        <br>
+                        <span id="file-name-late"></span>
+
+                        <div class="text-danger mt-2" id="file-error-late" style="display: none;">
+                            Surat resmi pembatalan wajib diunggah.
+                        </div>
                         <br>
                         <span id="file-name-late"></span>
                         <h4 id="doc-template">Untuk contoh format surat resmi pembatalan <a href="<?= base_url() ?>assets/backend/template_dokumen/contoh_format_pembatalan_ptsp.pdf" target="_blank"><br>Lihat Disini.</a></h4>
@@ -362,6 +376,30 @@
 
 $(document).ready(function () {
 
+    $('#late_upload_button').on('click', function () {
+        $('#resmi_late_pembatalan').click();
+    });
+
+    $('#form-late-approve').on('submit', function (e) {
+        var file = $('#resmi_late_pembatalan')[0].files.length;
+
+        if (file === 0) {
+            e.preventDefault();
+
+            $('#file-error-late').show();
+
+            return false;
+        }
+
+        $('#file-error-late').hide();
+    });
+
+    $('#resmi_late_pembatalan').on('change', function () {
+        if (this.files.length > 0) {
+            $('#file-error-late').hide();
+        }
+    });
+
     $('#form-approve').on('submit', function (e) {
         var file = $('#resmi_pembatalan')[0].files.length;
         if (file === 0) {
@@ -440,9 +478,13 @@ function uploadRekomendasi(id){
 
 $('#late_upload_button').click(function(){ $('#resmi_late_pembatalan').trigger('click'); });
 
-function changeNameLate(input){
-    var file_name = 'Selected File: '+ input.files[0].name;
-    $("#file-name-late").html(file_name);
+function changeNameLate(input) {
+    if (input.files && input.files.length > 0) {
+        var file_name = 'Selected File: ' + input.files[0].name;
+
+        $('#file-name-late').html(file_name);
+        $('#file-error-late').hide();
+    }
 }
 
 function uploadResmi(id,nib){
