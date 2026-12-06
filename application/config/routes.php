@@ -200,14 +200,14 @@ $route['backend/pembatalan/permohonan-pembatalan/cancel/(:any)'] = 'backend/Pemb
 $route['backend/pembatalan/permohonan-pembatalan/reset_permohonan/(:any)'] = 'backend/PembatalanController/reset_permohonan/$1';
 /// PEMBATALAN PTSP ///
 
-/// PENCABUTAN ///
-$route['backend/pencabutan'] = 'backend/PencabutanController/index';
-$route['backend/pencabutan-disetujui'] = 'backend/PencabutanController/pencabutan_disetujui';
-$route['backend/pencabutan-ditolak'] = 'backend/PencabutanController/pencabutan_ditolak';
-$route['backend/pencabutan/approve/(:any)'] = 'backend/PencabutanController/approve/$1';
-$route['backend/pencabutan/cancel/(:any)'] = 'backend/PencabutanController/cancel/$1';
-$route['backend/pencabutan/reset_permohonan/(:any)'] = 'backend/PencabutanController/reset_permohonan/$1';
-/// PENCABUTAN ///
+/// PENCABUTAN PTSP ///
+$route['backend/pencabutan/permohonan-pencabutan'] = 'backend/PencabutanController/index';
+$route['backend/pencabutan/pencabutan-disetujui'] = 'backend/PencabutanController/pencabutan_disetujui';
+$route['backend/pencabutan/pencabutan-ditolak'] = 'backend/PencabutanController/pencabutan_ditolak';
+$route['backend/pencabutan/permohonan-pencabutan/approve/(:any)'] = 'backend/PencabutanController/approve/$1';
+$route['backend/pencabutan/permohonan-pencabutan/cancel/(:any)'] = 'backend/PencabutanController/cancel/$1';
+$route['backend/pencabutan/permohonan-pencabutan/reset_permohonan/(:any)'] = 'backend/PencabutanController/reset_permohonan/$1';
+/// PENCABUTAN PTSP ///
 
 $route['backend/pembatalan-akun/pengajuan-peringatan'] = 'backend/PeringatanController/pengajuan_peringatan';
 $route['backend/pembatalan-akun/pengajuan-peringatan-produk'] = 'backend/PeringatanController/pengajuan_peringatan_produk';
