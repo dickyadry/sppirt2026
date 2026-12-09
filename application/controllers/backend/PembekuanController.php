@@ -448,6 +448,7 @@ class PembekuanController extends MY_Controller {
 
 		$pambatalan_data = array(
 			'status_dikembalikan'=>'0',
+			'tanggal_approval_pembekuan_ptsp' => date('Y-m-d H:i:s'),
 			'alasan_penolakan_penangguhan_akun'=>$this->input_data['alasan_penolakan_penangguhan_akun']
 		);
 		$this->user_model->update($pambatalan_data,$id,'nib');
