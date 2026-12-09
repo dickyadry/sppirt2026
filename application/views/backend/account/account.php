@@ -158,10 +158,10 @@ select:disabled{
                                             <label class="text-label">New Password*</label>
                                             <input type="password" name="password" id="password" class="form-control">
                                             <font color="red" class="label-keterangan"><i>
-                                                \- Password harus minimal 8 karakter<br>
-                                                \- Password minimal mengandung satu huruf besar<br>
-                                                \- Password terdiri dari kombinsasi huruf dan angka<br>
-                                                \- Password minimal mengandung satu spesial karakter</i>
+                                                - Password harus minimal 8 karakter<br>
+                                                - Password minimal mengandung satu huruf besar<br>
+                                                - Password terdiri dari kombinsasi huruf dan angka<br>
+                                                - Password minimal mengandung satu spesial karakter</i>
                                             </font>
                                         </div>
                                     </div>
