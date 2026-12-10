@@ -49,7 +49,7 @@ $nib = htmlspecialchars(
                         style="padding:30px 25px 25px; background-color:#ffffff;">
 
                         <img
-                            src="https://sppirt.pom.go.id/assets/frontend/img/logoSPPIRT.png"
+                            src="https://dev-sppirt.pom.go.id/assets/frontend/img/logoSPPIRT.png"
                             alt="Logo SPPIRT BPOM"
                             width="390"
                             style="
