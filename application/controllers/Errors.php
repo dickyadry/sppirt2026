@@ -14,6 +14,9 @@ class Errors extends CI_Controller {
 
 	public function error404()
 	{
+
+		$this->load->library('recaptcha');
+		
 		$tipe = $this->uri->segment(1) == 'backend' ? 'backend' : 'frontend' ;
 		if ($tipe == 'backend') {
 			cekLogin();
@@ -22,6 +25,10 @@ class Errors extends CI_Controller {
 			'title' => 'Halaman Tidak Ditemukan',
 			'breadcrumb' => breadcrumb('Halaman Tidak Ditemukan', 'backend/Dashboard')
 		];
+
+		$data['widget'] = $this->recaptcha->getWidget();
+		$data['script'] = $this->recaptcha->getScriptTag();
+
 		$this->template->load('template/'.$tipe, 'errors/'.$tipe.'404', $data);
 	}
 
