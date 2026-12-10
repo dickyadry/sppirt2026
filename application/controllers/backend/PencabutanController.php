@@ -550,7 +550,7 @@ class PencabutanController extends MY_Controller {
             $this->pengajuan_sppirt_model->update(
                 [
                     "status_verifikasi_produk" => null,
-                    "alasan_pencabutan" => null,
+                    "alasan_pengembalian" => null,
                     "status_ptsp_product" => "0",
                 ],
                 $id_pengajuan,
