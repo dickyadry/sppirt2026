@@ -389,8 +389,13 @@ class PelaranganController extends MY_Controller {
 			$url_return = $this->input_data['url_return'];
 		}
 
+		$tanggal_penangguhan = date('Y-m-d');
+		$tanggal_berakhir = date('Y-m-d',strtotime('+3 years', strtotime($tanggal_penangguhan)));
+
 		$pelarangan_data = array(
 			'status_dikembalikan'=>"1",
+			'is_active'=>"6",
+			'blocked_until'=> $tanggal_berakhir,
 			'tanggal_approval_pembekuan_ptsp' => date('Y-m-d H:i:s'),
 		);
 

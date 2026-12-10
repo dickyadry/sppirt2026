@@ -401,6 +401,7 @@ class PembekuanController extends MY_Controller {
 
 		$pembekuan_data = array(
 			'status_dikembalikan'=>"1",
+			'is_active'=>"0",
 			'tanggal_approval_pembekuan_ptsp' => date('Y-m-d H:i:s'),
 		);
 
