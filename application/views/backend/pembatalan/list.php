@@ -5,16 +5,16 @@
         background-color: #cccccc;
         border-color: #cccccc;
     }
-    #alasan_penolakan_pembatalan {
+    #alasan_penolakan {
         display: block;
         width: 100%;
         box-sizing: border-box;
         border-radius: 6px;
     }
-    #alasan_penolakan_pembatalan.is-invalid {
+    #alasan_penolakan.is-invalid {
         border: 1px solid #dc3545 !important;
     }
-    #alasan_penolakan_pembatalan.is-invalid:focus {
+    #alasan_penolakan.is-invalid:focus {
         box-shadow: 0 0 0 0.1rem rgba(220, 53, 69, 0.15);
     }
 </style>
@@ -308,8 +308,8 @@
                         <label>Alasan Penolakan Pembatalan</label>
                         <textarea
                             class="form-control"
-                            name="alasan_penolakan_pembatalan"
-                            id="alasan_penolakan_pembatalan"
+                            name="alasan_penolakan"
+                            id="alasan_penolakan"
                             style="height: 200px;"
                             required
                         ></textarea>
@@ -364,15 +364,15 @@ $(document).ready(function () {
         }
     });
     $('#form-cancel').on('submit', function (e) {
-        var alasan = $('#alasan_penolakan_pembatalan').val().trim();
+        var alasan = $('#alasan_penolakan').val().trim();
         if (alasan === '') {
             e.preventDefault();
-            $('#alasan_penolakan_pembatalan').addClass('is-invalid');
+            $('#alasan_penolakan').addClass('is-invalid');
             return false;
         }
-        $('#alasan_penolakan_pembatalan').removeClass('is-invalid');
+        $('#alasan_penolakan').removeClass('is-invalid');
     });
-    $('#alasan_penolakan_pembatalan').on('input', function () {
+    $('#alasan_penolakan').on('input', function () {
         if ($(this).val().trim() !== '') {
             $(this).removeClass('is-invalid');
         }
@@ -435,7 +435,7 @@ function rejectData(id, sppirt) {
     var url = "<?php echo base_url('backend/pembatalan/permohonan-pembatalan/cancel/'); ?>" + id;
     $('#form-cancel').attr('action', url);
     $('#sppirt_reject').html(sppirt);
-    $('#alasan_penolakan_pembatalan')
+    $('#alasan_penolakan')
         .val('')
         .removeClass('is-invalid');
     $('#modal-form-tolak-pembatalan').modal('show');
