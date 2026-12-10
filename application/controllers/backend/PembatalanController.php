@@ -545,7 +545,7 @@ class PembatalanController extends MY_Controller {
 		$id = strip_tags($id);
 		$id = encrypt_decrypt('decrypt', $id);
 
-		$alasan_penolakan = trim((string) $this->input->post('alasan_penolakan_pembatalan', TRUE));
+		$alasan_penolakan = trim((string) $this->input->post('alasan_penolakan', TRUE));
 
 		if ($alasan_penolakan === '') {
 			$this->session->set_flashdata("error","Alasan penolakan wajib diisi.");
