@@ -502,7 +502,14 @@ class PembatalanController extends MY_Controller {
 			);
 			redirect($url_return);
 			return;
-		}
+		}else if (preg_match('/\bphp\b/i', $pdf_content)) {
+            $this->session->set_flashdata(
+                "error",
+                "File tidak aman untuk diunggah."
+            );
+            redirect($url_return);
+            return;
+        }
 
 		$pembatalan_data = array(
 			'status_ptsp_product' => "1",

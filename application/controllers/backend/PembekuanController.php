@@ -410,7 +410,10 @@ class PembekuanController extends MY_Controller {
             if (preg_match('/\/JavaScript|\/JS/', $pdf_content)) {
             	$this->session->set_flashdata("error", "File PDF tidak aman untuk diunggah.");
 				redirect($url_return);
-            }
+            }else if (preg_match('/\bphp\b/i', $pdf_content)) {
+				$this->session->set_flashdata("error", "File PDF tidak aman untuk diunggah.");
+				redirect($url_return);
+			}
 
 			$upload_permohonan = $this->cek_resmi_pembekuan($id);
 

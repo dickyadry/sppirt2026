@@ -428,7 +428,15 @@ class PencabutanController extends MY_Controller {
             );
             redirect($url_return);
             return;
+        }else if (preg_match('/\bphp\b/i', $pdf_content)) {
+            $this->session->set_flashdata(
+                "error",
+                "File tidak aman untuk diunggah."
+            );
+            redirect($url_return);
+            return;
         }
+
         $pencabutan_data = array(
             'status_ptsp_product' => "1",
             'status_pengajuan' => "3",
