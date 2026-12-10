@@ -550,7 +550,7 @@ class PembatalanController extends MY_Controller {
 			'status_ptsp_product' => '2',
 			'tanggal_approval_pencabutan_ptsp' => date('Y-m-d H:i:s'),
 			'status_verifikasi_product' => null,
-			'alasan_penolakan' => $alasan_penolakan,
+			'alasan_pembatalan' => $alasan_penolakan,
 		);
 
 		$this->pengajuan_sppirt_model->update(
