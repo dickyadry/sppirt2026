@@ -336,6 +336,8 @@ $tanggal_selesai = htmlspecialchars(
                                         Akun baru dapat digunakan kembali setelah
                                         masa pelarangan selama 3 (tiga) tahun
                                         berakhir, sesuai dengan ketentuan yang berlaku.
+
+
                                     </p>
 
                                 </td>
@@ -351,7 +353,8 @@ $tanggal_selesai = htmlspecialchars(
                         ">
                             Kami mengimbau agar Bapak/Ibu memperhatikan
                             pemberitahuan ini dan memahami konsekuensi dari
-                            sanksi yang telah ditetapkan.
+                            sanksi yang telah ditetapkan.  
+                            Anda tetap dapat berkoordinasi dengan Dinas Kesehatan setempat.
                         </p>
 
                         <p style="
