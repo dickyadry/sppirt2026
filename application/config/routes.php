@@ -202,6 +202,9 @@ $route['backend/pembatalan/pembatalan-ditolak'] = 'backend/PembatalanController/
 $route['backend/pembatalan/permohonan-pembatalan/approve/(:any)'] = 'backend/PembatalanController/approve/$1';
 $route['backend/pembatalan/permohonan-pembatalan/cancel/(:any)'] = 'backend/PembatalanController/cancel/$1';
 $route['backend/pembatalan/permohonan-pembatalan/reset_permohonan/(:any)'] = 'backend/PembatalanController/reset_permohonan/$1';
+$route['backend/pembatalan/view-surat-rekomendasi-pembatalan/(:any)'] = 'backend/PembatalanController/view_surat_rekomendasi_pembatalan/$1';
+$route['backend/pembatalan/view-surat-resmi-pembatalan/(:any)'] = 'backend/PembatalanController/view_surat_resmi_pembatalan/$1';
+
 /// PEMBATALAN PTSP ///
 
 /// PENCABUTAN PTSP ///
@@ -211,6 +214,8 @@ $route['backend/pencabutan/pencabutan-ditolak'] = 'backend/PencabutanController/
 $route['backend/pencabutan/permohonan-pencabutan/approve/(:any)'] = 'backend/PencabutanController/approve/$1';
 $route['backend/pencabutan/permohonan-pencabutan/cancel/(:any)'] = 'backend/PencabutanController/cancel/$1';
 $route['backend/pencabutan/permohonan-pencabutan/reset_permohonan/(:any)'] = 'backend/PencabutanController/reset_permohonan/$1';
+$route['backend/pencabutan/view-surat-rekomendasi-pencabutan/(:any)'] = 'backend/PembatalanController/view_surat_rekomendasi_pencabutan/$1';
+$route['backend/pencabutan/view-surat-resmi-pencabutan/(:any)'] = 'backend/PembatalanController/view_surat_resmi_pencabutan/$1';
 /// PENCABUTAN PTSP ///
 
 $route['backend/pembatalan-akun/pengajuan-peringatan'] = 'backend/PeringatanController/pengajuan_peringatan';
