@@ -84,7 +84,7 @@
                                             if ($value->status_dikembalikan == 1) {
                                         ?>
                                         
-                                        <a href="<?= !empty($value->surat_resmi_pembatalan) ? base_url('uploads/pengawasan/surat_resmi_pembatalan/').$value->surat_resmi_pembatalan : ''; ?>" target="_blank" title="Lihat Surat Resmi Pembatalan" class="btn btn-info btn-xs <?= !empty($value->surat_resmi_pembatalan) ? '' : 'disabled-click'; ?> mr-2"><i class="fa fa-file"></i></a>
+                                        <a href="<?= !empty($value->surat_resmi_pembatalan) ? base_url('backend/pelarangan/view-surat-rekomendasi-pelarangan/(:any)').$value->surat_resmi_pembatalan : ''; ?>" target="_blank" title="Lihat Surat Resmi Pembatalan" class="btn btn-info btn-xs <?= !empty($value->surat_resmi_pembatalan) ? '' : 'disabled-click'; ?> mr-2"><i class="fa fa-file"></i></a>
                                         <?php
                                             }
                                         ?>

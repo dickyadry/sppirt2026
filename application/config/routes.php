@@ -178,6 +178,7 @@ $route['backend/pelarangan/permohonan-pelarangan/cancel/(:any)'] = 'backend/Pela
 $route['backend/pelarangan/permohonan-pelarangan/export-excel'] = 'backend/PelaranganController/permohonan_pelarangan_export_excel';
 $route['backend/pelarangan/pelarangan-disetujui/export-excel'] = 'backend/PelaranganController/pelarangan_disetujui_export_excel';
 $route['backend/pelarangan/pelarangan-ditolak/export-excel'] = 'backend/PelaranganController/pelarangan_ditolak_export_excel';
+$route['backend/pelarangan/view-surat-rekomendasi-pelarangan/(:any)'] = 'backend/PelaranganController/view_surat_rekomendasi_pelarangan/$1';
 /// PELARANGAN PTSP ///
 
 /// PEMBEKUAN PTSP ///
@@ -256,7 +257,6 @@ $route['backend/verifikasi-produk/view-verifikasi/(:any)'] = 'backend/Verifikasi
 $route['backend/verifikasi-produk/reset-verifikasi/(:any)'] = 'backend/VerifikasiProdukController/reset_verifikasi/$1';
 $route['backend/verifikasi-produk/verifikasi-data/(:any)/(:any)'] = 'backend/VerifikasiProdukController/verifikasi_data/$1/$2';
 $route['backend/verifikasi-produk/verifikasi-data/(:any)/(:any)/(:any)'] = 'backend/VerifikasiProdukController/verifikasi_data/$1/$2/$3';
-
 
 $route['backend/ocrkategorilabel'] = 'backend/OcrKategoriLabel/index';
 $route['backend/ocrkategorilabel/getDataOcrKategoriLabel'] = 'backend/OcrKategoriLabel/getDataOcrKategoriLabel';
