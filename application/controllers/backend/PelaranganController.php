@@ -938,4 +938,28 @@ class PelaranganController extends MY_Controller {
 		exit;
 	}
 
+	public function view_surat_resmi_pelarangan($filename)
+	{
+
+		$filename = basename($filename);
+		$file_path = FCPATH . 'uploads/pengawasan/surat_resmi_pembatalan/' . $filename;
+
+		if (!is_file($file_path) || !is_readable($file_path)) {
+			show_404();
+			return;
+		}
+
+		$mime_type = mime_content_type($file_path);
+		$disposition = ($mime_type === 'application/pdf') ? 'inline' : 'attachment';
+
+		header('Content-Type: ' . $mime_type);
+		header('Content-Length: ' . filesize($file_path));
+		header('Content-Disposition: ' . $disposition . '; filename="' . rawurlencode($filename) . '"');
+		header('X-Content-Type-Options: nosniff');
+		header('Cache-Control: private, no-store, no-cache, must-revalidate');
+
+		readfile($file_path);
+		exit;
+	}
+
 }

@@ -179,6 +179,7 @@ $route['backend/pelarangan/permohonan-pelarangan/export-excel'] = 'backend/Pelar
 $route['backend/pelarangan/pelarangan-disetujui/export-excel'] = 'backend/PelaranganController/pelarangan_disetujui_export_excel';
 $route['backend/pelarangan/pelarangan-ditolak/export-excel'] = 'backend/PelaranganController/pelarangan_ditolak_export_excel';
 $route['backend/pelarangan/view-surat-rekomendasi-pelarangan/(:any)'] = 'backend/PelaranganController/view_surat_rekomendasi_pelarangan/$1';
+$route['backend/pelarangan/view-surat-resmi-pelarangan/(:any)'] = 'backend/PelaranganController/view_surat_resmi_pelarangan/$1';
 /// PELARANGAN PTSP ///
 
 /// PEMBEKUAN PTSP ///
