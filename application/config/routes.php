@@ -191,6 +191,8 @@ $route['backend/pembekuan/permohonan-pembekuan/cancel/(:any)'] = 'backend/Pembek
 $route['backend/pembekuan/permohonan-pembekuan/export-excel'] = 'backend/PembekuanController/permohonan_pembekuan_export_excel';
 $route['backend/pembekuan/pembekuan-disetujui/export-excel'] = 'backend/PembekuanController/pembekuan_disetujui_export_excel';
 $route['backend/pembekuan/pembekuan-ditolak/export-excel'] = 'backend/PembekuanController/pembekuan_ditolak_export_excel';
+$route['backend/pembekuan/view-surat-rekomendasi-pembekuan/(:any)'] = 'backend/PembekuanController/view_surat_rekomendasi_pembekuan/$1';
+$route['backend/pembekuan/view-surat-resmi-pembekuan/(:any)'] = 'backend/PembekuanController/view_surat_resmi_pembekuan/$1';
 /// PEMBEKUAN PTSP ///
 
 /// PEMBATALAN PTSP ///

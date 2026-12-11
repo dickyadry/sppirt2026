@@ -84,11 +84,11 @@
                                             if ($value->status_dikembalikan == 1) {
                                         ?>
                                         
-                                        <a href="<?= !empty($value->surat_resmi_pembatalan) ? base_url('uploads/pengawasan/surat_resmi_pembatalan/').$value->surat_resmi_pembatalan : ''; ?>" target="_blank" title="Lihat Surat Resmi Pembatalan" class="btn btn-info btn-xs <?= !empty($value->surat_resmi_pembatalan) ? '' : 'disabled-click'; ?> mr-2"><i class="fa fa-file"></i></a>
+                                        <a href="<?= !empty($value->surat_resmi_pembatalan) ? base_url('pembekuan/view-surat-resmi-pembekuan/').$value->surat_resmi_pembatalan : ''; ?>" target="_blank" title="Lihat Surat Resmi Pembatalan" class="btn btn-info btn-xs <?= !empty($value->surat_resmi_pembatalan) ? '' : 'disabled-click'; ?> mr-2"><i class="fa fa-file"></i></a>
                                         <?php
                                             }
                                         ?>
-                                        <a href="<?= !empty($value->surat_rekomendasi_pembatalan) ? base_url('uploads/pengawasan/surat_rekomendasi_pembatalan/').$value->surat_rekomendasi_pembatalan : ''; ?>" target="_blank" title="Lihat Surat Rekomendasi Pembatalan" class="btn btn-info btn-xs mr-2 <?= !empty($value->surat_rekomendasi_pembatalan) ? '' : 'disabled-click'; ?>"><i class="fa fa-file"></i></a>
+                                        <a href="<?= !empty($value->surat_rekomendasi_pembatalan) ? base_url('pembekuan/view-surat-rekomendasi-pembekuan/').$value->surat_rekomendasi_pembatalan : ''; ?>" target="_blank" title="Lihat Surat Rekomendasi Pembatalan" class="btn btn-info btn-xs mr-2 <?= !empty($value->surat_rekomendasi_pembatalan) ? '' : 'disabled-click'; ?>"><i class="fa fa-file"></i></a>
                                         <?php if ($value->status_dikembalikan == 1 && ($this->userlog['id_role'] == 4 || $this->userlog['id_role'] == 8)) { ?>
                                             <a href="javascript:void(0)" onclick='uploadResmi("<?php echo encrypt_decrypt('encrypt', $value->nib); ?>","<?php echo $value->nib; ?>")' title="Upload Surat Resmi Pembatalan" class="btn btn-primary btn-xs mr-2"><i class="fa fa-cloud-upload fa-lg"></i></a>
                                         <?php } ?>
