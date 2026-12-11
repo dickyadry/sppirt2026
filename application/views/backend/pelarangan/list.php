@@ -84,16 +84,16 @@
                                             if ($value->status_dikembalikan == 1) {
                                         ?>
                                         
-                                        <a href="<?= !empty($value->surat_resmi_pembatalan) ? base_url('backend/pelarangan/view-surat-resmi-pelarangan/').$value->surat_resmi_pembatalan : ''; ?>" target="_blank" title="Lihat Surat Resmi Pembatalan" class="btn btn-info btn-xs <?= !empty($value->surat_resmi_pembatalan) ? '' : 'disabled-click'; ?> mr-2"><i class="fa fa-file"></i></a>
+                                        <a href="<?= !empty($value->surat_resmi_pembatalan) ? base_url('backend/pelarangan/view-surat-resmi-pelarangan/').$value->surat_resmi_pembatalan : ''; ?>" target="_blank" title="Lihat Surat Resmi Pelarangan" class="btn btn-info btn-xs <?= !empty($value->surat_resmi_pembatalan) ? '' : 'disabled-click'; ?> mr-2"><i class="fa fa-file"></i></a>
                                         <?php
                                             }
                                         ?>
-                                        <a href="<?= !empty($value->surat_rekomendasi_pembatalan) ? base_url('backend/pelarangan/view-surat-rekomendasi-pelarangan/').$value->surat_rekomendasi_pembatalan : ''; ?>" target="_blank" title="Lihat Surat Rekomendasi Pembatalan" class="btn btn-info btn-xs mr-2 <?= !empty($value->surat_rekomendasi_pembatalan) ? '' : 'disabled-click'; ?>"><i class="fa fa-file"></i></a>
+                                        <a href="<?= !empty($value->surat_rekomendasi_pembatalan) ? base_url('backend/pelarangan/view-surat-rekomendasi-pelarangan/').$value->surat_rekomendasi_pembatalan : ''; ?>" target="_blank" title="Lihat Surat Rekomendasi Pelarangan" class="btn btn-info btn-xs mr-2 <?= !empty($value->surat_rekomendasi_pembatalan) ? '' : 'disabled-click'; ?>"><i class="fa fa-file"></i></a>
                                         <?php if ($value->status_dikembalikan == 1 && ($this->userlog['id_role'] == 4 || $this->userlog['id_role'] == 8)) { ?>
-                                            <a href="javascript:void(0)" onclick='uploadResmi("<?php echo encrypt_decrypt('encrypt', $value->nib); ?>","<?php echo $value->nib; ?>")' title="Upload Surat Resmi Pembatalan" class="btn btn-primary btn-xs mr-2"><i class="fa fa-cloud-upload fa-lg"></i></a>
+                                            <a href="javascript:void(0)" onclick='uploadResmi("<?php echo encrypt_decrypt('encrypt', $value->nib); ?>","<?php echo $value->nib; ?>")' title="Upload Surat Resmi Pelarangan" class="btn btn-primary btn-xs mr-2"><i class="fa fa-cloud-upload fa-lg"></i></a>
                                         <?php } ?>
                                         <?php if ($value->status_dikembalikan == 2 && ($this->userlog['id_role'] == 3 || $this->userlog['id_role'] == 5)) { ?>
-                                            <a href="javascript:void(0)" onclick='uploadRekomendasi("<?php echo encrypt_decrypt('encrypt', $value->nib); ?>")' title="Upload Surat Rekomendasi Pembatalan" class="btn btn-primary btn-xs mr-2"><i class="fa fa-cloud-upload fa-lg"></i></a>
+                                            <a href="javascript:void(0)" onclick='uploadRekomendasi("<?php echo encrypt_decrypt('encrypt', $value->nib); ?>")' title="Upload Surat Rekomendasi Pelarangan" class="btn btn-primary btn-xs mr-2"><i class="fa fa-cloud-upload fa-lg"></i></a>
                                         <?php } ?>
                                     </div>
                                 </td>
