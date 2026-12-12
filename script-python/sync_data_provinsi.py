@@ -1,24 +1,26 @@
-import time
+
 from typing import Optional
 from datetime import datetime
 from termcolor import colored
+
 from helper_bpom import pom_login, pom_get_data
 from mysql import Mysql as db
 
 
 def fix_datetime(value: Optional[str]) -> Optional[str]:
-    """Convert ISO8601 datetime to MySQL DATETIME"""
+    """Convert ISO8601 datetime to MySQL DATETIME."""
     if not value:
         return None
+
     try:
         dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
         return dt.strftime("%Y-%m-%d %H:%M:%S")
-    except Exception:
+    except (ValueError, TypeError):
         return None
 
 
 def now() -> str:
-    """Return current_timestamp"""
+    """Return current timestamp."""
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
 
@@ -30,78 +32,191 @@ class SyncDataProvinsiCommand:
 
     def get_token(self) -> Optional[str]:
         result_token = pom_login()
+
+        if not result_token:
+            return None
+
         return result_token.get("data", {}).get("access_token")
 
     def sync_data(self) -> None:
+
         token = self.get_token()
+
         if not token:
             print(colored("Gagal mendapatkan token!", "red"))
             return
 
         result = pom_get_data(token, "masterdata_provinsi")
+
         if not result or "data" not in result:
             print(colored("Data tidak ditemukan / error API", "red"))
             return
 
-        for item in result["data"]:
+        data = result["data"]
 
-            id_satudata = item["id"]
-            id_prov = item["kode_provinsi"]  # now used as PK
-            nama_prov = item["nama_provinsi"]
+        if not data:
+            print(colored("Tidak ada data provinsi untuk disinkronisasi.", "yellow"))
+            return
 
-            self.cursor.execute(
-                "SELECT id_prov FROM tb_provinsi WHERE id_satudata=%s", (id_satudata,)
-            )
-            exists = self.cursor.fetchone()
+        total_insert = 0
+        total_update_satudata = 0
+        total_update_prov = 0
 
-            
-            tanggal_update = fix_datetime(item["tanggal_pembaharuan"])
+        try:
 
-            if exists:
-                sql = """
-                    UPDATE tb_provinsi SET
-                        id_prov=%s,
-                        nama_prov=%s,
-                        tanggal_pembaharuan=%s,
-                        updated_at=%s
-                    WHERE id_satudata=%s
-                """
+            for item in data:
 
-                params = (
-                    id_prov,
-                    nama_prov,
-                    tanggal_update,
-                    now(),
-                    id_satudata  # WHERE id_prov
+                id_satudata = item["id"]
+                id_prov = item["kode_provinsi"]
+                nama_prov = item["nama_provinsi"]
+                tanggal_update = fix_datetime(
+                    item.get("tanggal_pembaharuan")
                 )
 
-                self.cursor.execute(sql, params)
+                # ==================================================
+                # TAHAP 1: CEK BERDASARKAN id_satudata
+                # ==================================================
 
-            else:
-                sql = """
-                    INSERT INTO tb_provinsi (
-                        id_prov, id_satudata, nama_prov, tanggal_pembaharuan, created_at
-                    ) VALUES (%s, %s, %s, %s, %s)
-                """
-
-                params = (
-                    id_prov,
-                    id_satudata,
-                    nama_prov,
-                    tanggal_update,
-                    now()
+                self.cursor.execute(
+                    """
+                    SELECT id_prov
+                    FROM tb_provinsi
+                    WHERE id_satudata = %s
+                    """,
+                    (id_satudata,)
                 )
 
-                self.cursor.execute(sql, params)
+                exists = self.cursor.fetchone()
 
+                if exists:
+
+                    # UPDATE berdasarkan id_satudata
+                    sql = """
+                        UPDATE tb_provinsi SET
+                            id_prov = %s,
+                            nama_prov = %s,
+                            tanggal_pembaharuan = %s,
+                            updated_at = %s
+                        WHERE id_satudata = %s
+                    """
+
+                    params = (
+                        id_prov,
+                        nama_prov,
+                        tanggal_update,
+                        now(),
+                        id_satudata
+                    )
+
+                    self.cursor.execute(sql, params)
+                    total_update_satudata += 1
+
+                else:
+
+                    # ==================================================
+                    # TAHAP 2: CEK BERDASARKAN id_prov
+                    # ==================================================
+
+                    self.cursor.execute(
+                        """
+                        SELECT id_prov
+                        FROM tb_provinsi
+                        WHERE id_prov = %s
+                        """,
+                        (id_prov,)
+                    )
+
+                    exists = self.cursor.fetchone()
+
+                    if exists:
+
+                        # UPDATE berdasarkan id_prov
+                        # Sekaligus memperbarui id_satudata
+                        sql = """
+                            UPDATE tb_provinsi SET
+                                id_satudata = %s,
+                                nama_prov = %s,
+                                tanggal_pembaharuan = %s,
+                                updated_at = %s
+                            WHERE id_prov = %s
+                        """
+
+                        params = (
+                            id_satudata,
+                            nama_prov,
+                            tanggal_update,
+                            now(),
+                            id_prov
+                        )
+
+                        self.cursor.execute(sql, params)
+                        total_update_prov += 1
+
+                    else:
+
+                        # ==================================================
+                        # TAHAP 3: INSERT DATA BARU
+                        # ==================================================
+
+                        sql = """
+                            INSERT INTO tb_provinsi (
+                                id_prov,
+                                id_satudata,
+                                nama_prov,
+                                tanggal_pembaharuan,
+                                created_at
+                            ) VALUES (%s, %s, %s, %s, %s)
+                        """
+
+                        params = (
+                            id_prov,
+                            id_satudata,
+                            nama_prov,
+                            tanggal_update,
+                            now()
+                        )
+
+                        self.cursor.execute(sql, params)
+                        total_insert += 1
+
+            # Commit seluruh transaksi
             self.db.commit()
 
-    def run(self):
-        print(colored("Worker progress...", "green"))
+            print(colored("\n====================================", "green"))
+            print(colored("SINKRONISASI PROVINSI BERHASIL", "green"))
+            print(colored("====================================", "green"))
 
-        print(colored("progress task provinsi...", "yellow"))
-        self.sync_data()
-        print(colored("Completed", "yellow"))
+            print(colored(f"Total data API              : {len(data)}", "cyan"))
+            print(colored(f"Update berdasarkan satudata : {total_update_satudata}", "yellow"))
+            print(colored(f"Update berdasarkan id_prov  : {total_update_prov}", "yellow"))
+            print(colored(f"Total INSERT                : {total_insert}", "green"))
+
+            print(colored("====================================", "green"))
+
+        except Exception as e:
+
+            self.db.rollback()
+
+            print(colored(
+                f"\nGagal sinkronisasi provinsi: {e}",
+                "red"
+            ))
+
+            raise
+
+    def run(self):
+
+        print(colored("Worker progress...", "green"))
+        print(colored("Progress task provinsi...", "yellow"))
+
+        try:
+            self.sync_data()
+
+            print(colored("Completed", "green"))
+
+        finally:
+            self.cursor.close()
+            self.db.close()
 
 
 if __name__ == "__main__":
