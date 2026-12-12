@@ -2,110 +2,136 @@
 from typing import Optional
 from datetime import datetime
 from time import time
+
 from termcolor import colored
 
 from helper_bpom import pom_login, pom_get_data
 from mysql import Mysql as db
 
 
-def fix_datetime(value: Optional[str]) -> Optional[str]:
-    """Convert ISO8601 datetime to MySQL DATETIME."""
-    if not value:
-        return None
-
-    try:
-        dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
-        return dt.strftime("%Y-%m-%d %H:%M:%S")
-    except (ValueError, TypeError):
-        return None
-
-
-def now() -> str:
-    return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-
-
 class SyncDataDesaCommand:
 
     def __init__(self):
-        self.db = db.connect()
-        self.cursor = self.db.cursor()
+        self.db = None
+        self.cursor = None
 
-    def get_token(self) -> Optional[str]:
-        result = pom_login()
-
-        if not result:
+    def fix_datetime(self, value: Optional[str]) -> Optional[str]:
+        if not value:
             return None
 
-        return result.get("data", {}).get("access_token")
+        try:
+            dt = datetime.fromisoformat(
+                value.replace("Z", "+00:00")
+            )
 
-    def sync_data(self) -> None:
+            return dt.strftime("%Y-%m-%d %H:%M:%S")
+
+        except (ValueError, TypeError):
+            return None
+
+    def now(self):
+        return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+    def sync(self):
 
         start_time = time()
 
-        print(colored("\nMengambil token BPOM...", "cyan"), flush=True)
+        # Login ke API BPOM
+        print(colored("[INFO] Login ke API BPOM...", "cyan"))
 
-        token = self.get_token()
+        token = pom_login()
 
         if not token:
-            print(colored("Gagal mendapatkan token!", "red"), flush=True)
-            return
+            raise Exception("Gagal mendapatkan token API BPOM")
 
-        print(colored("Token berhasil didapatkan.", "green"), flush=True)
+        # Ambil data master kelurahan/desa
+        print(colored(
+            "[INFO] Mengambil data masterdata_kelurahan...",
+            "cyan"
+        ))
 
-        print(colored("\nMengambil data master kelurahan dari API...", "cyan"), flush=True)
+        response = pom_get_data(
+            token,
+            "masterdata_kelurahan"
+        )
 
-        result = pom_get_data(token, "masterdata_kelurahan")
+        if not response or "data" not in response:
+            raise Exception("Response API tidak memiliki data")
 
-        if not result or "data" not in result:
-            print(colored("Data tidak ditemukan / error API", "red"), flush=True)
-            return
+        data = response["data"]
 
-        data = result["data"]
+        if not isinstance(data, list):
+            raise Exception("Format data API tidak valid")
 
-        if not data:
-            print(colored("Tidak ada data desa untuk disinkronisasi.", "yellow"), flush=True)
-            return
+        total = len(data)
 
-        total_data = len(data)
+        print(colored(
+            f"[INFO] Total data dari API: {total:,}",
+            "cyan"
+        ))
 
+        # Koneksi database
+        self.db = db.connect()
+        self.cursor = self.db.cursor()
+
+        # Counter
         total_insert = 0
         total_update_satudata = 0
         total_update_desa = 0
-
-        print(colored(f"\nTotal data diterima: {total_data}", "cyan"), flush=True)
-        print(colored("Memulai proses sinkronisasi...\n", "green"), flush=True)
+        total_no_change = 0
+        total_error = 0
 
         try:
 
             for index, item in enumerate(data, start=1):
 
-                id_satudata = item["id"]
-                id_desa = item["kode_kelurahan"]
-                id_kecamatan = item["kode_kecamatan"]
-                nama = item["nama_kelurahan"]
-                tgl = fix_datetime(item.get("tanggal_pembaharuan"))
+                id_satudata = item.get("id")
+                id_desa = item.get("kode_kelurahan")
+                id_kecamatan = item.get("kode_kecamatan")
+                nama_desa = item.get("nama_kelurahan")
+                tanggal_pembaharuan = self.fix_datetime(
+                    item.get("tanggal_pembaharuan")
+                )
 
-                progress = (index / total_data) * 100
+                # Validasi data wajib
+                if not id_satudata or not id_desa:
+                    total_error += 1
 
-                # ==================================================
-                # TAHAP 1: CEK BERDASARKAN id_satudata
-                # ==================================================
+                    print(
+                        f"[{index}/{total}] "
+                        f"[SKIP] Data tidak lengkap: {item}",
+                        flush=True
+                    )
+
+                    continue
+
+                updated_at = self.now()
+
+                # ==========================================
+                # 1. CARI BERDASARKAN ID SATUDATA
+                # ==========================================
 
                 self.cursor.execute(
                     """
-                    SELECT id_desa
+                    SELECT id_satudata
                     FROM tb_desa
                     WHERE id_satudata = %s
+                    LIMIT 1
                     """,
                     (id_satudata,)
                 )
 
-                exists = self.cursor.fetchone()
+                existing_satudata = self.cursor.fetchone()
 
-                if exists:
+                if existing_satudata:
+
+                    # ======================================
+                    # UPDATE BERDASARKAN ID SATUDATA
+                    # ======================================
 
                     sql = """
-                        UPDATE tb_desa SET
+                        UPDATE tb_desa
+                        SET
                             id_desa = %s,
                             id_kecamatan = %s,
                             nama_desa = %s,
@@ -117,38 +143,51 @@ class SyncDataDesaCommand:
                     params = (
                         id_desa,
                         id_kecamatan,
-                        nama,
-                        tgl,
-                        now(),
+                        nama_desa,
+                        tanggal_pembaharuan,
+                        updated_at,
                         id_satudata
                     )
 
-                    self.cursor.execute(sql, params)
-                    total_update_satudata += 1
+                    affected_rows = self.cursor.execute(
+                        sql,
+                        params
+                    )
 
-                    status = colored("[UPDATE SATUDATA]", "yellow")
+                    if affected_rows > 0:
+                        total_update_satudata += 1
+                        status = "[UPDATE SATUDATA]"
+                    else:
+                        total_no_change += 1
+                        status = "[NO CHANGE SATUDATA]"
 
                 else:
 
-                    # ==================================================
-                    # TAHAP 2: CEK BERDASARKAN id_desa
-                    # ==================================================
+                    # ======================================
+                    # 2. CARI BERDASARKAN ID DESA
+                    # ======================================
 
                     self.cursor.execute(
                         """
                         SELECT id_desa
                         FROM tb_desa
                         WHERE id_desa = %s
+                        LIMIT 1
                         """,
                         (id_desa,)
                     )
 
-                    exists = self.cursor.fetchone()
+                    existing_desa = self.cursor.fetchone()
 
-                    if exists:
+                    if existing_desa:
+
+                        # ==================================
+                        # UPDATE BERDASARKAN ID DESA
+                        # ==================================
 
                         sql = """
-                            UPDATE tb_desa SET
+                            UPDATE tb_desa
+                            SET
                                 id_satudata = %s,
                                 id_kecamatan = %s,
                                 nama_desa = %s,
@@ -160,106 +199,162 @@ class SyncDataDesaCommand:
                         params = (
                             id_satudata,
                             id_kecamatan,
-                            nama,
-                            tgl,
-                            now(),
+                            nama_desa,
+                            tanggal_pembaharuan,
+                            updated_at,
                             id_desa
                         )
 
-                        self.cursor.execute(sql, params)
-                        total_update_desa += 1
+                        affected_rows = self.cursor.execute(
+                            sql,
+                            params
+                        )
 
-                        status = colored("[UPDATE ID DESA]", "cyan")
+                        if affected_rows > 0:
+                            total_update_desa += 1
+                            status = "[UPDATE ID DESA]"
+                        else:
+                            total_no_change += 1
+                            status = "[NO CHANGE ID DESA]"
 
                     else:
 
-                        # ==================================================
-                        # TAHAP 3: INSERT DATA BARU
-                        # ==================================================
+                        # ==================================
+                        # 3. INSERT DATA BARU
+                        # ==================================
 
                         sql = """
                             INSERT INTO tb_desa (
-                                id_desa,
                                 id_satudata,
+                                id_desa,
                                 id_kecamatan,
                                 nama_desa,
                                 tanggal_pembaharuan,
+                                created_at,
                                 updated_at
-                            ) VALUES (%s, %s, %s, %s, %s, %s)
+                            ) VALUES (
+                                %s, %s, %s, %s, %s, %s, %s
+                            )
                         """
 
                         params = (
-                            id_desa,
                             id_satudata,
+                            id_desa,
                             id_kecamatan,
-                            nama,
-                            tgl,
-                            now()
+                            nama_desa,
+                            tanggal_pembaharuan,
+                            updated_at,
+                            updated_at
                         )
 
                         self.cursor.execute(sql, params)
+
                         total_insert += 1
+                        status = "[INSERT]"
 
-                        status = colored("[INSERT]", "green")
+                # ==========================================
+                # PROGRESS
+                # ==========================================
 
-                # ==================================================
-                # TAMPILKAN PROGRESS
-                # ==================================================
+                percentage = (index / total) * 100 if total else 100
 
                 print(
-                    f"[{index}/{total_data}] "
-                    f"{progress:.2f}% | "
+                    f"[{index}/{total}] "
+                    f"{percentage:.2f}% | "
                     f"{status} | "
-                    f"ID: {id_desa} | "
-                    f"{nama}",
+                    f"ID SATUDATA: {id_satudata} | "
+                    f"ID DESA: {id_desa} | "
+                    f"{nama_desa}",
                     flush=True
                 )
 
-            # Commit seluruh transaksi
+                # ==========================================
+                # COMMIT SETIAP 1.000 RECORD
+                # ==========================================
+
+                if index % 1000 == 0:
+                    self.db.commit()
+
+                    print(
+                        colored(
+                            f"[COMMIT] {index}/{total} "
+                            f"data berhasil disimpan",
+                            "green"
+                        ),
+                        flush=True
+                    )
+
+            # ==============================================
+            # COMMIT SISA DATA
+            # ==============================================
+
             self.db.commit()
 
-            elapsed_time = time() - start_time
+            duration = time() - start_time
 
-            print(colored("\n========================================", "green"))
-            print(colored("SINKRONISASI DESA BERHASIL", "green"))
-            print(colored("========================================", "green"))
+            # ==============================================
+            # SUMMARY
+            # ==============================================
 
-            print(colored(f"Total data API              : {total_data}", "cyan"))
-            print(colored(f"Update berdasarkan satudata : {total_update_satudata}", "yellow"))
-            print(colored(f"Update berdasarkan id_desa  : {total_update_desa}", "cyan"))
-            print(colored(f"Total INSERT                : {total_insert}", "green"))
+            print("\n")
+            print(colored(
+                "========== HASIL SINKRONISASI DESA ==========",
+                "green"
+            ))
 
-            print(colored("----------------------------------------", "green"))
-            print(colored(f"Total proses                : {total_insert + total_update_satudata + total_update_desa}", "cyan"))
-            print(colored(f"Waktu proses                : {elapsed_time:.2f} detik", "cyan"))
-            print(colored("========================================", "green"))
+            print(f"Total data API       : {total:,}")
+            print(f"Total INSERT         : {total_insert:,}")
+            print(f"UPDATE SATUDATA      : {total_update_satudata:,}")
+            print(f"UPDATE ID DESA       : {total_update_desa:,}")
+            print(f"NO CHANGE            : {total_no_change:,}")
+            print(f"SKIP / ERROR         : {total_error:,}")
+
+            print(
+                f"Durasi proses        : {duration:.2f} detik"
+            )
+
+            print(colored(
+                "[SUCCESS] Sinkronisasi desa selesai",
+                "green"
+            ))
 
         except Exception as e:
 
+            # Rollback hanya untuk transaksi setelah commit terakhir
             self.db.rollback()
 
             print(colored(
-                f"\nGagal sinkronisasi desa: {e}",
+                f"[ERROR] Sinkronisasi gagal: {str(e)}",
                 "red"
-            ), flush=True)
+            ))
 
             raise
 
     def run(self):
 
-        print(colored("========================================", "green"))
-        print(colored("WORKER SYNC DATA DESA", "green"))
-        print(colored("========================================", "green"))
-
         try:
-            self.sync_data()
+            self.sync()
 
-            print(colored("\nCompleted", "green"), flush=True)
+        except Exception as e:
+            print(colored(
+                f"[FATAL ERROR] {str(e)}",
+                "red"
+            ))
 
         finally:
-            self.cursor.close()
-            self.db.close()
+
+            if self.cursor:
+                self.cursor.close()
+
+            if self.db:
+                self.db.close()
+
+            print(colored(
+                "[INFO] Koneksi database ditutup",
+                "cyan"
+            ))
 
 
 if __name__ == "__main__":
-    SyncDataDesaCommand().run()
+    command = SyncDataDesaCommand()
+    command.run()
