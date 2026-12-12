@@ -68,12 +68,11 @@ class SyncDataKabKotaCommand:
             else: 
                 sql = """
                     INSERT INTO tb_kota (
-                        id_kota, id_kota_old, id_satudata, id_prov,
+                        id_kota, id_satudata, id_prov,
                         nama_kota, tanggal_pembaharuan, updated_at
                     ) VALUES (%s, %s, %s, %s, %s, %s, %s)
                 """
                 params = (
-                    id_kota,
                     id_kota,
                     id_satudata,
                     id_prov,
