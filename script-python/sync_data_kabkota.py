@@ -56,23 +56,25 @@ class SyncDataKabKotaCommand:
                 sql = """
                     UPDATE tb_kota SET
                         id_kota=%s,
+                        id_kota_old=%s,
                         id_prov=%s,
                         nama_kota=%s,
                         tanggal_pembaharuan=%s,
                         updated_at=%s
                     WHERE id_satudata=%s
                 """
-                params = (id_kota, id_prov, nama, tgl, now(), id_satudata)
+                params = (id_kota, id_kota, id_prov, nama, tgl, now(), id_satudata)
                 self.cursor.execute(sql, params)
 
             else: 
                 sql = """
                     INSERT INTO tb_kota (
-                        id_kota, id_satudata, id_prov,
+                        id_kota, id_kota_old, id_satudata, id_prov,
                         nama_kota, tanggal_pembaharuan, updated_at
                     ) VALUES (%s, %s, %s, %s, %s, %s, %s)
                 """
                 params = (
+                    id_kota,
                     id_kota,
                     id_satudata,
                     id_prov,
