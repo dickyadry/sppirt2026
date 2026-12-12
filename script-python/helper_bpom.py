@@ -26,7 +26,7 @@ def pom_login():
 
 def pom_get_data(token, path):
     base_url = os.getenv("POM_ENDPOINT")
-    url = f"{base_url}/api/items/{path}?limit=1000"
+    url = f"{base_url}/api/items/{path}?limit=100000000000"
 
     try:
         response = requests.get(url, headers={
