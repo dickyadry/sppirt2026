@@ -1,4 +1,4 @@
-import time
+
 from typing import Optional
 from datetime import datetime
 from termcolor import colored
@@ -58,7 +58,8 @@ class SyncDataKecamatanCommand:
             return
 
         total_insert = 0
-        total_update = 0
+        total_update_satudata = 0
+        total_update_kecamatan = 0
 
         try:
 
@@ -70,7 +71,10 @@ class SyncDataKecamatanCommand:
                 nama = item["nama_kecamatan"]
                 tgl = fix_datetime(item.get("tanggal_pembaharuan"))
 
-                # Cek apakah data sudah tersedia
+                # ==================================================
+                # TAHAP 1: CEK BERDASARKAN id_satudata
+                # ==================================================
+
                 self.cursor.execute(
                     """
                     SELECT id_kecamatan
@@ -84,7 +88,7 @@ class SyncDataKecamatanCommand:
 
                 if exists:
 
-                    # UPDATE DATA
+                    # UPDATE berdasarkan id_satudata
                     sql = """
                         UPDATE tb_kecamatan SET
                             id_kecamatan = %s,
@@ -107,49 +111,106 @@ class SyncDataKecamatanCommand:
                     )
 
                     self.cursor.execute(sql, params)
-                    total_update += 1
+                    total_update_satudata += 1
 
                 else:
 
-                    # INSERT DATA
-                    sql = """
-                        INSERT INTO tb_kecamatan (
+                    # ==================================================
+                    # TAHAP 2: CEK BERDASARKAN id_kecamatan
+                    # ==================================================
+
+                    self.cursor.execute(
+                        """
+                        SELECT id_kecamatan
+                        FROM tb_kecamatan
+                        WHERE id_kecamatan = %s
+                        """,
+                        (id_kecamatan,)
+                    )
+
+                    exists = self.cursor.fetchone()
+
+                    if exists:
+
+                        # UPDATE berdasarkan id_kecamatan
+                        # Memperbarui id_satudata dan data lainnya
+                        sql = """
+                            UPDATE tb_kecamatan SET
+                                id_satudata = %s,
+                                id_kota = %s,
+                                id_kota_old = %s,
+                                nama_kecamatan = %s,
+                                tanggal_pembaharuan = %s,
+                                updated_at = %s
+                            WHERE id_kecamatan = %s
+                        """
+
+                        params = (
+                            id_satudata,
+                            id_kota,
+                            id_kota,
+                            nama,
+                            tgl,
+                            now(),
+                            id_kecamatan
+                        )
+
+                        self.cursor.execute(sql, params)
+                        total_update_kecamatan += 1
+
+                    else:
+
+                        # ==================================================
+                        # TAHAP 3: INSERT DATA BARU
+                        # ==================================================
+
+                        sql = """
+                            INSERT INTO tb_kecamatan (
+                                id_kecamatan,
+                                id_satudata,
+                                id_kota,
+                                id_kota_old,
+                                nama_kecamatan,
+                                tanggal_pembaharuan,
+                                updated_at
+                            ) VALUES (%s, %s, %s, %s, %s, %s, %s)
+                        """
+
+                        params = (
                             id_kecamatan,
                             id_satudata,
                             id_kota,
-                            id_kota_old,
-                            nama_kecamatan,
-                            tanggal_pembaharuan,
-                            updated_at
-                        ) VALUES (%s, %s, %s, %s, %s, %s, %s)
-                    """
+                            id_kota,
+                            nama,
+                            tgl,
+                            now()
+                        )
 
-                    params = (
-                        id_kecamatan,
-                        id_satudata,
-                        id_kota,
-                        id_kota,
-                        nama,
-                        tgl,
-                        now()
-                    )
-
-                    self.cursor.execute(sql, params)
-                    total_insert += 1
+                        self.cursor.execute(sql, params)
+                        total_insert += 1
 
             # Commit seluruh transaksi
             self.db.commit()
 
-            print(colored("\nSinkronisasi kecamatan berhasil!", "green"))
-            print(colored(f"Total data API : {len(data)}", "cyan"))
-            print(colored(f"Total INSERT  : {total_insert}", "green"))
-            print(colored(f"Total UPDATE  : {total_update}", "yellow"))
+            print(colored("\n====================================", "green"))
+            print(colored("SINKRONISASI KECAMATAN BERHASIL", "green"))
+            print(colored("====================================", "green"))
+
+            print(colored(f"Total data API              : {len(data)}", "cyan"))
+            print(colored(f"Update berdasarkan satudata : {total_update_satudata}", "yellow"))
+            print(colored(f"Update berdasarkan kecamatan: {total_update_kecamatan}", "yellow"))
+            print(colored(f"Total INSERT                : {total_insert}", "green"))
+
+            print(colored("====================================", "green"))
 
         except Exception as e:
 
             self.db.rollback()
 
-            print(colored(f"\nGagal sinkronisasi kecamatan: {e}", "red"))
+            print(colored(
+                f"\nGagal sinkronisasi kecamatan: {e}",
+                "red"
+            ))
 
             raise
 
