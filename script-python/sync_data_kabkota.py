@@ -87,11 +87,10 @@ class SyncDataKabKotaCommand:
 
     def run(self):
         print(colored("Worker progress...", "green"))
-        while True:
-            print(colored("progress task kab/kota...", "yellow"))
-            self.sync_data()
-            print(colored("Completed", "yellow"))
-            time.sleep(5)
+        print(colored("progress task kab/kota...", "yellow"))
+        self.sync_data()
+        print(colored("Completed", "yellow"))
+        time.sleep(5)
 
 
 if __name__ == "__main__":
