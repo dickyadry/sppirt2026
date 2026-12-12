@@ -62,6 +62,7 @@ class SyncDataKecamatanCommand:
                     UPDATE tb_kecamatan SET
                         id_kecamatan=%s,
                         id_kota=%s,
+                        id_kota_old=%s,
                         nama_kecamatan=%s,
                         tanggal_pembaharuan=%s,
                         updated_at=%s
@@ -69,6 +70,7 @@ class SyncDataKecamatanCommand:
                 """
                 params = (
                     id_kecamatan,
+                    id_kota,
                     id_kota,
                     nama,
                     tgl,
@@ -80,13 +82,14 @@ class SyncDataKecamatanCommand:
             else:
                 sql = """
                     INSERT INTO tb_kecamatan (
-                        id_kecamatan, id_satudata, id_kota,
+                        id_kecamatan, id_satudata, id_kota, id_kota_old
                         nama_kecamatan, tanggal_pembaharuan, updated_at
                     ) VALUES (%s, %s, %s, %s, %s, %s)
                 """
                 params = (
                     id_kecamatan,
                     id_satudata,
+                    id_kota,
                     id_kota,
                     nama,
                     tgl,
