@@ -173,23 +173,6 @@ class General extends CI_Controller {
 		}
 	}
 
-	// function loadCouterDashboard(){
-	// 	if ($this->input->is_ajax_request()) {
-	// 		$this->load->model('Dashboard_Model');
-
-	// 		$data_pengajuan_all = $this->Dashboard_Model->get_pengajuan_public()['pengajuan'];
-	// 		$data_terbit_all = $this->Dashboard_Model->get_terbit_public()['pengajuan'];
-	// 		$data_tangguh_all = $this->Dashboard_Model->get_ditangguhkan_public()['pengajuan'];
-
-	// 		$response['total_pengajuan'] = number_format($data_pengajuan_all, 0, ",", ".");
-	// 		$response['total_terbit'] = number_format($data_terbit_all, 0, ",", ".");
-	// 		$response['total_ditangguhkan'] = number_format($data_tangguh_all, 0, ",", ".");
-	// 		$response['data_update'] = '*) Data Update: <i>'.date("d/m/Y h:i:s a").'</i>';
-
-	// 		echo json_encode($response);
-	// 	}
-	// }
-
 	function loadCouterDashboard(){
 		if ($this->input->is_ajax_request()) {
 			$this->load->model('Dashboard_Model');

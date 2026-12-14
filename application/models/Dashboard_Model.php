@@ -243,13 +243,48 @@ class Dashboard_Model extends CI_Model
         return $this->db->get()->result_array();
     }
 
-    public function update_notification($type, $datas=""){
-        $id = $this->session->userdata('userData')['id'];
-        $role_id = $this->session->userdata('userData')['id_role'];
+    public function update_notification($type, $datas = [])
+    {
+        $userData = $this->session->userdata('userData');
 
-        if ($type != 'all') { $this->db->where_in('id', $datas); }
-        if ($type == 'all' && $role_id != 1) { $this->db->where('user_id', $id); }
-        $this->db->update("tb_notification",array('read'=>1));
+        if (!is_array($userData) || !isset($userData['id'], $userData['id_role'])) {
+            return false;
+        }
+
+        $id = (int) $userData['id'];
+        $role_id = (int) $userData['id_role'];
+
+        if ($type === 'all') {
+            if ($role_id !== 1) {
+                $this->db->where('user_id', $id);
+            }
+        } elseif ($type === 'selected') {
+            if (!is_array($datas) || empty($datas)) {
+                return false;
+            }
+
+            $ids = [];
+
+            foreach ($datas as $value) {
+                $validatedId = filter_var($value, FILTER_VALIDATE_INT);
+
+                if ($validatedId === false || $validatedId <= 0) {
+                    return false;
+                }
+
+                $ids[] = (int) $validatedId;
+            }
+
+            $this->db->where_in('id', array_unique($ids));
+
+            if ($role_id !== 1) {
+                $this->db->where('user_id', $id);
+            }
+        } else {
+            return false;
+        }
+
+        $this->db->update('tb_notification', ['read' => 1]);
 
         return $this->db->error();
     }

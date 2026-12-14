@@ -530,7 +530,6 @@ $route['job/sum-pengunjung'] = 'Home/sumPengunjung';
 $route['auth-by-token/check-token/(:any)'] = 'AuthByTokenController/check_token/$1';
 $route['backend/report/polling'] = 'backend/RekapController/report_polling';
 
-$route['auth-by-token/check-token/(:any)'] = 'AuthByTokenController/check_token/$1';
 $route['dashboard_landing'] = 'backend/DashboardLanding';
 $route['account'] = 'AccountController/account';
 $route['logout'] = 'AuthController/doLogout';
