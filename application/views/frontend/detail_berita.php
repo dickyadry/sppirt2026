@@ -25,7 +25,7 @@
           <article class="entry entry-single">
 
             <div class="entry-img">
-              <img src="<?= base_url('uploads/berita/thumbnail/') . $detail_berita['gambar_berita'] ?>" alt="" class="img-fluid">
+              <img src="<?= base_url('view-file/berita/thumbnail/') . $detail_berita['gambar_berita'] ?>" alt="" class="img-fluid">
             </div>
 
             <h2 class="entry-title">
@@ -67,7 +67,7 @@
             <div class="sidebar-item recent-posts">
               <?php foreach ($berita_terbaru as $bt) { ?>
                 <div class="post-item clearfix">
-                  <img src="<?= base_url('uploads/berita/thumbnail/') . $bt['gambar_berita'] ?>" alt="">
+                  <img src="<?= base_url('view-file/berita/thumbnail/') . $bt['gambar_berita'] ?>" alt="">
                   <h4><a href=" <?= base_url('Home/detail_berita/') . encrypt_decrypt('encrypt', $bt['id_berita']); ?>"><?= $bt['judul_berita']; ?></a></h4>
                   <time datetime="2020-01-01"><?= date('d F Y', strtotime($bt['tgl_berita'])); ?></time>
                 </div>

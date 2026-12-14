@@ -23,7 +23,7 @@
                 <article class="entry">
 
                   <div class="entry-img">
-                    <img src="<?= base_url('uploads/berita/thumbnail/') . $br['gambar_berita'] ?>" alt="" class="img-fluid">
+                    <img src="<?= base_url('view-file/berita/thumbnail/') . $br['gambar_berita'] ?>" alt="" class="img-fluid">
                   </div>
 
                   <h2 class="entry-title">
