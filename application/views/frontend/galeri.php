@@ -21,12 +21,12 @@
             <?php foreach ($galeri as $gr) { ?>
               <div class="col-lg-4 col-md-6 portfolio-item filter-card">
                 <div class="portfolio-wrap">
-                  <img src="<?= base_url('uploads/galeri/') . $gr['gambar_galeri'] ?>" class="img-fluid" alt="">
+                  <img src="<?= base_url('view-file/galeri/') . $gr['gambar_galeri'] ?>" class="img-fluid" alt="">
                   <div class="portfolio-info">
                     <h4>App 1</h4>
                     <p>App</p>
                     <div class="portfolio-links">
-                      <a href="<?= base_url('uploads/galeri/') . $gr['gambar_galeri'] ?>" data-gall="portfolioGallery" class="venobox" title="App 1"><i class="bx bx-plus"></i></a>
+                      <a href="<?= base_url('view-file/galeri/') . $gr['gambar_galeri'] ?>" data-gall="portfolioGallery" class="venobox" title="App 1"><i class="bx bx-plus"></i></a>
                     </div>
                   </div>
                 </div>

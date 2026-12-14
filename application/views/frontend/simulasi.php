@@ -396,7 +396,7 @@
                       <div class="col-lg-12 col-sm-12">
                         <label for="file_komitmen">Upload File Pernyataan<span class="text-danger"> <i>(PDF/JPG/PNG/JPEG)</i></span></label>
                         <input type="file" name="file_komitmen" class="form-control" id="file_komitmen">
-                        <!-- <a href="<?= base_url('uploads/komitmen/').$file_komitmen ?>" target="_BLANK" title="File Komitmen"><?= $file_komitmen ?></a> -->
+                        <!-- <a href="<?= base_url('view-file/komitmen/').$file_komitmen ?>" target="_BLANK" title="File Komitmen"><?= $file_komitmen ?></a> -->
                         <!-- <br> -->
                         <span class="text-danger" id="file_komitmen_error"></span>
                       </div>

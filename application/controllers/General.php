@@ -15,7 +15,7 @@ class General extends CI_Controller {
 				$html .= '
 				<div class="col-lg-6 mt-4">
 				  <div class="testimonial-item mt-4">
-				    <img src="'.base_url() .'uploads/testimoni/'.$testimoni['foto_testimoni'].'" class="testimonial-img" alt="">
+				    <img src="'.base_url() .'view-file/testimoni/'.$testimoni['foto_testimoni'].'" class="testimonial-img" alt="">
 				    <h3>'.$testimoni['nama_testimoni'].'</h3>
 				    <h4>Pelaku Usaha</h4>
 				    <p>
@@ -44,7 +44,7 @@ class General extends CI_Controller {
 				  <article class="entry">
 
 				    <div class="entry-img">
-				      <img src="'.base_url('uploads/berita/thumbnail/') . $new['gambar_berita'] .'" alt="" class="img-fluid">
+				      <img src="'.base_url('view-file/berita/thumbnail/') . $new['gambar_berita'] .'" alt="" class="img-fluid">
 				    </div>
 
 				    <h2 class="entry-title">
@@ -104,7 +104,7 @@ class General extends CI_Controller {
 				    <div id="collapse'.$kat['id_kategori_'.$tipe].'" class="collapse show" aria-labelledby="heading'.$kat['id_kategori_'.$tipe].'" data-parent="#accordionExample'.$kat['id_kategori_'.$tipe].'">
 				      <div class="card-body">
 				        <div class="list-group list-group-flush">
-				            <a href="'.base_url('uploads/regulasi/').$reg[$tipe == 'regulasi' ? 'file_'.$tipe : 'file'].'" target="_BLANK" class="list-group-item list-group-item-action">
+				            <a href="'.base_url('view-file/regulasi/').$reg[$tipe == 'regulasi' ? 'file_'.$tipe : 'file'].'" target="_BLANK" class="list-group-item list-group-item-action">
 				               <i class="icofont-file-pdf text-danger"></i> '.$reg[$tipe == 'regulasi' ? 'judul_'.$tipe : 'judul'].'</a>
 				        </div>
 				      </div>
