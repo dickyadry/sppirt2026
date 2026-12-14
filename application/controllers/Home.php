@@ -939,4 +939,35 @@ class Home extends CI_Controller
 
 		return (int) $id;
 	}
+
+	public function view_file_upload($path1,$path2,$filename='')
+	{
+
+		if($filename==''){
+			$filename = $path2;
+			$path = $path1;
+		}else{
+			$path = $path1.'/'.$path2;
+		}
+
+		$filename = basename($filename);
+		$file_path = FCPATH . 'uploads/'.$path.'/' . $filename;
+
+		if (!is_file($file_path) || !is_readable($file_path)) {
+			show_404();
+			return;
+		}
+
+		$mime_type = mime_content_type($file_path);
+		$disposition = ($mime_type === 'application/pdf') ? 'inline' : 'attachment';
+
+		header('Content-Type: ' . $mime_type);
+		header('Content-Length: ' . filesize($file_path));
+		header('Content-Disposition: ' . $disposition . '; filename="' . rawurlencode($filename) . '"');
+		header('X-Content-Type-Options: nosniff');
+		header('Cache-Control: private, no-store, no-cache, must-revalidate');
+
+		readfile($file_path);
+		exit;
+	}
 }

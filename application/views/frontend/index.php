@@ -55,7 +55,7 @@
         <!-- Slide 1 -->
         <?php $no =0;foreach ($slider as $slide): ?>
           
-        <div class="carousel-item <?= $no++ == 1 ? 'active' : '' ?>" style="background: url(<?= base_url('uploads/slider/').$slide['gambar_slider'] ?>); background-size: 100%;">
+        <div class="carousel-item <?= $no++ == 1 ? 'active' : '' ?>" style="background: url(<?= base_url('view-file/slider/').$slide['gambar_slider'] ?>); background-size: 100%;">
           <div class="carousel-container">
             <div class="carousel-content">
 
@@ -151,7 +151,7 @@
           </div>
         </a>
 
-        <a href="<?=base_url('uploads/panduan/pengumuman_madu_net.pdf');?>" target="_blank">
+        <a href="<?=base_url('view-file/panduan/pengumuman_madu_net.pdf');?>" target="_blank">
           <div class="col-lg-3 mt-3 mt-lg-0">
             <div class="icon-box">
               <i class="icofont-paper"></i>
@@ -180,7 +180,7 @@
             <article class="entry">
 
               <div class="entry-img">
-                <img src="<?= base_url('uploads/berita/thumbnail/') . $br['gambar_berita'] ?>" alt="" class="img-fluid">
+                <img src="<?= base_url('view-file/berita/thumbnail/') . $br['gambar_berita'] ?>" alt="" class="img-fluid">
               </div>
 
               <h2 class="entry-title">
@@ -345,12 +345,12 @@
         <?php foreach ($galeri as $gr) { ?>
           <div class="col-lg-4 col-md-6 portfolio-item filter-card">
             <div class="portfolio-wrap">
-              <img src="<?= base_url('uploads/galeri/') . $gr['gambar_galeri'] ?>" class="img-fluid" alt="">
+              <img src="<?= base_url('view-file/galeri/') . $gr['gambar_galeri'] ?>" class="img-fluid" alt="">
               <div class="portfolio-info">
                 <h4></h4>
                 <p></p>
                 <div class="portfolio-links">
-                  <a href="<?= base_url('uploads/galeri/') . $gr['gambar_galeri'] ?>" data-gall="portfolioGallery" class="venobox" title="Gallery"><i class="bx bx-plus"></i></a>
+                  <a href="<?= base_url('view-file/galeri/') . $gr['gambar_galeri'] ?>" data-gall="portfolioGallery" class="venobox" title="Gallery"><i class="bx bx-plus"></i></a>
                 </div>
               </div>
             </div>
@@ -431,7 +431,7 @@
         <?php foreach ($testimoni as $testimoni) { ?>
           <div class="col-lg-6">
             <div class="testimonial-item">
-              <img src="<?= base_url('/uploads/testimoni/') . $testimoni['foto_testimoni'] ?>" class=" testimonial-img" alt="">
+              <img src="<?= base_url('/view-file/testimoni/') . $testimoni['foto_testimoni'] ?>" class=" testimonial-img" alt="">
               <h3><?= $testimoni['nama_testimoni'] ?></h3>
               <h4>Pelaku Usaha</h4>
               <p>
@@ -465,7 +465,7 @@
                 if (response.status) {
                     var popup = response.data;
                     $('#welcomeModal .modal-body').html(`
-                        <img src="${base_url}uploads/popup/${popup.gambar_popup}" class="img-fluid" alt="${popup.judul_popup}">
+                        <img src="${base_url}view-file/popup/${popup.gambar_popup}" class="img-fluid" alt="${popup.judul_popup}">
                         <p>${popup.deskripsi_popup}</p>
                     `);
                     $('#welcomeModal .modal-title').text(popup.judul_popup);

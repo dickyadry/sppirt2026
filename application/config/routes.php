@@ -487,6 +487,8 @@ $route['loadCounterDashboard'] = 'General/loadCouterDashboard';
 $route['loadCounterDashBack'] = 'backend/Dashboard/loadCouterDashbBack';
 
 $route['regulasi'] = 'Home/regulasi';
+$route['view-file/(:any)/(:any)/(:any)'] = 'Home/view_file_upload/$1/$2/$2';
+
 $route['panduan'] = 'Home/panduan';
 $route['kontak'] = 'Home/kontak';
 $route['berita'] = 'Home/berita';
