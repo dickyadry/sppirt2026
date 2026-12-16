@@ -162,61 +162,12 @@ $route['backend/import-verifikasi-pkp'] = 'backend/ImportVerifikasiController/im
 $route['backend/import-verifikasi-cara-pembuatan'] = 'backend/ImportVerifikasiController/import_verifikasi_cara_pembuatan';
 $route['backend/download-template-verifikasi/(:any)'] = 'backend/ImportVerifikasiController/download_template_verifikasi/$1';
 
-// $route['backend/permohonan-pembatalan'] = 'backend/PermohonanPembatalanController/index';
-// $route['backend/permohonan-pembatalan/reset_permohonan/(:any)'] = 'backend/PermohonanPembatalanController/reset_permohonan/$1';
-// $route['backend/pengajuan-pencabutan'] = 'backend/PermohonanPembatalanController/pengajuan_pencabutan';
-// $route['backend/pengajuan-pencabutan-mandiri'] = 'backend/PermohonanPembatalanController/pengajuan_pencabutan_mandiri';
-// $route['backend/pengajuan-pencabutan/search'] = 'backend/PermohonanPembatalanController/search';
-// $route['backend/pengajuan-pencabutan/save-submission'] = 'backend/PermohonanPembatalanController/save_submission';
-
-/// PELARANGAN PTSP ///
-$route['backend/pelarangan/permohonan-pelarangan'] = 'backend/PelaranganController/index';
-$route['backend/pelarangan/pelarangan-disetujui'] = 'backend/PelaranganController/pelarangan_disetujui';
-$route['backend/pelarangan/pelarangan-ditolak'] = 'backend/PelaranganController/pelarangan_ditolak';
-$route['backend/pelarangan/permohonan-pelarangan/approve/(:any)'] = 'backend/PelaranganController/approve/$1';
-$route['backend/pelarangan/permohonan-pelarangan/cancel/(:any)'] = 'backend/PelaranganController/cancel/$1';
-$route['backend/pelarangan/permohonan-pelarangan/export-excel'] = 'backend/PelaranganController/permohonan_pelarangan_export_excel';
-$route['backend/pelarangan/pelarangan-disetujui/export-excel'] = 'backend/PelaranganController/pelarangan_disetujui_export_excel';
-$route['backend/pelarangan/pelarangan-ditolak/export-excel'] = 'backend/PelaranganController/pelarangan_ditolak_export_excel';
-$route['backend/pelarangan/view-surat-rekomendasi-pelarangan/(:any)'] = 'backend/PelaranganController/view_surat_rekomendasi_pelarangan/$1';
-$route['backend/pelarangan/view-surat-resmi-pelarangan/(:any)'] = 'backend/PelaranganController/view_surat_resmi_pelarangan/$1';
-/// PELARANGAN PTSP ///
-
-/// PEMBEKUAN PTSP ///
-$route['backend/pembekuan/permohonan-pembekuan'] = 'backend/PembekuanController/index';
-$route['backend/pembekuan/pembekuan-disetujui'] = 'backend/PembekuanController/pembekuan_disetujui';
-$route['backend/pembekuan/pembekuan-ditolak'] = 'backend/PembekuanController/pembekuan_ditolak';
-$route['backend/pembekuan/permohonan-pembekuan/approve/(:any)'] = 'backend/PembekuanController/approve/$1';
-$route['backend/pembekuan/permohonan-pembekuan/cancel/(:any)'] = 'backend/PembekuanController/cancel/$1';
-$route['backend/pembekuan/permohonan-pembekuan/export-excel'] = 'backend/PembekuanController/permohonan_pembekuan_export_excel';
-$route['backend/pembekuan/pembekuan-disetujui/export-excel'] = 'backend/PembekuanController/pembekuan_disetujui_export_excel';
-$route['backend/pembekuan/pembekuan-ditolak/export-excel'] = 'backend/PembekuanController/pembekuan_ditolak_export_excel';
-$route['backend/pembekuan/view-surat-rekomendasi-pembekuan/(:any)'] = 'backend/PembekuanController/view_surat_rekomendasi_pembekuan/$1';
-$route['backend/pembekuan/view-surat-resmi-pembekuan/(:any)'] = 'backend/PembekuanController/view_surat_resmi_pembekuan/$1';
-/// PEMBEKUAN PTSP ///
-
-/// PEMBATALAN PTSP ///
-$route['backend/pembatalan/permohonan-pembatalan'] = 'backend/PembatalanController/index';
-$route['backend/pembatalan/pembatalan-disetujui'] = 'backend/PembatalanController/pembatalan_disetujui';
-$route['backend/pembatalan/pembatalan-ditolak'] = 'backend/PembatalanController/pembatalan_ditolak';
-$route['backend/pembatalan/permohonan-pembatalan/approve/(:any)'] = 'backend/PembatalanController/approve/$1';
-$route['backend/pembatalan/permohonan-pembatalan/cancel/(:any)'] = 'backend/PembatalanController/cancel/$1';
-$route['backend/pembatalan/permohonan-pembatalan/reset_permohonan/(:any)'] = 'backend/PembatalanController/reset_permohonan/$1';
-$route['backend/pembatalan/view-surat-rekomendasi-pembatalan/(:any)'] = 'backend/PembatalanController/view_surat_rekomendasi_pembatalan/$1';
-$route['backend/pembatalan/view-surat-resmi-pembatalan/(:any)'] = 'backend/PembatalanController/view_surat_resmi_pembatalan/$1';
-
-/// PEMBATALAN PTSP ///
-
-/// PENCABUTAN PTSP ///
-$route['backend/pencabutan/permohonan-pencabutan'] = 'backend/PencabutanController/index';
-$route['backend/pencabutan/pencabutan-disetujui'] = 'backend/PencabutanController/pencabutan_disetujui';
-$route['backend/pencabutan/pencabutan-ditolak'] = 'backend/PencabutanController/pencabutan_ditolak';
-$route['backend/pencabutan/permohonan-pencabutan/approve/(:any)'] = 'backend/PencabutanController/approve/$1';
-$route['backend/pencabutan/permohonan-pencabutan/cancel/(:any)'] = 'backend/PencabutanController/cancel/$1';
-$route['backend/pencabutan/permohonan-pencabutan/reset_permohonan/(:any)'] = 'backend/PencabutanController/reset_permohonan/$1';
-$route['backend/pencabutan/view-surat-rekomendasi-pencabutan/(:any)'] = 'backend/PembatalanController/view_surat_rekomendasi_pencabutan/$1';
-$route['backend/pencabutan/view-surat-resmi-pencabutan/(:any)'] = 'backend/PembatalanController/view_surat_resmi_pencabutan/$1';
-/// PENCABUTAN PTSP ///
+$route['backend/permohonan-pembatalan'] = 'backend/PermohonanPembatalanController/index';
+$route['backend/permohonan-pembatalan/reset_permohonan/(:any)'] = 'backend/PermohonanPembatalanController/reset_permohonan/$1';
+$route['backend/pengajuan-pencabutan'] = 'backend/PermohonanPembatalanController/pengajuan_pencabutan';
+$route['backend/pengajuan-pencabutan-mandiri'] = 'backend/PermohonanPembatalanController/pengajuan_pencabutan_mandiri';
+$route['backend/pengajuan-pencabutan/search'] = 'backend/PermohonanPembatalanController/search';
+$route['backend/pengajuan-pencabutan/save-submission'] = 'backend/PermohonanPembatalanController/save_submission';
 
 $route['backend/pembatalan-akun/pengajuan-peringatan'] = 'backend/PeringatanController/pengajuan_peringatan';
 $route['backend/pembatalan-akun/pengajuan-peringatan-produk'] = 'backend/PeringatanController/pengajuan_peringatan_produk';
@@ -235,21 +186,21 @@ $route['backend/pembatalan-ditolak'] = 'backend/PermohonanPembatalanController/p
 $route['backend/permohonan-pembatalan/approve/(:any)'] = 'backend/PermohonanPembatalanController/approve/$1';
 $route['backend/permohonan-pembatalan/cancel/(:any)'] = 'backend/PermohonanPembatalanController/cancel/$1';
 
-// $route['backend/pembatalan-akun/permohonan-pembatalan'] = 'backend/PembatalanCPPOBController/index';
-// $route['backend/pembatalan-akun/pengajuan-pembatalan'] = 'backend/PembatalanCPPOBController/pengajuan_pembatalan';
-// $route['backend/pembatalan-akun/pembatalan-disetujui'] = 'backend/PembatalanCPPOBController/pembatalan_disetujui';
-// $route['backend/pembatalan-akun/pembatalan-ditolak'] = 'backend/PembatalanCPPOBController/pembatalan_ditolak';
-// $route['backend/pembatalan-akun/approve/(:any)'] = 'backend/PembatalanCPPOBController/approve/$1';
-// $route['backend/pembatalan-akun/cancel/(:any)'] = 'backend/PembatalanCPPOBController/cancel/$1';
-// $route['backend/pembatalan-akun/search-nib'] = 'backend/PembatalanCPPOBController/search_nib';
-// $route['backend/pembatalan-akun/save-submission'] = 'backend/PembatalanCPPOBController/save_submission';
-// $route['backend/pembatalan-akun/permohonan-pembatalan/export-excel'] = 'backend/PembatalanCPPOBController/permohonan_pembatalan_export_excel';
-// $route['backend/pembatalan-akun/pembatalan-disetujui/export-excel'] = 'backend/PembatalanCPPOBController/pembatalan_disetujui_export_excel';
-// $route['backend/pembatalan-akun/pembatalan-ditolak/export-excel'] = 'backend/PembatalanCPPOBController/pembatalan_ditolak_export_excel';
+$route['backend/pembatalan-akun/permohonan-pembatalan'] = 'backend/PembatalanCPPOBController/index';
+$route['backend/pembatalan-akun/pengajuan-pembatalan'] = 'backend/PembatalanCPPOBController/pengajuan_pembatalan';
+$route['backend/pembatalan-akun/pembatalan-disetujui'] = 'backend/PembatalanCPPOBController/pembatalan_disetujui';
+$route['backend/pembatalan-akun/pembatalan-ditolak'] = 'backend/PembatalanCPPOBController/pembatalan_ditolak';
+$route['backend/pembatalan-akun/approve/(:any)'] = 'backend/PembatalanCPPOBController/approve/$1';
+$route['backend/pembatalan-akun/cancel/(:any)'] = 'backend/PembatalanCPPOBController/cancel/$1';
+$route['backend/pembatalan-akun/search-nib'] = 'backend/PembatalanCPPOBController/search_nib';
+$route['backend/pembatalan-akun/save-submission'] = 'backend/PembatalanCPPOBController/save_submission';
+$route['backend/pembatalan-akun/permohonan-pembatalan/export-excel'] = 'backend/PembatalanCPPOBController/permohonan_pembatalan_export_excel';
+$route['backend/pembatalan-akun/pembatalan-disetujui/export-excel'] = 'backend/PembatalanCPPOBController/pembatalan_disetujui_export_excel';
+$route['backend/pembatalan-akun/pembatalan-ditolak/export-excel'] = 'backend/PembatalanCPPOBController/pembatalan_ditolak_export_excel';
 
-// $route['backend/pembatalan-akun/reactivate-akun'] = 'backend/PembatalanCPPOBController/reactivate_akun';
-// $route['backend/pembatalan-akun/process-reactivate/(:any)'] = 'backend/PembatalanCPPOBController/process_reactivate/$1';
-// $route['backend/pembatalan-akun/rekomendasi-reactivate/(:any)'] = 'backend/PembatalanCPPOBController/rekomendasi_reactivate/$1';
+$route['backend/pembatalan-akun/reactivate-akun'] = 'backend/PembatalanCPPOBController/reactivate_akun';
+$route['backend/pembatalan-akun/process-reactivate/(:any)'] = 'backend/PembatalanCPPOBController/process_reactivate/$1';
+$route['backend/pembatalan-akun/rekomendasi-reactivate/(:any)'] = 'backend/PembatalanCPPOBController/rekomendasi_reactivate/$1';
 
 $route['backend/verifikasi-produk/pengajuan-pembatalan'] = 'backend/VerifikasiProdukController/pengajuan_pembatalan';
 $route['backend/verifikasi-produk/rekomendasi-kategori-jenis-pangan'] = 'backend/VerifikasiProdukController/rekomendasi_kategori_jenis_pangan';
@@ -265,6 +216,7 @@ $route['backend/verifikasi-produk/view-verifikasi/(:any)'] = 'backend/Verifikasi
 $route['backend/verifikasi-produk/reset-verifikasi/(:any)'] = 'backend/VerifikasiProdukController/reset_verifikasi/$1';
 $route['backend/verifikasi-produk/verifikasi-data/(:any)/(:any)'] = 'backend/VerifikasiProdukController/verifikasi_data/$1/$2';
 $route['backend/verifikasi-produk/verifikasi-data/(:any)/(:any)/(:any)'] = 'backend/VerifikasiProdukController/verifikasi_data/$1/$2/$3';
+
 
 $route['backend/ocrkategorilabel'] = 'backend/OcrKategoriLabel/index';
 $route['backend/ocrkategorilabel/getDataOcrKategoriLabel'] = 'backend/OcrKategoriLabel/getDataOcrKategoriLabel';
@@ -316,7 +268,9 @@ $route['backend/rekomendasi-label'] = 'backend/RekomendasiLabelController/index'
 $route['backend/rekomendasi-label/verifikasi/(:any)'] = 'backend/RekomendasiLabelController/verifikasi/$1';
 $route['backend/rekomendasi-label/verifikasi-data'] = 'backend/RekomendasiLabelController/prosesVerifikasi';
 
+
 $route['backend/hasil-verifikasi/pirt-dibatalkan'] = 'backend/HasilVerifikasiController/pirt_dibatalkan';
+
 
 $route['backend/verifikasi-pkp'] = 'backend/VerifikasiPkpController/index';
 $route['backend/verifikasi-pkp'] = 'backend/VerifikasiPkpController/index';
@@ -417,15 +371,6 @@ $route['backend/pengajar-pkp/view/(:any)'] = 'backend/PengajarPkpController/deta
 $route['backend/pengajar-pkp/update/(:any)'] = 'backend/PengajarPkpController/update/$1';
 $route['backend/pengajar-pkp/delete/(:any)'] = 'backend/PengajarPkpController/delete/$1';
 
-$route['backend/komposisi'] = 'backend/KomposisiController/index';
-$route['backend/komposisi'] = 'backend/KomposisiController/index';
-$route['backend/komposisi/add'] = 'backend/KomposisiController/add';
-$route['backend/komposisi/save'] = 'backend/KomposisiController/save';
-$route['backend/komposisi/edit/(:any)'] = 'backend/KomposisiController/get/$1';
-$route['backend/komposisi/view/(:any)'] = 'backend/KomposisiController/detail/$1';
-$route['backend/komposisi/update/(:any)'] = 'backend/KomposisiController/update/$1';
-$route['backend/komposisi/delete/(:any)'] = 'backend/KomposisiController/delete/$1';
-$route['backend/komposisi/update-toggle'] = 'backend/KomposisiController/updateToggle';
 
 $route['backend/survei'] = 'backend/SurveiController/index';
 $route['backend/survei'] = 'backend/SurveiController/index';
@@ -487,9 +432,6 @@ $route['loadCounterDashboard'] = 'General/loadCouterDashboard';
 $route['loadCounterDashBack'] = 'backend/Dashboard/loadCouterDashbBack';
 
 $route['regulasi'] = 'Home/regulasi';
-$route['view-file/(:any)/(:any)/(:any)'] = 'Home/view_file_upload/$1/$2/$3';
-$route['view-file/(:any)/(:any)'] = 'Home/view_file_upload/$1/$2';
-
 $route['panduan'] = 'Home/panduan';
 $route['kontak'] = 'Home/kontak';
 $route['berita'] = 'Home/berita';
@@ -507,6 +449,8 @@ $route['penyelenggara-pkp'] = 'Home/penyelenggara_pkp';
 $route['save-penyelenggara-pkp'] = 'Home/save_penyelenggara_pkp';
 $route['tracking-status'] = 'Home/tracking_status';
 $route['sertifikat/verifikasi/(:any)'] = 'Home/verifikasi_sertifikat/$1';
+$route['view-file/(:any)/(:any)/(:any)'] = 'Home/view_file_upload/$1/$2/$3';
+$route['view-file/(:any)/(:any)'] = 'Home/view_file_upload/$1/$2';
 
 $route['backend/rekap/pelaku-usaha'] = 'backend/RekapController/pelaku_usaha';
 $route['backend/rekap/data-pirt'] = 'backend/RekapController/rekap_data_pirt';
@@ -527,12 +471,61 @@ $route['backend/pimpinan-instansi/edit/(:any)'] = 'backend/PimpinanInstansiContr
 $route['backend/pimpinan-instansi/update/(:any)'] = 'backend/PimpinanInstansiController/update/$1';
 $route['backend/pimpinan-instansi/delete/(:any)'] = 'backend/PimpinanInstansiController/delete/$1';
 
+/// PELARANGAN PTSP ///
+$route['backend/pelarangan/permohonan-pelarangan'] = 'backend/PelaranganController/index';
+$route['backend/pelarangan/pelarangan-disetujui'] = 'backend/PelaranganController/pelarangan_disetujui';
+$route['backend/pelarangan/pelarangan-ditolak'] = 'backend/PelaranganController/pelarangan_ditolak';
+$route['backend/pelarangan/permohonan-pelarangan/approve/(:any)'] = 'backend/PelaranganController/approve/$1';
+$route['backend/pelarangan/permohonan-pelarangan/cancel/(:any)'] = 'backend/PelaranganController/cancel/$1';
+$route['backend/pelarangan/permohonan-pelarangan/export-excel'] = 'backend/PelaranganController/permohonan_pelarangan_export_excel';
+$route['backend/pelarangan/pelarangan-disetujui/export-excel'] = 'backend/PelaranganController/pelarangan_disetujui_export_excel';
+$route['backend/pelarangan/pelarangan-ditolak/export-excel'] = 'backend/PelaranganController/pelarangan_ditolak_export_excel';
+$route['backend/pelarangan/view-surat-rekomendasi-pelarangan/(:any)'] = 'backend/PelaranganController/view_surat_rekomendasi_pelarangan/$1';
+$route['backend/pelarangan/view-surat-resmi-pelarangan/(:any)'] = 'backend/PelaranganController/view_surat_resmi_pelarangan/$1';
+/// PELARANGAN PTSP ///
+
+/// PEMBEKUAN PTSP ///
+$route['backend/pembekuan/permohonan-pembekuan'] = 'backend/PembekuanController/index';
+$route['backend/pembekuan/pembekuan-disetujui'] = 'backend/PembekuanController/pembekuan_disetujui';
+$route['backend/pembekuan/pembekuan-ditolak'] = 'backend/PembekuanController/pembekuan_ditolak';
+$route['backend/pembekuan/permohonan-pembekuan/approve/(:any)'] = 'backend/PembekuanController/approve/$1';
+$route['backend/pembekuan/permohonan-pembekuan/cancel/(:any)'] = 'backend/PembekuanController/cancel/$1';
+$route['backend/pembekuan/permohonan-pembekuan/export-excel'] = 'backend/PembekuanController/permohonan_pembekuan_export_excel';
+$route['backend/pembekuan/pembekuan-disetujui/export-excel'] = 'backend/PembekuanController/pembekuan_disetujui_export_excel';
+$route['backend/pembekuan/pembekuan-ditolak/export-excel'] = 'backend/PembekuanController/pembekuan_ditolak_export_excel';
+$route['backend/pembekuan/view-surat-rekomendasi-pembekuan/(:any)'] = 'backend/PembekuanController/view_surat_rekomendasi_pembekuan/$1';
+$route['backend/pembekuan/view-surat-resmi-pembekuan/(:any)'] = 'backend/PembekuanController/view_surat_resmi_pembekuan/$1';
+/// PEMBEKUAN PTSP ///
+
+/// PEMBATALAN PTSP ///
+$route['backend/pembatalan/permohonan-pembatalan'] = 'backend/PembatalanController/index';
+$route['backend/pembatalan/pembatalan-disetujui'] = 'backend/PembatalanController/pembatalan_disetujui';
+$route['backend/pembatalan/pembatalan-ditolak'] = 'backend/PembatalanController/pembatalan_ditolak';
+$route['backend/pembatalan/permohonan-pembatalan/approve/(:any)'] = 'backend/PembatalanController/approve/$1';
+$route['backend/pembatalan/permohonan-pembatalan/cancel/(:any)'] = 'backend/PembatalanController/cancel/$1';
+$route['backend/pembatalan/permohonan-pembatalan/reset_permohonan/(:any)'] = 'backend/PembatalanController/reset_permohonan/$1';
+$route['backend/pembatalan/view-surat-rekomendasi-pembatalan/(:any)'] = 'backend/PembatalanController/view_surat_rekomendasi_pembatalan/$1';
+$route['backend/pembatalan/view-surat-resmi-pembatalan/(:any)'] = 'backend/PembatalanController/view_surat_resmi_pembatalan/$1';
+
+/// PEMBATALAN PTSP ///
+
+/// PENCABUTAN PTSP ///
+$route['backend/pencabutan/permohonan-pencabutan'] = 'backend/PencabutanController/index';
+$route['backend/pencabutan/pencabutan-disetujui'] = 'backend/PencabutanController/pencabutan_disetujui';
+$route['backend/pencabutan/pencabutan-ditolak'] = 'backend/PencabutanController/pencabutan_ditolak';
+$route['backend/pencabutan/permohonan-pencabutan/approve/(:any)'] = 'backend/PencabutanController/approve/$1';
+$route['backend/pencabutan/permohonan-pencabutan/cancel/(:any)'] = 'backend/PencabutanController/cancel/$1';
+$route['backend/pencabutan/permohonan-pencabutan/reset_permohonan/(:any)'] = 'backend/PencabutanController/reset_permohonan/$1';
+$route['backend/pencabutan/view-surat-rekomendasi-pencabutan/(:any)'] = 'backend/PembatalanController/view_surat_rekomendasi_pencabutan/$1';
+$route['backend/pencabutan/view-surat-resmi-pencabutan/(:any)'] = 'backend/PembatalanController/view_surat_resmi_pencabutan/$1';
+/// PENCABUTAN PTSP ///
 
 $route['job/sum-pengunjung'] = 'Home/sumPengunjung';
 
 $route['auth-by-token/check-token/(:any)'] = 'AuthByTokenController/check_token/$1';
 $route['backend/report/polling'] = 'backend/RekapController/report_polling';
 
+$route['auth-by-token/check-token/(:any)'] = 'AuthByTokenController/check_token/$1';
 $route['dashboard_landing'] = 'backend/DashboardLanding';
 $route['account'] = 'AccountController/account';
 $route['logout'] = 'AuthController/doLogout';
