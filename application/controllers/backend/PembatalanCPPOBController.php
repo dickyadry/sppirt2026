@@ -21,6 +21,7 @@ class PembatalanCPPOBController extends MY_Controller {
 		$this->monitoring_product_model = new GeneralModel("tb_monitoring_product");
 		$this->input_data_produk_model = new GeneralModel("tb_input_data_produk");
 
+
 		$this->userlog = $this->session->userdata('userData');
 
 		// print_r($this->userlog);
@@ -32,8 +33,8 @@ class PembatalanCPPOBController extends MY_Controller {
 	public function index(){
 
 		$data = [
-			'title' => 'Permohonan Pelarangan 3 Tahun',
-			'breadcrumb' => breadcrumb('Permohonan Pelarangan 3 Tahun', 'backend/pelarangan/permohonan-pelarangan')
+			'title' => 'Permohonan Pembekuan Akun',
+			'breadcrumb' => breadcrumb('Permohonan Pembekuan Akun', 'backend/pembatalan-akun/permohonan-pembatalan')
 		];
 
 		$limit = isset($this->input_data['limit'])?$this->input_data['limit']:10;
@@ -71,7 +72,6 @@ class PembatalanCPPOBController extends MY_Controller {
 				$query->where('tb_user.status_verifikasi_cara_pembuatan',$status);
 			}
 		}
-		$query->where('jenis_pengajuan','larangan_3_tahun');
 		$query->order_by('created_at','DESC');
 		$total_data = $query->count_all_results();
 
@@ -102,7 +102,6 @@ class PembatalanCPPOBController extends MY_Controller {
 				$query->where('tb_user.status_verifikasi_cara_pembuatan',$status);
 			}
 		}
-		$query->where('jenis_pengajuan','larangan_3_tahun');
 		$query->limit($limit,$start);
 		$query->order_by('created_at','DESC');
 		$verifikasi_produk = $query->get()->result();
@@ -124,16 +123,16 @@ class PembatalanCPPOBController extends MY_Controller {
 		$data['total_data'] = $total_data;
 		$data['limit'] = $limit;
 		$data['start'] = $start;
-		$data['pagination'] = $this->paging_page('backend/pelarangan/permohonan-pelarangan',$limit,$total_data);
-		$data['export_url'] = base_url('backend/pelarangan/permohonan-pelarangan/export-excel');
+		$data['pagination'] = $this->paging_page('backend/pembatalan-akun/permohonan-pembatalan',$limit,$total_data);
+		$data['export_url'] = base_url('backend/pembatalan-akun/permohonan-pembatalan/export-excel');
 
 		$this->template->load('template/backend', 'backend/pembatalan_cppob/list', $data);
 	}
 
 	public function pembatalan_disetujui(){
 		$data = [
-			'title' => 'Pelarangan 3 Tahun Disetujui',
-			'breadcrumb' => breadcrumb('Pelarangan 3 Tahun Disetujui', 'backend/pelarangan/permohonan-pelarangan')
+			'title' => 'Pembekuan Akun Disetujui',
+			'breadcrumb' => breadcrumb('Pembekuan Akun Disetujui', 'backend/pembatalan-akun/pembatalan-disetujui')
 		];
 
 		$limit = isset($this->input_data['limit'])?$this->input_data['limit']:10;
@@ -171,7 +170,6 @@ class PembatalanCPPOBController extends MY_Controller {
 				$query->where('tb_user.status_verifikasi_cara_pembuatan',$status);
 			}
 		}
-		$query->where('jenis_pengajuan','larangan_3_tahun');
 		$query->order_by('created_at','DESC');
 		$total_data = $query->count_all_results();
 
@@ -202,7 +200,6 @@ class PembatalanCPPOBController extends MY_Controller {
 				$query->where('tb_user.status_verifikasi_cara_pembuatan',$status);
 			}
 		}
-		$query->where('jenis_pengajuan','larangan_3_tahun');
 		$query->limit($limit,$start);
 		$query->order_by('created_at','DESC');
 		$verifikasi_produk = $query->get()->result();
@@ -224,16 +221,16 @@ class PembatalanCPPOBController extends MY_Controller {
 		$data['total_data'] = $total_data;
 		$data['limit'] = $limit;
 		$data['start'] = $start;
-		$data['pagination'] = $this->paging_page('backend/pelarangan/pelarangan-disetujui',$limit,$total_data);
-		$data['export_url'] = base_url('backend/pelarangan/pelarangan-disetujui/export-excel');
+		$data['pagination'] = $this->paging_page('backend/pembatalan-akun/pembatalan-disetujui',$limit,$total_data);
+		$data['export_url'] = base_url('backend/pembatalan-akun/pembatalan-disetujui/export-excel');
 
 		$this->template->load('template/backend', 'backend/pembatalan_cppob/list', $data);
 	}
 
 	public function pembatalan_ditolak(){
 		$data = [
-			'title' => 'Pelarangan 3 Tahun Ditolak',
-			'breadcrumb' => breadcrumb('Pelarangan 3 Tahun Ditolak', 'backend/pelarangan/pelarangan-ditolak')
+			'title' => 'Pembekuan Akun Ditolak',
+			'breadcrumb' => breadcrumb('Pembekuan Akun Ditolak', 'backend/pembatalan-akun/pembatalan-ditolak')
 		];
 
 		$limit = isset($this->input_data['limit'])?$this->input_data['limit']:10;
@@ -271,7 +268,6 @@ class PembatalanCPPOBController extends MY_Controller {
 				$query->where('tb_user.status_verifikasi_cara_pembuatan',$status);
 			}
 		}
-		$query->where('jenis_pengajuan','larangan_3_tahun');
 		$query->order_by('created_at','DESC');
 		$total_data = $query->count_all_results();
 
@@ -302,7 +298,6 @@ class PembatalanCPPOBController extends MY_Controller {
 				$query->where('tb_user.status_verifikasi_cara_pembuatan',$status);
 			}
 		}
-		$query->where('jenis_pengajuan','larangan_3_tahun');
 		$query->limit($limit,$start);
 		$query->order_by('created_at','DESC');
 		$verifikasi_produk = $query->get()->result();
@@ -332,8 +327,8 @@ class PembatalanCPPOBController extends MY_Controller {
 
 	public function pengajuan_pembatalan(){
 		$data = [
-			'title' => 'Pengajuan Pelarangan 3 Tahun',
-			'breadcrumb' => breadcrumb('Pengajuan Pelarangan 3 Tahun', 'backend/pembatalan-akun/pengajuan-pembatalan')
+			'title' => 'Pengajuan Pembekuan Akun',
+			'breadcrumb' => breadcrumb('Pengajuan Pembekuan Akun', 'backend/pembatalan-akun/pengajuan-pembatalan')
 		];
 
 		$this->template->load('template/backend', 'backend/pembatalan_cppob/pengajuan_pembatalan', $data);
@@ -442,7 +437,7 @@ class PembatalanCPPOBController extends MY_Controller {
 		$id = strip_tags($nib);
 		$id = encrypt_decrypt('decrypt', $id);
 
-		$url_return = "backend/pelarangan/permohonan-pelarangan";
+		$url_return = "backend/pembatalan-akun/permohonan-pembatalan";
 
 		if (isset($this->input_data['url_return']) && !empty($this->input_data['url_return'])) {
 			$url_return = $this->input_data['url_return'];
@@ -450,7 +445,6 @@ class PembatalanCPPOBController extends MY_Controller {
 
 		$pembatalan_data = array(
 			'status_dikembalikan'=>"1",
-			'tanggal_approval_pembekuan_ptsp' => date('Y-m-d H:i:s'),
 		);
 
 		if (!empty($_FILES['resmi_pembatalan']['name'])) {
@@ -478,15 +472,12 @@ class PembatalanCPPOBController extends MY_Controller {
 		$data_notification = array(
 			'id'=>$id,
 			'type'=>'Verifikasi Cara Pembuatan',
-			'status'=>'Pelarangan 3 Tahun Disetujui',
-			'msg'=>'Pelarangan 3 Tahun Disetujui',
+			'status'=>'Pembekuan Akun Disetujui',
+			'msg'=>'Pembekuan Akun Disetujui',
 		);
 		send_notification($data_notification);
 
-		$user = $this->user_model->find($id,'nib');
-		$this->_sendEmail($user);
-
-		$this->session->set_flashdata("success", "Pelarangan 3 tahun berhasil");
+		$this->session->set_flashdata("success", "Pembatalan berhasil");
 		redirect($url_return);
 	}
 
@@ -505,13 +496,13 @@ class PembatalanCPPOBController extends MY_Controller {
 		$data_notification = array(
 			'id'=>$id,
 			'type'=>'Verifikasi Cara Pembuatan',
-			'status'=>'Pelarangan 3 Tahun Ditolak',
-			'msg'=>'Pelarangan 3 Tahun Ditolak',
+			'status'=>'Pembekuan Akun Ditolak',
+			'msg'=>'Pembekuan Akun Ditolak',
 		);
 		send_notification($data_notification);
 		
-		$this->session->set_flashdata("success", "Pelarangan 3 tahun berhasil ditolak");
-		redirect("backend/pelarangan/permohonan-pelarangan");
+		$this->session->set_flashdata("success", "Pembatalan berhasil ditolak");
+		redirect("backend/pembatalan-akun/permohonan-pembatalan");
 	}
 
 	public function reactivate_akun(){
@@ -716,7 +707,7 @@ class PembatalanCPPOBController extends MY_Controller {
 		$this->load->helper('string');
 		$random = random_string('alnum', 4);
 		$config = [
-			'file_name' => 'Surat-Resmi-Pelarangan-3-Tahun-' . date('d-m-Y') . '-' . $random,
+			'file_name' => 'Surat-Resmi-Pembatalan-' . date('d-m-Y') . '-' . $random,
 			'upload_path' => './uploads/pengawasan/surat_resmi_pembatalan',
 			'allowed_types' => 'pdf|doc|docx',
 			'max_size' => '10000',
@@ -733,7 +724,7 @@ class PembatalanCPPOBController extends MY_Controller {
 				if (!$this->upload->do_upload('resmi_pembatalan')) {
 					$response = array(
 						'status'	=>	'false',
-						'text'		=>	'Gagal Upload surat resmi pelarangan 3 tahun. Silakan coba beberapa saat lagi.'
+						'text'		=>	'Gagal Upload surat resmi pembatalan. Silakan coba beberapa saat lagi.'
 					);
 				}
 				else {
@@ -774,14 +765,14 @@ class PembatalanCPPOBController extends MY_Controller {
 
 		$where["tb_user.id_role"] = 2;
 		$where["tb_user.status_dikembalikan"] = "2";
-		$where["tb_user.jenis_pengajuan"] = "larangan_3_tahun";
 		$where['tb_user.deleted_at'] = null;
 
-		if(!empty($user['id_prov'])){
-			$where["tb_user.id_prov"] = $user['id_prov'];
-		}
-		if(!empty($user['id_kota'])){
+		if ($user['id_role'] == 3  || $role_id == 4) {
 			$where["tb_user.id_kota"] = $user['id_kota'];
+		}
+
+		if ($user['id_role'] == 5 || $role_id == 11) {
+			$where["tb_user.id_provinsi"] = $user['id_provinsi'];
 		}
 
 
@@ -888,14 +879,14 @@ class PembatalanCPPOBController extends MY_Controller {
 
 		$where["tb_user.id_role"] = 2;
 		$where["tb_user.status_dikembalikan"] = "1";
-		$where["tb_user.jenis_pengajuan"] = "larangan_3_tahun";
 		$where['tb_user.deleted_at'] = null;
 
-		if(!empty($user['id_prov'])){
-			$where["tb_user.id_prov"] = $user['id_prov'];
-		}
-		if(!empty($user['id_kota'])){
+		if ($user['id_role'] == 3 || $role_id == 4) {
 			$where["tb_user.id_kota"] = $user['id_kota'];
+		}
+
+		if ($user['id_role'] == 5 || $role_id == 11) {
+			$where["tb_user.id_provinsi"] = $user['id_provinsi'];
 		}
 
 
@@ -999,17 +990,17 @@ class PembatalanCPPOBController extends MY_Controller {
 		$column_order = [null, 'tb_provinsi.nama_provinsi', 'tb_kota.nama_kota', 'tb_user.nib', 'tb_user.nama_pelaku_usaha', 'tb_user.alamat_usaha', 'tb_user.alasan_pembatalan_cara_pembuatan', 'tb_user.created_at'];
 		$column_search = [];
 		$order = ['tb_user.created_at' => 'DESC'];
-		
+
 		$where["tb_user.id_role"] = 2;
 		$where["tb_user.status_dikembalikan"] = "0";
-		$where["tb_user.jenis_pengajuan"] = "larangan_3_tahun";
 		$where['tb_user.deleted_at'] = null;
 
-		if(!empty($user['id_prov'])){
-			$where["tb_user.id_prov"] = $user['id_prov'];
-		}
-		if(!empty($user['id_kota'])){
+		if ($user['id_role'] == 3 || $role_id == 4) {
 			$where["tb_user.id_kota"] = $user['id_kota'];
+		}
+
+		if ($user['id_role'] == 5 || $role_id == 11) {
+			$where["tb_user.id_provinsi"] = $user['id_provinsi'];
 		}
 
 
@@ -1106,61 +1097,4 @@ class PembatalanCPPOBController extends MY_Controller {
 		// $writer->download('php://output');
 		exit;
 	}
-
-	
-	private function _sendEmail($user)
-	{
-		$this->load->library('email');
-
-		$tanggal_penangguhan = date('Y-m-d');
-		$tanggal_berakhir = date(
-			'Y-m-d',
-			strtotime('+3 years', strtotime($tanggal_penangguhan))
-		);
-
-		$data = array(
-			'user' => $user,
-			'tanggal_penangguhan' => date('d-m-Y', strtotime($tanggal_penangguhan)),
-			'tanggal_berakhir' => date('d-m-Y', strtotime($tanggal_berakhir)),
-		);
-
-		$subject = "Pemberitahuan Pelarangan Selama 3 Tahun";
-
-		$this->email->clear();
-
-		$this->email->set_newline("\r\n");
-		// $this->email->to('adryanzyahdicky@gmail.com');
-		$this->email->to($user->email);
-
-		$this->email->from('sppirt@pom.go.id', 'SPPIRT BPOM');
-
-		$message = $this->load->view(
-			"backend/pembatalan_cppob/email_pelarangan_3_tahun",
-			$data,
-			true
-		);
-
-		$this->email->subject($subject);
-		$this->email->message($message);
-
-		if (!$this->email->send()) {
-
-			$debug = $this->email->print_debugger();
-
-			// log_message('error', 'Gagal mengirim email pelarangan 3 tahun: ' . $debug);
-
-			// show_error(
-			// 	'<h3>Gagal Mengirim Email</h3>
-			// 	<p>Email pemberitahuan pelarangan 3 tahun gagal dikirim.</p>
-			// 	<pre>' . htmlspecialchars($debug, ENT_QUOTES, 'UTF-8') . '</pre>',
-			// 	500,
-			// 	'Email Sending Error'
-			// );
-
-			return false;
-		}
-
-		return true;
-	}
-
 }

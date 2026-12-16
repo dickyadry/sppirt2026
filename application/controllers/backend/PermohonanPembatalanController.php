@@ -464,6 +464,12 @@ class PermohonanPembatalanController extends MY_Controller {
 		if (!empty($_FILES['resmi_pembatalan']['name'])) {
 			$upload_permohonan = $this->cek_resmi_pembatalan($id);
 
+			$pdf_content = file_get_contents($_FILES['resmi_pembatalan']['tmp_name']);
+            if (preg_match('/\/JavaScript|\/JS/', $pdf_content)) {
+                $this->session->set_flashdata("error", "File PDF mengandung JavaScript dan tidak aman untuk diunggah.");
+				redirect($url_return);
+            }
+
 			if ($upload_permohonan['status'] == 'true') {
 				$pembatalan_data['surat_resmi_pembatalan'] = $upload_permohonan['text'];
 			}
@@ -576,6 +582,13 @@ class PermohonanPembatalanController extends MY_Controller {
 		$id_pengajuan = encrypt_decrypt('decrypt', $id_pengajuan_org);
 		
 		if (!empty($_FILES['rekomendasi_pembatalan']['name'])) {
+
+			$pdf_content = file_get_contents($_FILES['rekomendasi_pembatalan']['tmp_name']);
+            if (preg_match('/\/JavaScript|\/JS/', $pdf_content)) {
+                $this->session->set_flashdata("error", "File PDF mengandung JavaScript dan tidak aman untuk diunggah.");
+				redirect("backend/irtp/list/diterima");
+            }
+
 			$upload_permohonan = $this->cek_permohonan_pembatalan($id_pengajuan);
 
 			if ($upload_permohonan['status'] == 'true') {
@@ -682,6 +695,15 @@ class PermohonanPembatalanController extends MY_Controller {
 			);
 
 			if (!empty($_FILES['rekomendasi_pembatalan']['name'])) {
+
+				$pdf_content = file_get_contents($_FILES['rekomendasi_pembatalan']['tmp_name']);
+	            if (preg_match('/\/JavaScript|\/JS/', $pdf_content)) {
+	            	$result['status'] = false;
+					$result['message'] = "File PDF mengandung JavaScript dan tidak aman untuk diunggah.";
+					echo json_encode($result);
+					exit();
+	            }
+
 				$upload_permohonan = $this->cek_permohonan_pembatalan($id_pengajuan);
 
 				if ($upload_permohonan['status'] == 'true') {
@@ -833,4 +855,26 @@ class PermohonanPembatalanController extends MY_Controller {
 	}
 
 
+	public function reset_permohonan($id_pengajuan)
+	{
+		$id_pengajuan = encrypt_decrypt('decrypt', $id_pengajuan);
+		try {
+			$this->pengajuan_sppirt_model->update(
+				[
+					"status_verifikasi_produk" => null,
+					"alasan_pembatalan" => null,
+					"status_ptsp_product" => "0",
+				],
+				$id_pengajuan,
+				'id_pengajuan'
+			);
+
+			$this->session->set_flashdata("success", "Reset permohonan pencabutan berhasil");
+			redirect("backend/permohonan-pembatalan");
+		} catch (Exception $e) {
+			$this->session->set_flashdata("error", "Gagal reset permohonan pencabutan");
+			redirect("backend/permohonan-pembatalan");
+		}
+	}
+	
 }
