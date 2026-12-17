@@ -772,13 +772,13 @@ function send_notification($param)
 
 					//// SEND NOTIFICATION WA ke PTSP ///
 
-					$data_wa = array(
-						'api_key' => '2TVCSHTPUWUWRE7O',
-        				'number_key' => 'wpJFqINBPjWwWDAX',
-        				'phone_no' => $value->no_telp,
-        				'message' => $msg
-					);
-					send_wa_srveksternal($data_wa);
+					// $data_wa = array(
+					// 	'api_key' => '2TVCSHTPUWUWRE7O',
+        			// 	'number_key' => 'wpJFqINBPjWwWDAX',
+        			// 	'phone_no' => $value->no_telp,
+        			// 	'message' => $msg
+					// );
+					// send_wa_srveksternal($data_wa);
 				}
 			}
 		} else if ($status == 'Pembatalan Disetujui') {
@@ -814,14 +814,14 @@ function send_notification($param)
 
 
 					//message ke Dinkes dan PU
-					$data_wa = array(
-						'api_key' => '2TVCSHTPUWUWRE7O',
-        				'number_key' => 'wpJFqINBPjWwWDAX',
-        				'phone_no' => $value->no_telp,
-        				'message' => $msg
-					);
-					send_wa_srveksternal($data_wa);
-				}
+				// 	$data_wa = array(
+				// 		'api_key' => '2TVCSHTPUWUWRE7O',
+        		// 		'number_key' => 'wpJFqINBPjWwWDAX',
+        		// 		'phone_no' => $value->no_telp,
+        		// 		'message' => $msg
+				// 	);
+				// 	send_wa_srveksternal($data_wa);
+				// }
 			}
 		} else if ($status == 'Permohonan Pembatalan Ditolak') {
 
@@ -858,13 +858,13 @@ function send_notification($param)
 				if (isset($value->no_telp) && $value->no_telp != "" && $value->no_telp != NULL) {
 
 
-					$data_wa = array(
-						'api_key' => '2TVCSHTPUWUWRE7O',
-        				'number_key' => 'wpJFqINBPjWwWDAX',
-        				'phone_no' => $value->no_telp,
-        				'message' => $msg
-					);
-					send_wa_srveksternal($data_wa);
+					// $data_wa = array(
+					// 	'api_key' => '2TVCSHTPUWUWRE7O',
+        			// 	'number_key' => 'wpJFqINBPjWwWDAX',
+        			// 	'phone_no' => $value->no_telp,
+        			// 	'message' => $msg
+					// );
+					// send_wa_srveksternal($data_wa);
 				}
 			}
 		} else if ($status == 'Pemenuhan Komitmen') {
@@ -940,13 +940,13 @@ function send_notification($param)
 				if (isset($value->no_telp) && $value->no_telp != "" && $value->no_telp != NULL) {
 
 
-					$data_wa = array(
-						'api_key' => '2TVCSHTPUWUWRE7O',
-        				'number_key' => 'wpJFqINBPjWwWDAX',
-        				'phone_no' => $value->no_telp,
-        				'message' => $msg
-					);
-					send_wa_srveksternal($data_wa);
+					// $data_wa = array(
+					// 	'api_key' => '2TVCSHTPUWUWRE7O',
+        			// 	'number_key' => 'wpJFqINBPjWwWDAX',
+        			// 	'phone_no' => $value->no_telp,
+        			// 	'message' => $msg
+					// );
+					// send_wa_srveksternal($data_wa);
 				}
 			}
 		} else if ($status == 'Telah dilakukan perbaikan') {
@@ -984,13 +984,13 @@ function send_notification($param)
 				if (isset($value->no_telp) && $value->no_telp != "" && $value->no_telp != NULL) {
 
 
-					$data_wa = array(
-						'api_key' => '2TVCSHTPUWUWRE7O',
-        				'number_key' => 'wpJFqINBPjWwWDAX',
-        				'phone_no' => $value->no_telp,
-        				'message' => $msg
-					);
-					send_wa_srveksternal($data_wa);
+					// $data_wa = array(
+					// 	'api_key' => '2TVCSHTPUWUWRE7O',
+        			// 	'number_key' => 'wpJFqINBPjWwWDAX',
+        			// 	'phone_no' => $value->no_telp,
+        			// 	'message' => $msg
+					// );
+					// send_wa_srveksternal($data_wa);
 				}
 			}
 		} else if ($status == 'Pemenuhan Komitmen') {
@@ -1057,13 +1057,13 @@ function send_notification($param)
 				if (isset($value->no_telp) && $value->no_telp != "" && $value->no_telp != NULL) {
 
 
-					$data_wa = array(
-						'api_key' => '2TVCSHTPUWUWRE7O',
-        				'number_key' => 'wpJFqINBPjWwWDAX',
-        				'phone_no' => $value->no_telp,
-        				'message' => $msg
-					);
-					send_wa_srveksternal($data_wa);
+					// $data_wa = array(
+					// 	'api_key' => '2TVCSHTPUWUWRE7O',
+        			// 	'number_key' => 'wpJFqINBPjWwWDAX',
+        			// 	'phone_no' => $value->no_telp,
+        			// 	'message' => $msg
+					// );
+					// send_wa_srveksternal($data_wa);
 				}
 			}
 		} else if ($status == 'Pemenuhan Komitmen') {
@@ -1147,13 +1147,13 @@ function send_notification($param)
 				if (isset($value->no_telp) && $value->no_telp != "" && $value->no_telp != NULL) {
 
 
-					$data_wa = array(
-						'api_key' => '2TVCSHTPUWUWRE7O',
-        				'number_key' => 'wpJFqINBPjWwWDAX',
-        				'phone_no' => $value->no_telp,
-        				'message' => $msg
-					);
-					send_wa_srveksternal($data_wa);
+					// $data_wa = array(
+					// 	'api_key' => '2TVCSHTPUWUWRE7O',
+        			// 	'number_key' => 'wpJFqINBPjWwWDAX',
+        			// 	'phone_no' => $value->no_telp,
+        			// 	'message' => $msg
+					// );
+					// send_wa_srveksternal($data_wa);
 				}
 			}
 		} else if ($status == 'Pembekuan Akun Disetujui') {
@@ -1189,13 +1189,13 @@ function send_notification($param)
 				if (isset($value->no_telp) && $value->no_telp != "" && $value->no_telp != NULL) {
 
 
-					$data_wa = array(
-						'api_key' => '2TVCSHTPUWUWRE7O',
-        				'number_key' => 'wpJFqINBPjWwWDAX',
-        				'phone_no' => $value->no_telp,
-        				'message' => $msg
-					);
-					send_wa_srveksternal($data_wa);
+					// $data_wa = array(
+					// 	'api_key' => '2TVCSHTPUWUWRE7O',
+        			// 	'number_key' => 'wpJFqINBPjWwWDAX',
+        			// 	'phone_no' => $value->no_telp,
+        			// 	'message' => $msg
+					// );
+					// send_wa_srveksternal($data_wa);
 				}
 			}
 		} else if ($status == 'Pembekuan Akun Ditolak') {
@@ -1231,13 +1231,13 @@ function send_notification($param)
 				if (isset($value->no_telp) && $value->no_telp != "" && $value->no_telp != NULL) {
 
 
-					$data_wa = array(
-						'api_key' => '2TVCSHTPUWUWRE7O',
-        				'number_key' => 'wpJFqINBPjWwWDAX',
-        				'phone_no' => $value->no_telp,
-        				'message' => $msg
-					);
-					send_wa_srveksternal($data_wa);
+					// $data_wa = array(
+					// 	'api_key' => '2TVCSHTPUWUWRE7O',
+        			// 	'number_key' => 'wpJFqINBPjWwWDAX',
+        			// 	'phone_no' => $value->no_telp,
+        			// 	'message' => $msg
+					// );
+					// send_wa_srveksternal($data_wa);
 				}
 			}
 		}
@@ -1266,13 +1266,13 @@ function send_notification($param)
 				if (isset($value->no_telp) && $value->no_telp != "" && $value->no_telp != NULL) {
 
 
-					$data_wa = array(
-						'api_key' => '2TVCSHTPUWUWRE7O',
-        				'number_key' => 'wpJFqINBPjWwWDAX',
-        				'phone_no' => $value->no_telp,
-        				'message' => $msg
-					);
-					send_wa_srveksternal($data_wa);
+					// $data_wa = array(
+					// 	'api_key' => '2TVCSHTPUWUWRE7O',
+        			// 	'number_key' => 'wpJFqINBPjWwWDAX',
+        			// 	'phone_no' => $value->no_telp,
+        			// 	'message' => $msg
+					// );
+					// send_wa_srveksternal($data_wa);
 				}
 			}
 		} else if ($status == 'Tidak Memenuhi Komitmen') {
@@ -1300,13 +1300,13 @@ function send_notification($param)
 				if (isset($value->no_telp) && $value->no_telp != "" && $value->no_telp != NULL) {
 
 
-					$data_wa = array(
-						'api_key' => '2TVCSHTPUWUWRE7O',
-        				'number_key' => 'wpJFqINBPjWwWDAX',
-        				'phone_no' => $value->no_telp,
-        				'message' => $msg
-					);
-					send_wa_srveksternal($data_wa);
+					// $data_wa = array(
+					// 	'api_key' => '2TVCSHTPUWUWRE7O',
+        			// 	'number_key' => 'wpJFqINBPjWwWDAX',
+        			// 	'phone_no' => $value->no_telp,
+        			// 	'message' => $msg
+					// );
+					// send_wa_srveksternal($data_wa);
 				}
 			}
 		} else if ($status == 'Pemenuhan Komitmen') {
