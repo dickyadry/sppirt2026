@@ -821,7 +821,7 @@ function send_notification($param)
         		// 		'message' => $msg
 				// 	);
 				// 	send_wa_srveksternal($data_wa);
-				// }
+				}
 			}
 		} else if ($status == 'Permohonan Pembatalan Ditolak') {
 
