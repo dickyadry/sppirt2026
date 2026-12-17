@@ -23,10 +23,8 @@ date_default_timezone_set('Asia/Jakarta');
 | a PHP script and you can easily do that on your own.
 |
 */
-// $config['base_url'] = ((isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] == "on") ? "https" : "https");
-$config['base_url'] = "http";
-$config['base_url'] .= "://" . $_SERVER['HTTP_HOST'];
-$config['base_url'] .= str_replace(basename($_SERVER['SCRIPT_NAME']), "", $_SERVER['SCRIPT_NAME']);
+// URL aplikasi development pada domain SPPIRT.
+$config['base_url'] = 'https://sppirt.pom.go.id/development/';
 
 /*
 |--------------------------------------------------------------------------
@@ -139,7 +137,7 @@ $config['subclass_prefix'] = 'MY_';
 | Note: This will NOT disable or override the CodeIgniter-specific
 |	autoloading (application/config/autoload.php)
 */
-$config['composer_autoload'] = "vendor/autoload.php";
+$config['composer_autoload'] = FCPATH . 'vendor/autoload.php';
 
 /*
 |--------------------------------------------------------------------------
@@ -226,7 +224,8 @@ $config['allow_get_array'] = TRUE;
 | your log files will fill up very fast.
 |
 */
-$config['log_threshold'] = 4;
+// Produksi: catat error saja agar log tidak cepat membesar.
+$config['log_threshold'] = 1;
 
 /*
 |--------------------------------------------------------------------------
@@ -237,7 +236,8 @@ $config['log_threshold'] = 4;
 | application/logs/ directory. Use a full server path with trailing slash.
 |
 */
-$config['log_path'] = '';
+// Gunakan direktori log default aplikasi secara eksplisit.
+$config['log_path'] = APPPATH . 'logs/';
 
 /*
 |--------------------------------------------------------------------------
@@ -251,7 +251,7 @@ $config['log_path'] = '';
 | Note: Leaving it blank will default to 'php'.
 |
 */
-$config['log_file_extension'] = '';
+$config['log_file_extension'] = 'php';
 
 /*
 |--------------------------------------------------------------------------
@@ -396,7 +396,7 @@ $config['sess_regenerate_destroy'] = FALSE;
 // $config['sess_driver']          = 'database';  // select database driver
 // $config['sess_save_path']       = 'ci_sessions';  // name of the mysql table
 $config['sess_driver']			= 'redis';
-$config['sess_save_path']		= 'tcp://127.0.01:6379?database=1&timeout=604800';
+$config['sess_save_path']		= 'tcp://127.0.0.1:6379?database=1&timeout=604800';
 $config['sess_cookie_name']     = 'ci_session';
 $config['sess_expiration']      = 7200;
 $config['sess_expire_on_close'] = FALSE;
@@ -425,7 +425,7 @@ $config['sess_time_to_update']  = 300;
 $config['cookie_prefix']	= "";
 $config['cookie_domain']	= "";
 $config['cookie_path']		= "/";
-$config['cookie_secure']	= FALSE;
+$config['cookie_secure']	= TRUE;
 
 /*
 |--------------------------------------------------------------------------
@@ -470,15 +470,12 @@ $config['global_xss_filtering'] = FALSE;
 | 'csrf_exclude_uris' = Array of URIs which ignore CSRF checks
 */
 
-$REQUEST_URI =  $_SERVER['REQUEST_URI'];
-$request_uri_arr = explode("/", $REQUEST_URI);
-$segment_url = isset($request_uri_arr[1])?$request_uri_arr[1]:'';
+// Periksa seluruh segmen URL agar tetap bekerja ketika aplikasi
+// diakses melalui subdirektori, misalnya /development/cek-sppirt.
+$request_path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+$request_uri_arr = array_values(array_filter(explode('/', trim($request_path, '/')), 'strlen'));
 
-if($segment_url=='cek-sppirt'){
-	$config['csrf_protection'] = TRUE;
-}else{
-	$config['csrf_protection'] = FALSE;
-}
+$config['csrf_protection'] = in_array('cek-sppirt', $request_uri_arr, TRUE);
 $config['csrf_token_name'] = 'csrf_token_sppirt';
 $config['csrf_cookie_name'] = 'csrf_cookie_sppirt';
 $config['csrf_expire'] = 7200;
