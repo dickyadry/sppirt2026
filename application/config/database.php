@@ -75,13 +75,10 @@ $query_builder = TRUE;
 
 $db['default'] = array(
 	'dsn'	=> '',
-	'hostname' => 'localhost',
-	// 'username' => 'user_sppirt',
-	// 'password' => '!#@S5P1rT2022#',
-	// 'database' => 'db_sppirt_production',
-	'username' => 'root',
-	'password' => '12345678',
-	'database' => 'sppirt',
+	'hostname' => getenv('DB_HOST') ?: 'localhost',
+    'username' => getenv('DB_USERNAME') ?: '',
+    'password' => getenv('DB_PASSWORD') ?: '',
+    'database' => getenv('DB_DATABASE') ?: '',
 	'dbdriver' => 'mysqli',
 	'dbprefix' => '',
 	'pconnect' => FALSE,
