@@ -365,6 +365,7 @@ select:disabled{
             }
         })
     }
+    selectKota();
     function selectRole(){
         if($('#id_role').val()==2){
             $('.form_pelaku_usaha').show();
