@@ -349,7 +349,6 @@ select:disabled{
             }
         })
     }
-    selectKota();
     function selectKecamatan() {
         var id_kecamatan = $('#id_kecamatan').val();
         var id_desa = $('#id_desa').val();
@@ -367,7 +366,6 @@ select:disabled{
             }
         })
     }
-    selectKecamatan();
     function selectRole(){
         if($('#id_role').val()==2){
             $('.form_pelaku_usaha').show();
