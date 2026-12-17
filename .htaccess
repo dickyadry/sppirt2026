@@ -3,6 +3,10 @@
 
   RewriteEngine On
   
+# Exclude React
+RewriteRule ^development/sppirt-fe(/.*)?$ - [L]
+RewriteRule ^sppirt-fe(/.*)?$ - [L]
+
   # Handle OPTIONS requests BEFORE any redirects
   RewriteCond %{REQUEST_METHOD} ^OPTIONS$
   RewriteRule ^(.*)$ index.php?/$1 [L,QSA]
