@@ -452,38 +452,60 @@
 </main><!-- End #main -->
 <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+
 <script>
-  $(document).ready(function(){
+  $(document).ready(function () {
     $('#welcomeModal').modal('show');
 
-    $('#welcomeModal').on('shown.bs.modal', function() {
-        $.ajax({
-            url: base_url + 'get-popup',
-            type: 'GET',
-            dataType: 'json',
-            success: function(response) {
-                if (response.status) {
-                    var popup = response.data;
-                    $('#welcomeModal .modal-body').html(`
-                        <img src="${base_url}view-file/popup/${popup.gambar_popup}" class="img-fluid" alt="${popup.judul_popup}">
-                        <p>${popup.deskripsi_popup}</p>
-                    `);
-                    $('#welcomeModal .modal-title').text(popup.judul_popup);
-                } else {
-                    $('#welcomeModal .modal-body').html('Tidak ada pop-up yang aktif saat ini.');
-                    $('#welcomeModal .modal-title').text('Selamat Datang');
-                }
-            },
-            error: function(jqXHR, textStatus, errorThrown) {
-                console.error('AJAX Error:', errorThrown);
-                $('#welcomeModal .modal-body').html('Gagal memuat data pop-up.');
-                $('#welcomeModal .modal-title').text('Selamat Datang');
-            }
-        });
-    });
-});
+    $('#welcomeModal').on('shown.bs.modal', function () {
+      $.ajax({
+        url: base_url + 'get-popup',
+        type: 'GET',
+        dataType: 'json',
+        success: function (response) {
+          const $modalBody = $('#welcomeModal .modal-body');
 
+          if (response.status) {
+            const popup = response.data;
+
+            const $image = $('<img>', {
+              class: 'img-fluid',
+              alt: popup.judul_popup || ''
+            });
+
+            const imageName = String(popup.gambar_popup || '');
+
+            if (/^[a-zA-Z0-9._-]+$/.test(imageName)) {
+              $image.attr(
+                'src',
+                base_url + 'view-file/popup/' + encodeURIComponent(imageName)
+              );
+              $modalBody.empty().append($image);
+            } else {
+              $modalBody.empty();
+            }
+
+            $('<p>').text(popup.deskripsi_popup || '').appendTo($modalBody);
+            $('#welcomeModal .modal-title').text( popup.judul_popup || '');
+          } else {
+            $modalBody.text('Tidak ada pop-up yang aktif saat ini.');
+            $('#welcomeModal .modal-title').text('Selamat Datang');
+          }
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+          console.error('AJAX Error:', errorThrown);
+
+          $('#welcomeModal .modal-body').text(
+            'Gagal memuat data pop-up.'
+          );
+
+          $('#welcomeModal .modal-title').text('Selamat Datang');
+        }
+      });
+    });
+  });
 </script>
+
 <script>
   $('.btn-submit').click(function() {
     var formData = new FormData($('#form')[0]);
