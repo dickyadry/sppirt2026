@@ -19,26 +19,103 @@
   .blog {
     padding-bottom: 90px;
   }
+
+  /* Popup announcement */
+  #welcomeModal .modal-dialog {
+      width: auto;
+      max-width: 800px;
+      margin: 1.75rem auto;
+  }
+
+  #welcomeModal .welcome-modal-content {
+      width: 100%;
+      margin-left: 0;
+      border-radius: 8px;
+  }
+
+  #welcomeModal .modal-title {
+      overflow-wrap: anywhere;
+  }
+
+  #welcomeModal .modal-body {
+      max-height: 75vh;
+      overflow-y: auto;
+      text-align: center;
+  }
+
+  #welcomeModal .modal-body img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+  }
+
+  #welcomeModal .modal-body p {
+      overflow-wrap: anywhere;
+      white-space: normal;
+      margin-top: 15px;
+  }
+
+  @media (max-width: 576px) {
+      #welcomeModal .modal-dialog {
+          max-width: none;
+          width: auto;
+          margin: 0.75rem;
+      }
+
+      #welcomeModal .modal-header,
+      #welcomeModal .modal-footer {
+          padding: 0.75rem;
+      }
+
+      #welcomeModal .modal-title {
+          font-size: 16px;
+          padding-right: 10px;
+      }
+
+      #welcomeModal .modal-body {
+          padding: 12px;
+          max-height: 70vh;
+      }
+  }
+
 </style>
 
-<div class="modal fade" id="welcomeModal" tabindex="-1" role="dialog" aria-labelledby="welcomeModalLabel" aria-hidden="true">
-  <div class="modal-dialog" role="document">
-    <div class="modal-content" style="width:200%; margin-left: -250px;">
-      <div class="modal-header">
-        <h5 class="modal-title" id="welcomeModalLabel"></h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body">
-        <!-- Konten dinamis akan dimuat melalui AJAX -->
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
-      </div>
+
+
+<div class="modal fade" id="welcomeModal" tabindex="-1"
+     role="dialog" aria-labelledby="welcomeModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-lg"
+         role="document">
+
+        <div class="modal-content welcome-modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="welcomeModalLabel"></h5>
+
+                <button type="button" class="close"
+                        data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <!-- Konten dinamis dimuat melalui AJAX -->
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary"
+                        data-dismiss="modal">
+                    Tutup
+                </button>
+            </div>
+
+        </div>
     </div>
-  </div>
 </div>
+
 
 <!-- <marquee behaviour="alternate">
   <font face="courier new" color="red"><b>Pengajuan SPPIRT hanya dilakukan dengan terlebih dahulu membuat usulan pada sistem OSS..</b></font>
