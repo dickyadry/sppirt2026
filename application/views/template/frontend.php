@@ -293,7 +293,6 @@ subditp3d.pmpu@gmail.com">
                       <span class="star" data-value="5"><i class="fa fa-star fa-3x"></i></span>
                       <input type="hidden" name="polling" id="polling" value="0">
                   </div>
-                  <input type="hidden" name="ip" id="ip" value="<?= $ip; ?>">
                   <div class="input-group mt-3">
                       <input type="email" name="email" id="email" class="form-control" placeholder="example@gmail.com" aria-label="email" aria-describedby="button-addon2" required>
                   </div>
