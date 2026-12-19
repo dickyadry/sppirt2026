@@ -959,7 +959,10 @@ class Home extends CI_Controller
 		}
 
 		$mime_type = mime_content_type($file_path);
-		$disposition = ($mime_type === 'application/pdf') ? 'inline' : 'attachment';
+		$disposition = (
+			$mime_type === 'application/pdf' ||
+			strpos($mime_type, 'image/') === 0
+		) ? 'inline' : 'attachment';
 
 		header('Content-Type: ' . $mime_type);
 		header('Content-Length: ' . filesize($file_path));

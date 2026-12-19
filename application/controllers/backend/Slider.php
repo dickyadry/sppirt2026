@@ -90,109 +90,199 @@ class Slider extends CI_Controller
 
     function tambahslider()
     {
-        if ($this->input->is_ajax_request()) {
-            if ($this->_validation()) {
-                $judul_slider = $this->input->post('judul_slider', TRUE);
-                $upload_slider = $this->upload($judul_slider);
-                // var_dump($upload_slider);die;
-                if ($upload_slider['status']) {
-                    createThumbnail('slider', $upload_slider['gambar_slider']);
-
-                    $data = [
-                        'judul_slider' => $judul_slider,
-                        'gambar_slider' => $upload_slider['gambar_slider'],
-                    ];
-
-                    $this->Slider_Model->insert($data);
-                    $response = [
-                        'status' => true,
-                        'alert' => "Ditambahkan"
-                    ];
-                } else {
-                    $response['error'] = ['gambar_slider' => $upload_slider['gambar_slider_error']];
-                    $response['status'] = false;
-                    $response['alert'] = 'Ditambahkan';
-                }
-            } else {
-                $response['error'] = getErrorValidation();
-                $response['status'] = false;
-                $response['alert'] = 'Ditambahkan';
-            }
-            echo json_encode($response);
-        } else {
+        if (!$this->input->is_ajax_request()) {
             exit('Proses Tidak Dapat Dilanjutkan');
         }
+
+        if (!$this->_validation()) {
+            echo json_encode([
+                'error' => getErrorValidation(),
+                'status' => false,
+                'alert' => 'Ditambahkan'
+            ]);
+            return;
+        }
+
+        $judul_slider = $this->input->post('judul_slider', TRUE);
+        $upload_slider = $this->upload($judul_slider);
+
+        if (!$upload_slider['status']) {
+            echo json_encode([
+                'error' => [
+                    'gambar_slider' => $upload_slider['gambar_slider_error']
+                ],
+                'status' => false,
+                'alert' => 'Ditambahkan'
+            ]);
+            return;
+        }
+
+        $data = [
+            'judul_slider' => $judul_slider,
+            'gambar_slider' => $upload_slider['gambar_slider']
+        ];
+
+        if (!$this->Slider_Model->insert($data)) {
+            $this->_remove_slider_file($upload_slider['gambar_slider']);
+
+            echo json_encode([
+                'status' => false,
+                'alert' => 'Gagal menyimpan data slider.'
+            ]);
+            return;
+        }
+
+        echo json_encode([
+            'status' => true,
+            'alert' => 'Ditambahkan'
+        ]);
     }
 
-    function upload($judul_slider)
+    function upload($judul_slider, $id_slider = null)
     {
-        $this->load->helper('string');
-        $random = random_string('alnum', 4);
-        $config = [
-            'upload_path' => './uploads/slider/',
-            'allowed_types' => 'jpg|jpeg|png',
-            'max_size' => '5000',
-            'encrypt_name' => true,
-            'file_name' => 'slider-' . url_title($judul_slider, 'dash', true) . '-' . date('d-m-Y') . '-' . $random,
-        ];
-        $this->load->library('upload', $config);
-        if ($this->input->post('id_slider')) {
-            $cek = $this->db->get_where('tb_slider', ['id_slider' => $this->input->post('id_slider')])->row_array();
-            if ($_FILES['gambar_slider']['name']) {
-                if (!$this->upload->do_upload('gambar_slider')) {
-                    $response = ['gambar_slider_error' => $this->upload->display_errors(), 'status' => false];
-                } else {
-                    $response = ['gambar_slider' => $this->upload->data('file_name'), 'status' => true];
-                    unlink(FCPATH . './uploads/slider/' . $cek['gambar_slider']);
-                    unlink(FCPATH . './uploads/slider/thumbnail/' . $cek['gambar_slider']);
-                }
-            } else {
-                $response = ['gambar_slider' => $cek['gambar_slider'], 'status' => true];
+        $has_file = !empty($_FILES['gambar_slider']['name']);
+
+        // Jika edit tanpa mengganti gambar, gunakan gambar sebelumnya.
+        if (!$has_file && $id_slider) {
+            $old_slider = $this->db
+                ->get_where('tb_slider', ['id_slider' => $id_slider])
+                ->row_array();
+
+            if (!$old_slider) {
+                return [
+                    'status' => false,
+                    'gambar_slider_error' => 'Data slider tidak ditemukan.'
+                ];
             }
-        } else {
-            if (!$this->upload->do_upload('gambar_slider')) {
-                $response = ['gambar_slider_error' => $this->upload->display_errors(), 'status' => false];
-            } else {
-                $response = ['gambar_slider' => $this->upload->data('file_name'), 'status' => true];
-            }
+
+            return [
+                'status' => true,
+                'gambar_slider' => $old_slider['gambar_slider'],
+                'is_new_file' => false
+            ];
         }
-        return $response;
+
+        $this->load->helper('string');
+
+        $config = [
+            'upload_path' => FCPATH . 'uploads/slider/',
+            'allowed_types' => 'jpg|jpeg|png',
+            'max_size' => 5000,
+            'encrypt_name' => true,
+            'remove_spaces' => true
+        ];
+
+        $this->load->library('upload');
+        $this->upload->initialize($config);
+
+        if (!$this->upload->do_upload('gambar_slider')) {
+            return [
+                'status' => false,
+                'gambar_slider_error' => $this->upload->display_errors('', '')
+            ];
+        }
+
+        $uploaded = $this->upload->data();
+        $source_path = $uploaded['full_path'];
+
+        $webp_filename = pathinfo(
+            $uploaded['file_name'],
+            PATHINFO_FILENAME
+        ) . '.webp';
+
+        $webp_path = FCPATH . 'uploads/slider/' . $webp_filename;
+
+        if (!$this->_convert_slider_to_webp($source_path, $webp_path)) {
+            @unlink($source_path);
+
+            return [
+                'status' => false,
+                'gambar_slider_error' => 'Gagal mengonversi gambar menjadi WebP.'
+            ];
+        }
+
+        // File asli hanya file sementara setelah WebP berhasil dibuat.
+        @unlink($source_path);
+
+        return [
+            'status' => true,
+            'gambar_slider' => $webp_filename,
+            'is_new_file' => true
+        ];
     }
 
     function ubahslider()
     {
-        if ($this->input->is_ajax_request()) {
-            if ($this->_validation()) {
-                $id_slider = $this->input->post('id_slider', TRUE);
-                $judul_slider = $this->input->post('judul_slider', TRUE);
-                $upload_slider = $this->upload($judul_slider);
-                createThumbnail('slider', $upload_slider['gambar_slider']);
-                if ($upload_slider['status']) {
-                    $data = [
-                        'judul_slider' => $judul_slider,
-                        'gambar_slider' => $upload_slider['gambar_slider'],
-                    ];
-
-                    $this->Slider_Model->update($id_slider, $data);
-                    $response = [
-                        'status' => true,
-                        'alert' => "Diperbarui"
-                    ];
-                } else {
-                    $response['error'] = ['gambar_slider' => $upload_slider['gambar_slider_error']];
-                    $response['status'] = false;
-                    $response['alert'] = 'Diperbarui';
-                }
-                // var_dump($data);die;
-            } else {
-                $response['error'] = getErrorValidation();
-                $response['status'] = false;
-                $response['alert'] = 'Diperbarui';
-            }
-            echo json_encode($response);
-        } else {
+        if (!$this->input->is_ajax_request()) {
             exit('Proses Tidak Dapat Dilanjutkan');
         }
+
+        if (!$this->_validation()) {
+            echo json_encode([
+                'error' => getErrorValidation(),
+                'status' => false,
+                'alert' => 'Diperbarui'
+            ]);
+            return;
+        }
+
+        $id_slider = $this->input->post('id_slider', TRUE);
+        $judul_slider = $this->input->post('judul_slider', TRUE);
+
+        $old_slider = $this->db
+            ->get_where('tb_slider', ['id_slider' => $id_slider])
+            ->row_array();
+
+        if (!$old_slider) {
+            echo json_encode([
+                'status' => false,
+                'alert' => 'Data slider tidak ditemukan.'
+            ]);
+            return;
+        }
+
+        $upload_slider = $this->upload($judul_slider, $id_slider);
+
+        if (!$upload_slider['status']) {
+            echo json_encode([
+                'error' => [
+                    'gambar_slider' => $upload_slider['gambar_slider_error']
+                ],
+                'status' => false,
+                'alert' => 'Diperbarui'
+            ]);
+            return;
+        }
+
+        $data = [
+            'judul_slider' => $judul_slider,
+            'gambar_slider' => $upload_slider['gambar_slider']
+        ];
+
+        if (!$this->Slider_Model->update($id_slider, $data)) {
+            if ($upload_slider['is_new_file']) {
+                $this->_remove_slider_file($upload_slider['gambar_slider']);
+            }
+
+            echo json_encode([
+                'status' => false,
+                'alert' => 'Gagal memperbarui data slider.'
+            ]);
+            return;
+        }
+
+        // Hapus gambar lama hanya jika sudah tidak digunakan record lain.
+        if ($old_slider['gambar_slider'] !== $upload_slider['gambar_slider']) {
+            $this->_remove_slider_file_if_unused(
+                $old_slider['gambar_slider'],
+                $id_slider
+            );
+        }
+
+        echo json_encode([
+            'status' => true,
+            'alert' => 'Diperbarui'
+        ]);
     }
 
     function delete($id_judul)
@@ -202,6 +292,125 @@ class Slider extends CI_Controller
             echo json_encode(['sukses' => true, 'alert' => 'Dihapus']);
         } else {
             exit('Proses Tidak Dapat Dilanjutkan');
+        }
+    }
+
+    private function _convert_slider_to_webp($source_path, $destination_path)
+    {
+        if (!function_exists('imagewebp') || !function_exists('imagecreatefromstring')) {
+            return false;
+        }
+
+        $image_data = @file_get_contents($source_path);
+
+        if ($image_data === false) {
+            return false;
+        }
+
+        $source_image = @imagecreatefromstring($image_data);
+
+        if (!$source_image) {
+            return false;
+        }
+
+        $original_width = imagesx($source_image);
+        $original_height = imagesy($source_image);
+
+        if ($original_width <= 0 || $original_height <= 0) {
+            imagedestroy($source_image);
+            return false;
+        }
+
+        $max_width = 1400;
+        $max_height = 594;
+
+        $scale = min(
+            $max_width / $original_width,
+            $max_height / $original_height,
+            1
+        );
+
+        $new_width = max(1, (int) round($original_width * $scale));
+        $new_height = max(1, (int) round($original_height * $scale));
+
+        $webp_image = imagecreatetruecolor($new_width, $new_height);
+
+        if (!$webp_image) {
+            imagedestroy($source_image);
+            return false;
+        }
+
+        imagealphablending($webp_image, false);
+        imagesavealpha($webp_image, true);
+
+        $transparent = imagecolorallocatealpha(
+            $webp_image,
+            0,
+            0,
+            0,
+            127
+        );
+
+        imagefill($webp_image, 0, 0, $transparent);
+
+        $resized = imagecopyresampled(
+            $webp_image,
+            $source_image,
+            0,
+            0,
+            0,
+            0,
+            $new_width,
+            $new_height,
+            $original_width,
+            $original_height
+        );
+
+        $saved = false;
+
+        if ($resized) {
+            $saved = imagewebp($webp_image, $destination_path, 82);
+        }
+
+        imagedestroy($source_image);
+        imagedestroy($webp_image);
+
+        if (!$saved || !is_file($destination_path) || filesize($destination_path) === 0) {
+            @unlink($destination_path);
+            return false;
+        }
+
+        return true;
+    }
+
+
+    private function _remove_slider_file_if_unused($filename, $current_id)
+    {
+        if (empty($filename)) {
+            return;
+        }
+
+        $used = $this->db
+            ->where('gambar_slider', $filename)
+            ->where('id_slider !=', $current_id)
+            ->count_all_results('tb_slider');
+
+        if ((int) $used === 0) {
+            $this->_remove_slider_file($filename);
+        }
+    }
+
+    private function _remove_slider_file($filename)
+    {
+        if (empty($filename)) {
+            return;
+        }
+
+        $filename = basename($filename);
+        $file_path = FCPATH . 'uploads/slider/' . $filename;
+
+        if (is_file($file_path)) {
+            @unlink($file_path);
         }
     }
 }
